@@ -3,9 +3,10 @@ MELHOR JOGO DE AVIAO
 
 **Jogar agora:** https://alexruto64-bot.github.io/VOO-LIVRE/
 
-Jogo de avião em 3D para o navegador, no computador (teclado) ou no celular deitado (controles na tela). Quatro caças,
-quatro cenários (floresta, uma cidade grande, os Açores com ilhas de verdade e um mar com ilhotas), céus de fotografia
-e três modos: voo livre, sobrevivência (você contra ondas de caças) e mata-mata 5 × 5 em equipe. Abre numa capa, como
+Jogo de avião em 3D para o navegador, no computador (teclado, mouse ou controle de videogame) ou no celular deitado
+(controles na tela). Quatro caças,
+quatro cenários (floresta com serra e rio, uma cidade grande, os Açores com ilhas de verdade e um mar com ilhotas), sete
+céus (do amanhecer à tempestade) e três modos: voo livre, sobrevivência (você contra ondas de caças) e mata-mata 5 × 5 em equipe. Abre numa capa, como
 um jogo de console, com menu, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
 sem internet.
 
@@ -17,13 +18,13 @@ em `texturas/capa_cidade.jpg` (`capa_cidade_peq.jpg` em telas pequenas). Foi ger
 o céu foi esquentado depois. Um toque ou uma tecla leva ao menu principal, com a mesma arte atrás. Na tela Jogar aparecem
 o caça e o cenário escolhidos, com a câmera passeando em volta dele:
 
-- **Jogar:** modo, caça, cenário (com miniaturas, `cenarios/*_mini.jpg`) e céu, e o botão Decolar. As escolhas ficam
+- **Jogar:** modo, caça, cenário (com miniaturas, `cenarios/*_mini9.jpg`) e céu, e o botão Decolar. As escolhas ficam
   guardadas no navegador.
-- **Configurações:** gráficos em baixo, médio ou alto (o jogo recarrega para trocar); brilho de luz e sombras do sol
-  (ligam e desligam na hora); volume geral, da música, dos efeitos e do rádio dos pilotos; o jeito de pilotar (fácil ou
-  profissional);
-  sensibilidade do manche; inverter o manche; câmera tremendo com as explosões; e o jogo sem internet. A pausa também
-  abre as Configurações (menos os gráficos, que só mudam no menu).
+- **Configurações:** gráficos em baixo, médio ou alto (o jogo recarrega para trocar); brilho de luz, sombras do sol e
+  resolução automática (ligam e desligam na hora); volume geral, da música, dos efeitos e do rádio dos pilotos; o jeito de
+  pilotar (fácil ou profissional); sensibilidade do manche; tamanho e força dos botões do celular; inverter o manche; ajuda
+  para não bater no chão; câmera firme nas curvas; pilotar com o mouse; câmera tremendo com as explosões; vibração; e o jogo
+  sem internet. A pausa também abre as Configurações (menos os gráficos, que só mudam no menu).
 - **Como jogar:** os comandos do teclado e do celular, as armas, os pontos e os modos.
 - **Créditos:** de onde vem cada modelo, textura, céu, som e música.
 
@@ -31,16 +32,21 @@ Gráficos: **alto** (o padrão no computador) tem as texturas grandes, mais árv
 no celular) usa texturas menores e menos árvores; **baixo** é o médio com menos pixels na tela, sem suavizar o
 serrilhado, com menos fumaça e com as árvores e os detalhes do chão mais perto.
 
+**Resolução automática** (versão 9.0): o jogo mede o tempo de cada quadro. Se ficar lento, encurta o alcance das árvores e
+depois desenha a cena em 85%, 72% ou 60% do tamanho da tela, com um pouco de nitidez por cima (botões e textos continuam no
+tamanho certo). Sobrando fôlego, volta sozinho. O nível em que parou fica guardado no navegador (`voo-fluidez-*`).
+
 No menu dá para usar as setas ↑ ↓, Enter e Esc, e as opções fazem um tique ao passar e ao escolher. O recorde da
 sobrevivência (pontos e nível) fica guardado neste navegador e aparece no menu; quando você o bate, o fim de voo mostra
-"Novo recorde!".
+"Novo recorde!". Cada caça derrubado, em qualquer combate, conta para a carreira e dá patente, de Aspirante a Marechal do ar; a
+patente aparece no menu e no fim de voo.
 
 ## Tabela de ajustes
 
 Em Configurações, **Abrir a tabela** leva à página `ajustes.html`, com todos os valores do jogo. Cada jogo tem a sua página
 (Sobrevivência, Mata-mata e Voo livre), e na Sobrevivência cada nível, de 1 a 15, tem os seus valores; depois do 15, o jogo
 segue com os do 15. Dentro de cada página, os valores ficam por categoria: Caça, Mira e assistência, Tiro, Míssil teleguiado,
-Míssil normal, Flares, Pilotos do computador, Ondas de inimigos ou Partida, e Radar.
+Míssil normal, Flares e nuvens, Pilotos do computador, Ondas de inimigos ou Partida, Caixas e ases, e Radar.
 
 O que você muda lá fica guardado neste navegador (`localStorage` `voo-ajustes`) e vale a partir do próximo voo; o menu avisa
 quando há valores mudados. Para valer para todos os jogadores, é preciso mudar os padrões em `valores.js`, que é a lista única
@@ -58,35 +64,43 @@ licença CC BY 4.0 (uso livre com crédito ao autor):
 - **F-16D Fighting Falcon** — [General Dynamics F-16D Block 60](https://sketchfab.com/3d-models/general-dynamics-f-16d-block-60-ea8edb08d79e4eafa9c794c581f88cf3), por Muhamad Mirza Arrafi.
 - **F-14 Tomcat** — [F-14 Tomcat Top Gun (Gear Up)](https://sketchfab.com/3d-models/f-14-tomcat-top-gun-gear-up-downloadable-9d2d0c87539046aa8c2198fcc47cdcf8), por dwsd.
 - **F/A-18F Super Hornet** — [Boeing F/A-18E/F "Super Hornet"](https://sketchfab.com/3d-models/boeing-fa-18ef-super-hornet-f71e9fea01e24fea9b1b380161d21d38), por andertan.
-- **F-16C Viper** — tirado do arquivo `Jet and flame fire with material.blend` (origem e licença a confirmar). O trem
-  de pouso, que vem baixado no modelo, é escondido no voo.
+- **F-16C Viper** — tirado do arquivo `Jet and flame fire with material.blend` (origem e licença a confirmar), sem o trem
+  de pouso, que vinha baixado.
 
-Os arquivos ficam em `modelos/` (formato glTF binário, `.glb`) e são carregados só quando o caça é escolhido.
+Os arquivos ficam em `modelos/` (formato glTF binário) e são carregados só quando o caça é escolhido: `<caça>_9.glb` no
+gráfico alto e `<caça>_9_peq.glb` no médio e no baixo. Foram refeitos na versão 9.0 a partir dos mesmos modelos: já na
+posição do jogo (nariz em -Z, centro na origem, em metros), texturas em WebP, vidro da cabine que reflete o céu e dois nós,
+"perto" (o caça completo) e "longe" (simples, para quem está distante). O F-16D perdeu o trem de pouso baixado e ganhou os
+dois pilotos.
 
-**Fogo dos motores:** refeito com a receita do material de fogo do F-16C no Blender: uma bola de fogo amassada saindo
-do bocal, com ruído que muda o tempo todo, laranja-avermelhada e quase branca onde é mais densa, e um brilho em volta.
-Aparece fraca na velocidade normal e cresce quando você acelera. Inimigos e mísseis usam o mesmo fogo.
+**Fogo dos motores:** as cores vêm do material de fogo do F-16C no Blender. Na velocidade normal sai uma chama curta do bocal
+em brasa; acelerando, ela vira uma língua comprida, com o miolo quase branco, a volta laranja e os "diamantes de choque" (os
+pontos claros em fila dos jatos de verdade), versão 9.0. Inimigos e mísseis usam o mesmo fogo.
 
 ## Cenários
 
 Escolhidos na tela Jogar. A escolha (e a do céu) fica guardada no navegador.
 
-- **Floresta:** mata fechada sem fim, com morros, estrada de terra e três vilas em clareiras. É um quadro de floresta
-  de uns 395 m (modelo [a forest (3) with a road at night for game](https://sketchfab.com/3d-models/a-forest-3-with-a-road-at-night-for-game-61f8c7817fe6457fb26e4814cfc48a3f),
+- **Floresta:** mata fechada sem fim, com serra, um rio e três vilas na beira da água. O chão tem duas camadas. A de baixo é
+  um quadro de floresta de uns 395 m (modelo [a forest (3) with a road at night for game](https://sketchfab.com/3d-models/a-forest-3-with-a-road-at-night-for-game-61f8c7817fe6457fb26e4814cfc48a3f),
   por dasy444, CC BY 4.0, em `cenarios/floresta/`) repetido lado a lado e espelhado a cada quadro, para o relevo e a
-  textura do chão emendarem sem degrau. Para não pesar:
+  textura do chão emendarem sem degrau. Por cima dele vem a serra (versão 9.0): um relevo de 20,48 km de lado, até 771 m de
+  altura, que também se repete sem emenda, com vales cavados por uma conta de erosão feita fora do jogo
+  (`cenarios/floresta/serra.bin`: alturas em 1/64 de metro, um ponto a cada 80 m) e um rio no fundo. Para não pesar:
   - árvores em 3D só perto do avião e só para o lado em que a câmera olha;
   - mais longe, até o horizonte, "fotos de lado" das árvores montadas pelo próprio jogo, cada vez mais ralas;
   - o alcance das árvores se ajusta sozinho: diminui se o jogo ficar lento e aumenta se sobrar fôlego.
-- **Cidade:** uma cidade grande de uns 11 x 10 km, cercada de floresta. É uma grade de quadras de 860 x 744 m (o
-  tamanho das quadras do modelo 3D do centro), cada uma com 4 x 4 lotes separados por ruas; entre as quadras, avenidas.
-  No meio ficam as 9 quadras do modelo 3D (o centro, com prédios de até 350 m); em volta, uns 15 mil prédios feitos pelo
-  jogo, altos perto do centro (torres de vidro de até 300 m) e mais baixos longe dele, com uma torre aqui e outra ali.
+- **Cidade:** uma cidade grande de uns 11 x 10 km, de contorno recortado, com bairros de casas na beirada, um rio com uma
+  ponte em cada avenida e, em volta, lavouras com sítios e estradas até a mata e a serra. É uma grade de quadras de
+  860 x 744 m (o tamanho das quadras do modelo 3D do centro), cada uma com 4 x 4 lotes separados por ruas; entre as
+  quadras, avenidas. No meio ficam as 9 quadras do modelo 3D (o centro, com prédios de até 350 m); em volta, prédios feitos
+  pelo jogo, altos perto do centro (torres de vidro de até 300 m) e mais baixos longe dele, com uma torre aqui e outra ali.
   As paredes são fotos de fachadas de verdade do [ambientCG](https://ambientcg.com/) (CC0: vidro escuro, vidro verde,
   escritório branco, tijolo, concreto e tijolo com pilares), e o vidro reflete o céu. Entre os prédios há praças,
-  estacionamentos e bosques: pedaços da mata do cenário floresta, com as mesmas árvores. A leste fica o aeroporto
-  (o terminal, pista de 3 km, taxiways e hangares). Dá para voar entre os prédios e bater neles (e os caças que vêm
-  atrás também batem). O tipo de cada lote fica numa textura pequena, lida pelo chão e pelo gerador dos prédios.
+  estacionamentos e bosques (pedaços da mata do cenário floresta, com as mesmas árvores), árvores de rua e trânsito nas
+  avenidas. À noite as janelas, os postes e os faróis acendem. A leste fica o aeroporto (o terminal, pista de 3 km, taxiways
+  e hangares). Dá para voar entre os prédios e bater neles (e os caças que vêm atrás também batem). O tipo de cada lote fica
+  numa textura pequena, lida pelo chão e pelo gerador dos prédios.
 - **Açores:** um arquipélago de uns 51 x 53 km. A Ilha do Pico, com o vulcão de 2.350 m (relevo e foto de satélite do
   modelo [Ilha do Pico, Azores, Portugal](https://sketchfab.com/3d-models/ilha-do-pico-azores-portugal-54f9cfe3429741089dc22ec37a8839f4),
   por CMPLab, CC BY 4.0; dados ALOS AW3D30 e Landsat), e ao sul as ilhas do Fogo e da Brava, com a cratera do vulcão
@@ -116,6 +130,19 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 9.0**, o que mudou na aparência:
+  - **Ar:** a névoa tem altura (mais grossa no vale, some lá em cima), puxa para a cor do céu daquele lado e acende em volta
+    do sol.
+  - **Nuvens:** cada uma é um monte de tufos com 16 imagens tiradas de uma nuvem 3D (`efeitos/nuvem_a` e `nuvem_b`), que
+    guardam a luz vinda de seis lados; o jogo mistura as seis conforme o sol, então a mesma imagem serve para qualquer céu.
+    Andam com o vento, e dá para se esconder dentro delas.
+  - **Mar:** ondas em várias escalas, espuma na crista e na beira das ilhas, mais forte no nublado e na tempestade.
+  - **Explosões:** as mesmas sequências de imagens de antes, agora com uma nuvem de fogo que esfria e vira fumaça levada pelo
+    vento, onda de choque que entorta a imagem, luz do fogo no chão e nos caças, e a marca queimada que fica no chão.
+  - **Velocidade:** acima de uns 1.400 km/h passam riscos no ar, e ao cruzar a velocidade do som aparece o cone de vapor.
+    Rente ao chão ou à água, o caça levanta poeira ou respingos.
+  - **Noite e chuva:** estrelas, lua, janelas e postes acesos, luzes da pista e das vilas; na tempestade, chuva, raios que
+    clareiam as nuvens e trovão.
 - **Rastros** (versão 8.1): nas curvas fechadas sai um risco branco da ponta de cada asa (o ar que condensa), no caça
   do jogador e nos do computador; aparece a partir de uns 23° por segundo de curva e fica cheio perto dos 43°. Os mísseis
   e foguetes deixam uma trilha de fumaça contínua, que alarga e some em uns 3,6 s (antes eram bolinhas, que a mais de
@@ -150,14 +177,15 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Céus
 
-Três fotos de céu do [Poly Haven](https://polyhaven.com/hdris/skies) (licença CC0), na versão "só céu", que fica boa
-vista do alto. A luz do sol, a névoa e a cor das nuvens acompanham cada foto.
+Sete céus, escolhidos na tela Jogar. A luz do sol, a névoa, as ondas e a cor das nuvens acompanham cada um.
 
-- **Dia com nuvens** (Kloofendal 48d Partly Cloudy)
-- **Entardecer** (Kloppenheim 06)
-- **Nublado** (Kloofendal Overcast)
+- **Dia com nuvens** (Kloofendal 48d Partly Cloudy), **Entardecer** (Kloppenheim 06) e **Nublado** (Kloofendal Overcast): fotos
+  de céu do [Poly Haven](https://polyhaven.com/hdris/skies) (licença CC0), na versão "só céu", que fica boa vista do alto.
+- **Amanhecer**, **Noite** (com lua e estrelas), **Neblina** (rente ao chão: do alto o céu está limpo) e **Tempestade** (com
+  chuva e raios), da versão 9.0: pintados pelo computador, fora do jogo, a partir de nuvens 3D.
 
-As fotos ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte, em 8192 px (telas grandes) e 4096 px.
+As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. As três fotos têm 8192 px (telas grandes) e
+4096 px; os quatro céus pintados, só 4096 px. As miniaturas do menu terminam em `_mini9.jpg`.
 
 ## Modos
 
@@ -166,10 +194,14 @@ As fotos ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte, em
   piloto. No nível 1 são 2 caças com pilotos fracos, que usam 60% da curva, atiram pouco e demoram a lançar mísseis; cada
   nível traz um caça a mais (até 8), com pilotos que curvam mais apertado, atiram melhor, antecipam para onde você vai,
   fogem de quem está atrás deles e usam mais os flares. Ao passar de nível o casco ganha um conserto de 25%.
+  - **Ás** (versão 9.0): a cada 3 níveis, um dos caças é vermelho e tem nome. Tem o dobro da vida, pilota como quem está 3
+    níveis à frente e vale 100 pontos a mais.
+  - **Caixa de suprimento** (versão 9.0): nos níveis pares, e em todos do 15 em diante, uma caixa desce de paraquedas.
+    Passando perto, o casco ganha 35% e as armas voltam. Ela some em 75 s.
 - **Mata-mata 5 × 5:** a sua equipe (você e mais 4 caças do computador, a equipe 1) contra outra de 5, por 5 minutos.
   Cada equipe nasce de um lado do mapa; quem cai volta na base da equipe uns segundos depois. Ganha a equipe com mais
   pontos (a soma dos pontos dos pilotos). No fim aparece o placar das duas equipes, do melhor para o pior; os 3
-  primeiros da equipe que venceu ganham medalha. Os companheiros aparecem com um losango verde e o nome; em cima, no
+  primeiros da equipe que venceu ganham medalha, e os números do seu voo ficam embaixo. Os companheiros aparecem com um losango verde e o nome; em cima, no
   meio, o placar das equipes e o relógio; no canto, quem derrubou quem. Na pausa dá para ver o placar.
 
 ## Vida e pontos
@@ -203,21 +235,26 @@ As fotos ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte, em
   meio puxado). Entre duas salvas há 3 s de espera. São 3 salvas e elas não voltam sozinhas: acabando, só quando você cair
   e renascer no mata-mata (na sobrevivência, no próximo voo). Os inimigos seguem as mesmas regras.
 
+- **Nuvens** (versão 9.0): entrando numa nuvem com um míssil atrás, há 70% de chance de ele perder o rumo (um sorteio por
+  míssil).
+
 No mata-mata, quem cai volta na base com todas as armas e o tanque cheios.
 
-Na tela: a mira é uma cruz pequena que mostra para onde o nariz aponta e fica vermelha quando há um inimigo embaixo dela.
-Em volta dela fica o círculo tracejado do míssil: verde vazio, laranja travando e vermelho travado. Assim que um inimigo
-entra no círculo, a assistência suave vai levando o nariz até ele, até 25° por segundo, sem precisar de trava; o manche
-manda mais que ela. À esquerda do círculo fica
-a velocidade; à direita, a gasolina. As caixas azuis marcam os inimigos com a distância e a vida, com uma barra de vida em cima, e cada acerto seu mostra o
-dano em cima do inimigo; com o míssil travado, a
-caixa fica vermelha e redonda. Com a mira travada (1,25 s atrás do inimigo, o anel laranja fechado), a assistência leva o
-nariz até o ponto onde os tiros vão encontrar o inimigo, até 90° por segundo. Para sair, puxe o manche para o lado
-contrário. A trava também solta se o nariz desvia mais de 17° desse ponto, se o inimigo fica de lado ou passa de 3.000 m.
-A seta na borda aponta para o inimigo mais perto quando ele está fora da tela.
+Na tela (refeita na versão 9.0): a mira é uma cruz pequena que mostra para onde o nariz aponta e fica vermelha quando há um
+inimigo embaixo dela. Em volta dela fica o círculo tracejado do míssil: verde vazio, laranja travando e vermelho travado.
+Assim que um inimigo entra no círculo, a assistência suave vai levando o nariz até ele, até 25° por segundo, sem precisar de
+trava; o manche manda mais que ela. O arco à esquerda da mira é o casco (verde, amarelo, vermelho) e o da direita, a
+gasolina, com a velocidade e a altitude ao lado. Cada arma tem um botão redondo com um anel: um pedaço por míssil, foguete ou
+salva, e o que está voltando vai enchendo. As marcas azuis acompanham os inimigos com a distância e a barra de vida, e cada
+acerto seu mostra o dano em cima do inimigo; com o míssil travado, a marca fica vermelha e redonda. Com a mira travada (1,25 s
+atrás do inimigo, o anel laranja fechado), a assistência leva o nariz até o ponto onde os tiros vão encontrar o inimigo, até
+90° por segundo. Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
+ponto, se o inimigo fica de lado ou passa de 3.000 m. A seta na borda aponta para o inimigo mais perto quando ele está fora da
+tela. Um míssil inimigo aparece numa placa vermelha com a distância, e um triângulo em volta da mira mostra de que lado ele
+vem.
 
 **Radar:** no canto de cima, à esquerda, nos combates. Você é o triângulo branco no centro, com a frente do caça para
-cima; vermelho é inimigo, verde é companheiro, e cada triângulo aponta para onde aquele caça voa. O círculo de dentro
+cima; vermelho é inimigo, verde é companheiro, laranja é um ás, amarelo é a caixa de suprimento, e cada triângulo aponta para onde aquele caça voa. O círculo de dentro
 marca 5,5 km, o alcance do míssil; quem está a mais de 10 km fica na borda, mais apagado.
 
 ## Explosões
@@ -305,7 +342,9 @@ Há dois jeitos de pilotar, escolhidos em Configurações:
 - **Profissional** (o de antes): para o lado só inclina as asas; para curvar, incline e puxe o manche. Dá para fazer
   looping e voar de cabeça para baixo.
 
-A curva mais fechada é a mesma nos dois: o que muda é só como o manche pede a curva.
+A curva mais fechada é a mesma nos dois: o que muda é só como o manche pede a curva. No fácil, desde a versão 9.0, a câmera
+fica firme nas curvas (inclina só 28% do que o caça inclina) e uma ajuda puxa o nariz sozinha na última hora, para não bater
+no chão; as duas coisas desligam em Configurações.
 
 | Tecla     | O que faz                                   |
 | --------- | ------------------------------------------- |
@@ -324,6 +363,12 @@ A curva mais fechada é a mesma nos dois: o que muda é só como o manche pede a
 | R         | Recomeçar (nos combates, começa tudo de novo) |
 | H         | Mostrar ou esconder a lista de comandos     |
 
+**Controle de videogame** (versão 9.0; os nomes são os do Xbox): analógico esquerdo pilota, RT acelera, LT freia, A ou RB
+atira, B lança o míssil guiado, X o foguete, Y solta os flares, LB olha para trás, Select troca a câmera e Start pausa.
+
+**Mouse** (versão 9.0, liga em Configurações): ele vira o manche; o botão esquerdo atira, o direito lança o míssil guiado e o do
+meio solta os flares.
+
 ## No celular
 
 O jogo é só na horizontal: com o celular em pé ele pausa e pede para deitar o aparelho. Ao decolar, entra em tela cheia.
@@ -335,9 +380,9 @@ O jogo é só na horizontal: com o celular em pé ele pausa e pede para deitar o
   com a quantidade que sobra de cada um.
 - **Em cima:** olhar para trás (segure), trocar câmera e pausar.
 
-Os botões têm ícones (as quantidades de míssil, foguete e flares aparecem embaixo de cada um). As mensagens e os avisos
-aparecem embaixo do avião, à esquerda dos botões, para não tapar a vista. A velocidade e a gasolina ficam dos lados do
-círculo da mira.
+Os botões são redondos, com o ícone da arma e o anel de munição; em Configurações dá para mudar o tamanho (80% a 130%) e a
+força deles (30% a 100%). As mensagens e os avisos aparecem embaixo do avião, à esquerda dos botões, para não tapar a vista. O
+celular vibra quando você é atingido e quando derruba alguém (Android).
 
 No celular os gráficos começam no médio (texturas menores, menos árvores e um alcance menor das texturas do chão), para
 rodar liso; dá para trocar em Configurações. Os caças do computador, de longe (mais de 700 m), viram uma silhueta
@@ -347,14 +392,15 @@ simples do mesmo tamanho, para não pesar.
 
 Em **Configurações**, na parte **Jogar sem internet**:
 
-- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 60 MB; no celular, as versões menores das
-  texturas). Depois disso o jogo abre e roda sem internet. Se a internet cair no meio, é só tocar de novo para continuar.
+- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 41 MB no computador e 36 MB no celular, com as versões
+  menores das texturas). Depois disso o jogo abre e roda sem internet. Se a internet cair no meio, é só tocar de novo para continuar.
 - **Instalar o app** (Chrome e Edge, no Android e no computador) põe o jogo com ícone próprio, em tela cheia e deitado.
   No iPhone e no iPad: Compartilhar → Adicionar à Tela de Início.
 
 Quem guarda os arquivos é o service worker (`sw.js`): a página vem da internet quando dá, para pegar a versão nova; o
 resto vem da cópia guardada, e o que o jogo carregar com internet também fica guardado. O manifesto do app é o
-`manifest.webmanifest` e os ícones ficam em `icones/`.
+`manifest.webmanifest` e os ícones ficam em `icones/` (`voo9-*.png`, o caça contra o sol, da versão 9.0). No aparelho com o
+app instalado, o jogo tira da cópia guardada os arquivos que as versões novas não usam mais (`limparCopiasVelhas()`).
 
 O botão **Atualizar versão**, no menu principal, compara a versão do aparelho com a publicada e, se houver uma nova, instala e
 recarrega o jogo. Os valores mudados na tabela de ajustes continuam guardados.
@@ -376,11 +422,12 @@ recarrega o jogo. Os valores mudados na tabela de ajustes continuam guardados.
 - **Estol:** abaixo de 270 km/h as asas perdem sustentação. O nariz cai aos poucos, o caça afunda e aparece o aviso
   ESTOL até ganhar velocidade de novo. Segurando o freio até os 250 km/h, ele estola: é só soltar o freio e baixar o nariz.
 - **Teto:** acima de 12.000 m o ar fica rarefeito e o caça perde velocidade.
-- **Batida:** bater no chão, numa árvore, numa construção ou na água explode o caça (ou faz o respingo). No voo livre o
+- **Batida:** bater no chão, numa árvore, numa construção ou na água explode o caça (ou faz o respingo). Perto de bater
+  aparece o aviso SUBA e, no controle fácil, a ajuda puxa o nariz sozinha. No voo livre o
   voo recomeça sozinho; na sobrevivência, acaba o voo; no mata-mata, você volta na base da equipe.
 
-O mundo não tem fim: na floresta, o quadro de mata se repete em todas as direções; em volta da cidade, a mata continua
-(o chão é uma textura de 1,6 km que se repete); nas ilhas, o mar continua em volta. As árvores e as nuvens são reposicionadas em volta do avião
+O mundo não tem fim: na floresta, a mata e a serra se repetem em todas as direções; em volta da cidade vêm as lavouras e
+depois a mata; nas ilhas, o mar continua em volta. As árvores e as nuvens são reposicionadas em volta do avião
 enquanto ele voa.
 
 ## Como publicar uma versão nova
@@ -394,3 +441,6 @@ Se um arquivo do jogo mudar mantendo o mesmo nome (um modelo, uma textura, um so
 `sw.js` (`ARQUIVOS`) e em `index.html` (`CACHE_ARQUIVOS`): assim quem baixou o jogo recebe o arquivo novo. Arquivo novo,
 com nome novo, não precisa disso; só precisa entrar na lista de `arquivosDoJogo()` no `index.html`, para o "Baixar
 tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares) e no `ajustes.html`.
+
+**Arquivos sem uso desde a versão 9.0:** `modelos/f14.glb`, `f16.glb`, `f18.glb` e `viper.glb` com as suas fotos `.jpg`,
+`icones/icone-*.png` e as miniaturas `ceu/*_mini.jpg` e `cenarios/*_mini.jpg`. Ficaram na pasta de propósito.

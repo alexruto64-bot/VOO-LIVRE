@@ -1,6 +1,6 @@
 // Service worker do Voo Livre: guarda o jogo no aparelho para ele abrir e rodar sem internet.
-// - As páginas (o jogo e a tabela de ajustes) vêm da rede quando dá (para pegar a versão nova); sem rede, ou com a rede
-//   lenta, vêm da cópia guardada.
+// - As páginas (o jogo e a tabela de ajustes) e o manifesto (nome e ícone do app) vêm da rede quando dá (para pegar a
+//   versão nova); sem rede, ou com a rede lenta, vêm da cópia guardada.
 // - Os outros arquivos do jogo (modelos, texturas, sons) vêm da cópia guardada; o que ainda não estiver guardado vem
 //   da rede e fica guardado. O botão "Baixar tudo" da tela de início guarda de uma vez o que falta.
 // - As fontes do Google vêm da cópia guardada e são atualizadas por trás quando há internet.
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (req.mode === 'navigate' && url.origin === location.origin) {
+  if (url.origin === location.origin && (req.mode === 'navigate' || url.pathname.endsWith('.webmanifest'))) {
     e.respondWith(pagina(req, e));
   } else if (url.origin === location.origin) {
     if (req.headers.has('x-voo-baixar')) return;      // o "Baixar tudo" da página guarda o arquivo ele mesmo
@@ -39,7 +39,8 @@ self.addEventListener('fetch', (e) => {
 // navegador guardar a página por 10 minutos: no-cache faz perguntar ao site se ela mudou, para a versão nova chegar logo.
 async function pagina(req, e) {
   const cache = await caches.open(PAGINA);
-  const chave = new URL(req.url).pathname.endsWith('/ajustes.html') ? 'ajustes.html' : './';
+  const caminho = new URL(req.url).pathname;
+  const chave = caminho.endsWith('/ajustes.html') ? 'ajustes.html' : caminho.endsWith('.webmanifest') ? 'manifest.webmanifest' : './';
   const rede = fetch(new Request(req, { cache: 'no-cache' })).then((r) => {
     if (r.ok && !r.redirected) cache.put(chave, r.clone());
     return r;
