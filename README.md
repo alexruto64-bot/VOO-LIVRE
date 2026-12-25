@@ -21,9 +21,9 @@ o caça e o cenário escolhidos, com a câmera passeando em volta dele:
 - **Jogar:** modo, caça, cenário (com miniaturas, `cenarios/*_mini9.jpg`) e céu, e o botão Decolar. As escolhas ficam
   guardadas no navegador.
 - **Configurações:** gráficos em baixo, médio ou alto (o jogo recarrega para trocar); brilho de luz, sombras do sol e
-  resolução automática (ligam e desligam na hora); volume geral, da música, dos efeitos e do rádio dos pilotos; o jeito de
+  resolução automática (ligam e desligam na hora); o que aparece na tela do voo (mais avisos e os quadros por segundo); volume geral, da música, dos efeitos e do rádio dos pilotos; o jeito de
   pilotar (fácil ou profissional); sensibilidade do manche; tamanho e força dos botões do celular; inverter o manche; ajuda
-  para não bater no chão; câmera firme nas curvas; pilotar com o mouse; câmera tremendo com as explosões; vibração; e o jogo
+  para não bater no chão; voltar a voar reto com o manche solto; câmera firme nas curvas; pilotar com o mouse; câmera tremendo com as explosões; vibração; e o jogo
   sem internet. A pausa também abre as Configurações (menos os gráficos, que só mudam no menu).
 - **Como jogar:** os comandos do teclado e do celular, as armas, os pontos e os modos.
 - **Créditos:** de onde vem cada modelo, textura, céu, som e música.
@@ -32,9 +32,12 @@ Gráficos: **alto** (o padrão no computador) tem as texturas grandes, mais árv
 no celular) usa texturas menores e menos árvores; **baixo** é o médio com menos pixels na tela, sem suavizar o
 serrilhado, com menos fumaça e com as árvores e os detalhes do chão mais perto.
 
-**Resolução automática** (versão 9.0): o jogo mede o tempo de cada quadro. Se ficar lento, encurta o alcance das árvores e
-depois desenha a cena em 85%, 72% ou 60% do tamanho da tela, com um pouco de nitidez por cima (botões e textos continuam no
-tamanho certo). Sobrando fôlego, volta sozinho. O nível em que parou fica guardado no navegador (`voo-fluidez-*`).
+**Resolução automática** (refeita na versão 9.1): o jogo mede o tempo de cada quadro. Se ficar lento, encurta o alcance das
+árvores, refaz as sombras menos vezes e desenha a cena num tamanho menor que o da tela (até 50% no celular e 60% no
+computador), com um pouco de nitidez por cima; botões e textos continuam no tamanho certo. Sobrando fôlego, volta sozinho. No
+celular ele desenha 60 quadros por segundo mesmo numa tela de 90 ou 120 Hz, para não esquentar o aparelho; se nem no nível
+mais leve der 60, fica em 30 firmes. O nível em que parou fica guardado no navegador (`voo-fluidez2-*`). Em Configurações dá
+para mostrar os quadros por segundo durante o voo.
 
 No menu dá para usar as setas ↑ ↓, Enter e Esc, e as opções fazem um tique ao passar e ao escolher. O recorde da
 sobrevivência (pontos e nível) fica guardado neste navegador e aparece no menu; quando você o bate, o fim de voo mostra
@@ -46,7 +49,7 @@ patente aparece no menu e no fim de voo.
 Em Configurações, **Abrir a tabela** leva à página `ajustes.html`, com todos os valores do jogo. Cada jogo tem a sua página
 (Sobrevivência, Mata-mata e Voo livre), e na Sobrevivência cada nível, de 1 a 15, tem os seus valores; depois do 15, o jogo
 segue com os do 15. Dentro de cada página, os valores ficam por categoria: Caça, Mira e assistência, Tiro, Míssil teleguiado,
-Míssil normal, Flares e nuvens, Pilotos do computador, Ondas de inimigos ou Partida, Caixas e ases, e Radar.
+Míssil normal, Flares e nuvens, Pilotos do computador, Ondas de inimigos ou Partida, Caixas e ases, Rádio dos pilotos e Radar.
 
 O que você muda lá fica guardado neste navegador (`localStorage` `voo-ajustes`) e vale a partir do próximo voo; o menu avisa
 quando há valores mudados. Para valer para todos os jogadores, é preciso mudar os padrões em `valores.js`, que é a lista única
@@ -68,7 +71,7 @@ licença CC BY 4.0 (uso livre com crédito ao autor):
   de pouso, que vinha baixado.
 
 Os arquivos ficam em `modelos/` (formato glTF binário) e são carregados só quando o caça é escolhido: `<caça>_9.glb` no
-gráfico alto e `<caça>_9_peq.glb` no médio e no baixo. Foram refeitos na versão 9.0 a partir dos mesmos modelos: já na
+gráfico alto e `<caça>_91_peq.glb` (mais leve, versão 9.1) no médio e no baixo. Foram refeitos na versão 9.0 a partir dos mesmos modelos: já na
 posição do jogo (nariz em -Z, centro na origem, em metros), texturas em WebP, vidro da cabine que reflete o céu e dois nós,
 "perto" (o caça completo) e "longe" (simples, para quem está distante). O F-16D perdeu o trem de pouso baixado e ganhou os
 dois pilotos.
@@ -121,7 +124,8 @@ dos Açores ficam em `cenarios/acores/` (4096 px, ou 2048 px no celular), montad
 Brava (ainda sobram umas nuvens na foto do Pico).
 
 **Construções:** vila, o centro da cidade e o aeroporto são modelos glTF em `cenarios/construcoes/`, cada um com um
-mapa das alturas das partes sólidas visto de cima, que é a colisão (dá para bater nos prédios e voar entre eles).
+mapa das alturas das partes sólidas visto de cima, que é a colisão (dá para bater nos prédios e voar entre eles). No gráfico
+médio e no baixo entram as versões leves, `<nome>_91_peq.glb`, com menos triângulos e texturas menores.
 Origem e licença dos três modelos a confirmar.
 
 **Tamanhos:** tudo foi conferido ao lado do caça (15 a 19 m de comprimento), para nenhum prédio ficar menor que ele:
@@ -130,6 +134,13 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 9.1**, o jogo leve no celular, com a mesma aparência:
+  - o chão é desenhado em ladrilhos: detalhado perto e simples longe, e só o que a câmera vê;
+  - tiros, brilhos, chamas e mísseis vão para a placa de vídeo em lotes, uma chamada para todos de cada tipo;
+  - a tela do voo (mira, marcas, radar) é desenhada numa chamada só, pela placa de vídeo;
+  - o serrilhado é alisado numa passada no fim do quadro, e o brilho de luz usa menos etapas;
+  - tudo o que só aparece no combate (explosões, flares, mísseis) fica pronto com o menu na tela, para não travar no meio do voo;
+  - à noite, a cauda do caça não tem mais luz; ficam as das pontas das asas.
 - **Versão 9.0**, o que mudou na aparência:
   - **Ar:** a névoa tem altura (mais grossa no vale, some lá em cima), puxa para a cor do céu daquele lado e acende em volta
     do sol.
@@ -191,9 +202,11 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
 
 - **Voo livre:** só você, o caça e o céu.
 - **Sobrevivência:** só você contra ondas de caças inimigos, até acabar a vida. Os caças são iguais ao seu; o que muda é o
-  piloto. No nível 1 são 2 caças com pilotos fracos, que usam 60% da curva, atiram pouco e demoram a lançar mísseis; cada
+  piloto. No nível 1 são 2 caças com pilotos fracos, que usam metade da curva, atiram pouco e demoram a lançar mísseis; cada
   nível traz um caça a mais (até 8), com pilotos que curvam mais apertado, atiram melhor, antecipam para onde você vai,
   fogem de quem está atrás deles e usam mais os flares. Ao passar de nível o casco ganha um conserto de 25%.
+  - **Quantos atacam** (versão 9.1): até o nível 3, um inimigo por vez persegue você; do 4 ao 8, dois; do 9 em diante, três.
+    Os outros dão voltas em volta da briga até sobrar uma vaga. No mata-mata, no máximo dois atacam você ao mesmo tempo.
   - **Ás** (versão 9.0): a cada 3 níveis, um dos caças é vermelho e tem nome. Tem o dobro da vida, pilota como quem está 3
     níveis à frente e vale 100 pontos a mais.
   - **Caixa de suprimento** (versão 9.0): nos níveis pares, e em todos do 15 em diante, uma caixa desce de paraquedas.
@@ -213,6 +226,8 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
   sozinho, sem ninguém mais ter acertado nele, ganha mais 30 pontos.
 - Um caça que bate no chão ou num prédio dá os pontos que faltavam para quem o atacou por último ou, se ninguém, para
   quem ele perseguia: fugir rente aos obstáculos derruba quem vem atrás.
+- **Dano em você** (versão 9.1): o que os inimigos acertam tira só parte da vida: 40% do dano no nível 1 da sobrevivência,
+  subindo até 60% no nível 10, e 50% no mata-mata.
 - **Caças do computador:** são iguais ao seu: mesma velocidade, gasolina, curva, travas, armas e munição. Um caça do
   computador que deixa você 1,2 s dentro do círculo dele, a até 5,5 km, lança um míssil guiado. Toca um bipe e aparece o
   aviso MÍSSIL, com a distância. Uma curva bem fechada no último segundo faz o míssil passar direto, e os flares enganam,
@@ -224,7 +239,8 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
 
 - **Metralhadora** (Z): tiros infinitos, 13 por segundo, que saem 3.420 km/h mais rápidos que o caça. Atirando, a câmera dá um zoom de 50%. Fique atrás de um
   inimigo, a até 2.500 m, com a cruz da mira em cima dele por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça
-  segue o inimigo sozinho.
+  segue o inimigo sozinho. Com um inimigo a até 5° da cruz, o tiro já sai para o ponto onde ele vai estar, e na conta do seu
+  tiro o inimigo é 50% maior do que parece (versão 9.1).
 - **Míssil guiado** (Espaço): 4 por vez. Só lança com alvo travado: o inimigo precisa ficar 1,2 segundo dentro do círculo
   tracejado (uns 14° em volta da cruz), a até 5,5 km. Com alguém dentro, o círculo cresce. Depois do tempo, o círculo e a
   caixa dele ficam vermelhos. Se ele sair do círculo, a trava cai. Voa a 5.000 km/h e curva 120° por segundo; se o alvo sai da frente dele, perde a trava e segue reto. Um míssil
@@ -240,18 +256,21 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
 
 No mata-mata, quem cai volta na base com todas as armas e o tanque cheios.
 
-Na tela (refeita na versão 9.0): a mira é uma cruz pequena que mostra para onde o nariz aponta e fica vermelha quando há um
-inimigo embaixo dela. Em volta dela fica o círculo tracejado do míssil: verde vazio, laranja travando e vermelho travado.
+Na tela (refeita na 9.0 e limpa na 9.1): a mira é uma cruz pequena que mostra para onde o nariz aponta e fica vermelha quando
+há um inimigo embaixo dela. Em volta dela fica o círculo tracejado do míssil: verde vazio, laranja travando e vermelho travado.
 Assim que um inimigo entra no círculo, a assistência suave vai levando o nariz até ele, até 25° por segundo, sem precisar de
 trava; o manche manda mais que ela. O arco à esquerda da mira é o casco (verde, amarelo, vermelho) e o da direita, a
-gasolina, com a velocidade e a altitude ao lado. Cada arma tem um botão redondo com um anel: um pedaço por míssil, foguete ou
-salva, e o que está voltando vai enchendo. As marcas azuis acompanham os inimigos com a distância e a barra de vida, e cada
-acerto seu mostra o dano em cima do inimigo; com o míssil travado, a marca fica vermelha e redonda. Com a mira travada (1,25 s
+gasolina; a velocidade e a altitude ficam embaixo do radar. Cada arma tem um botão redondo com um anel: um pedaço por míssil, foguete ou
+salva, e o que está voltando vai enchendo. As marcas azuis acompanham os inimigos; a barra de vida aparece em quem já
+levou dano, e a distância, em quem está na mira do míssil; com o míssil travado, a marca fica vermelha e redonda. Com a mira travada (1,25 s
 atrás do inimigo, o anel laranja fechado), a assistência leva o nariz até o ponto onde os tiros vão encontrar o inimigo, até
 90° por segundo. Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
 ponto, se o inimigo fica de lado ou passa de 3.000 m. A seta na borda aponta para o inimigo mais perto quando ele está fora da
 tela. Um míssil inimigo aparece numa placa vermelha com a distância, e um triângulo em volta da mira mostra de que lado ele
 vem.
+
+Os avisos são poucos e curtos. Quem quiser ver também a legenda do rádio, quem derrubou quem, os números de dano, os seus pontos
+e as explicações liga **Mostrar mais avisos** em Configurações.
 
 **Radar:** no canto de cima, à esquerda, nos combates. Você é o triângulo branco no centro, com a frente do caça para
 cima; vermelho é inimigo, verde é companheiro, laranja é um ás, amarelo é a caixa de suprimento, e cada triângulo aponta para onde aquele caça voa. O círculo de dentro
@@ -281,7 +300,9 @@ Os sons ficam em `SONS/`.
   (`AVIAO PASSANDO 1.mp3`). O som vem do lado em que o caça está.
 - **Míssil vindo:** os bipes de `MISSEL CHEGANDO.mp3` repetem enquanto um míssil persegue você e ficam mais agudos
   quando ele chega perto.
-- **Explosões:** no ar, no chão (com destroços caindo), pequenas e na água.
+- **Explosões:** no ar, no chão (com destroços caindo) e na água. O míssil explodindo (versão 9.1) tem três sons que se revezam,
+  `missil_explode_1.mp3`, `_2` e `_3`, montados pelo computador a partir das gravações abaixo: um estalo seco, a pancada e o ronco
+  que vai embora. De longe chega mais abafado.
 
 Do Freesound, licença CC0:
 [Idle F-22 Jet Plane](https://freesound.org/people/qubodup/sounds/187734/),
@@ -296,33 +317,32 @@ Do Freesound, licença CC0:
 [Deep Explosion with Falling Debris](https://freesound.org/people/Robo9418/sounds/841831/), por Robo9418;
 [CTS 7290](https://freesound.org/people/areniporgen/sounds/693421/), por areniporgen.
 
-**Rádio dos pilotos** (versão 8.1, em `radio/`): nos combates a equipe conversa pelo rádio. No mata-mata falam os 4
-companheiros, cada um com a sua voz, e o Comando; na sobrevivência, só o Comando. Momentos em que falam:
+**Rádio dos pilotos** (refeito na versão 9.1, em `radio/`): nos combates a equipe conversa pelo rádio, mas pouco. No mata-mata
+falam os companheiros e o Comando; na sobrevivência, só o Comando. Momentos em que falam:
 
 | Quando | Quem fala | Exemplo |
 | --- | --- | --- |
-| Começo do combate | Comando e um companheiro | "Esquadrão, armas liberadas. Boa caçada." |
-| Um companheiro derruba um inimigo | Ele mesmo | "Alvo abatido!" |
-| Você derruba um inimigo | Um companheiro ou o Comando | "Boa, líder!" / "Abate confirmado." |
-| Um companheiro é derrubado | Ele e outro da equipe | "Fui atingido! Ejetando!" / "Perdemos um dos nossos!" |
-| Um companheiro apanha (casco abaixo de 55%) | Ele mesmo | "Tenho um na minha cauda!" |
-| Um companheiro lança míssil guiado | Ele mesmo | "Fox dois!" |
-| Um míssil guiado vem em você | Um companheiro ou o Comando | "Líder, míssil na sua cauda! Quebra, quebra!" |
-| Você apanha (casco abaixo de 65% e de 30%) | Um companheiro e o Comando | "Líder, você foi atingido!" |
-| Você é derrubado e volta | Um companheiro e o Comando | "Líder abatido! Líder abatido!" |
-| Nova onda ou nível (sobrevivência) | Comando | "Nova onda de caças chegando." |
-| Último minuto e fim da partida | Comando | "Um minuto para o fim do combate." |
+| Começo do combate | Comando | "Esquadrão, aqui é o Comando. Armas liberadas. Boa caçada!" |
+| Você derruba um inimigo | Um companheiro ou o Comando | "Mandou bem, líder!" / "Abate confirmado." |
+| Um companheiro derruba um inimigo | Ele mesmo | "Peguei ele! Menos um!" |
+| Um companheiro é derrubado | Ele e, às vezes, outro da equipe | "Fui atingido. Ejetando!" / "Perdemos um dos nossos." |
+| Um companheiro está quase caindo (casco abaixo de 40%) | Ele mesmo | "Tem um atrás de mim. Preciso de apoio!" |
+| Você está quase caindo (casco abaixo de 30%) | Comando | "Líder, seu avião está muito danificado. Cuidado!" |
+| Você é derrubado e volta | Um companheiro e o Comando | "O líder caiu! Continuem lutando!" |
+| A cada 3 níveis da sobrevivência | Comando | "Cuidado, líder. Vem gente boa por aí." |
+| Último minuto e fim da partida | Comando | "Falta um minuto. Deem tudo!" |
 
-Toca uma fala por vez: as outras esperam numa fila (até 4), as urgentes passam na frente e as que esperam mais de 5 s
-caem. Cada tipo de fala tem um intervalo mínimo, para não repetir sem parar. Embaixo do placar aparece a legenda com o
-nome de quem falou. O volume fica em Configurações (em 0 o rádio desliga).
+Depois de uma fala, o rádio fica quieto por 20 s (dá para mudar na tabela de ajustes, categoria Rádio dos pilotos); só as
+urgentes furam esse silêncio. Cada tipo de fala tem também um intervalo mínimo, para não repetir. Não há aviso falado de míssil:
+para isso existem a sirene e a placa vermelha. O volume fica em Configurações (em 0 o rádio desliga), e a legenda, em Mostrar mais
+avisos.
 
-As 108 falas foram geradas com as vozes Daniel e Maria do Windows, com tom e ritmo diferentes para cada piloto, e
-tratadas para soar como rádio: só a faixa de 420 a 3.000 Hz, volume apertado e um pouco de saturação. Ficam todas em
-fila num arquivo só (`radio/vozes_1.bin`, 8.000 amostras por segundo, 8 bits em lei mu, 1,8 MB), com o índice e os
-textos em `radio/falas_1.json`. O estalo de quem aperta o botão, o chiado por baixo e o "kshh" de quem solta são
-feitos pelo jogo na hora. Para trocar as falas, gere os dois arquivos com outro número no nome (o jogo guarda os
-arquivos pelo nome) e mude `ARQ_RADIO` no `index.html`.
+As 48 falas foram geradas no computador com o [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), da Supertone (licença
+OpenRAIL-M), todas com a mesma voz (M2), e tratadas para soar como rádio: só a faixa de 270 a 3.700 Hz e o volume apertado. São
+MP3 pequenos, um atrás do outro em `radio/vozes_2.bin` (438 KB), com o índice e os textos em `radio/falas_2.json`; cada fala é
+aberta só na hora de tocar. O estalo de quem aperta o botão, o chiado por baixo e o "kshh" de quem solta são feitos pelo jogo na
+hora. Para trocar as falas, gere os dois arquivos com outro número no nome (o jogo guarda os arquivos pelo nome) e mude
+`ARQ_RADIO` no `index.html`.
 
 **Música** (em `musica/`): o tema do menu toca nas telas do menu, no voo livre e no fim de voo; o de batalha, nos
 combates. A troca é suave e a música abaixa na pausa; o volume dela fica em Configurações. As duas são de Kevin MacLeod
@@ -338,7 +358,8 @@ Há dois jeitos de pilotar, escolhidos em Configurações:
 
 - **Fácil** (o padrão desde a versão 8.0): o manche aponta para onde o caça vai. Para o lado ele já vira, para cima
   sobe e para baixo desce; na diagonal faz os dois juntos. As asas inclinam sozinhas para acompanhar a curva e voltam ao
-  nível quando o manche é solto. O nariz para a 80° para cima ou para baixo (sem looping).
+  nível quando o manche é solto. Meio segundo depois de soltar, sem inimigo na mira, o nariz também volta devagar ao horizonte
+  (versão 9.1; desliga em Configurações). O nariz para a 80° para cima ou para baixo (sem looping).
 - **Profissional** (o de antes): para o lado só inclina as asas; para curvar, incline e puxe o manche. Dá para fazer
   looping e voar de cabeça para baixo.
 
@@ -373,7 +394,8 @@ meio solta os flares.
 
 O jogo é só na horizontal: com o celular em pé ele pausa e pede para deitar o aparelho. Ao decolar, entra em tela cheia.
 
-- **Lado esquerdo:** encoste e arraste para pilotar. O manche aparece onde o dedo encostou. No controle fácil, arraste
+- **Lado esquerdo:** encoste e arraste para pilotar. O manche aparece onde o dedo encostou e, desde a versão 9.1, vai atrás do
+  dedo quando ele se afasta: para virar para o outro lado basta voltar um pouco. No controle fácil, arraste
   para onde o caça deve ir (para o lado vira, para cima sobe); no profissional, para baixo o nariz sobe e para os lados
   inclina as asas.
 - **Lado direito:** os botões de acelerar e frear (segure, um em cima do outro), tiro (segure), míssil, foguete e flares,
@@ -381,7 +403,8 @@ O jogo é só na horizontal: com o celular em pé ele pausa e pede para deitar o
 - **Em cima:** olhar para trás (segure), trocar câmera e pausar.
 
 Os botões são redondos, com o ícone da arma e o anel de munição; em Configurações dá para mudar o tamanho (80% a 130%) e a
-força deles (30% a 100%). As mensagens e os avisos aparecem embaixo do avião, à esquerda dos botões, para não tapar a vista. O
+força deles (30% a 100%). Os poucos avisos aparecem
+embaixo do avião, à esquerda dos botões, e somem logo; a faixa de inimigo abatido e de nível novo passa em cima, embaixo do placar. O
 celular vibra quando você é atingido e quando derruba alguém (Android).
 
 No celular os gráficos começam no médio (texturas menores, menos árvores e um alcance menor das texturas do chão), para
@@ -392,7 +415,7 @@ simples do mesmo tamanho, para não pesar.
 
 Em **Configurações**, na parte **Jogar sem internet**:
 
-- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 41 MB no computador e 36 MB no celular, com as versões
+- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 40 MB no computador e 24 MB no celular, com as versões
   menores das texturas). Depois disso o jogo abre e roda sem internet. Se a internet cair no meio, é só tocar de novo para continuar.
 - **Instalar o app** (Chrome e Edge, no Android e no computador) põe o jogo com ícone próprio, em tela cheia e deitado.
   No iPhone e no iPad: Compartilhar → Adicionar à Tela de Início.
@@ -414,7 +437,7 @@ recarrega o jogo. Os valores mudados na tabela de ajustes continuam guardados.
   então dá para usar um pouco mesmo sem esperar encher. Se acabar com o botão apertado, é preciso soltar para acelerar de
   novo com o que voltou.
 - **Curva:** o nariz gira uns 46° por segundo até 1.000 km/h (mais rápido se estiver devagar); daí até 2.500 km/h o caça
-  vai ficando pesado, até 18° por segundo. No controle fácil o manche para o lado já faz essa curva (as asas inclinam
+  vai ficando pesado, até 28° por segundo. No controle fácil o manche para o lado já faz essa curva (as asas inclinam
   68° sozinhas, só para acompanhar). No profissional é como num caça de verdade: inclinar as asas sozinho não vira;
   incline (← →) e puxe o manche (↓): quanto mais inclinado, mais a puxada vira o nariz.
 - **Sem piloto automático no profissional:** o caça fica na posição em que você deixou. Inclinado, de faca ou de cabeça
@@ -441,6 +464,9 @@ Se um arquivo do jogo mudar mantendo o mesmo nome (um modelo, uma textura, um so
 `sw.js` (`ARQUIVOS`) e em `index.html` (`CACHE_ARQUIVOS`): assim quem baixou o jogo recebe o arquivo novo. Arquivo novo,
 com nome novo, não precisa disso; só precisa entrar na lista de `arquivosDoJogo()` no `index.html`, para o "Baixar
 tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares) e no `ajustes.html`.
+
+**Arquivos sem uso desde a versão 9.1:** `modelos/*_9_peq.glb`, `SONS/explosao_pequena.mp3`, `radio/falas_1.json` e
+`radio/vozes_1.bin`.
 
 **Arquivos sem uso desde a versão 9.0:** `modelos/f14.glb`, `f16.glb`, `f18.glb` e `viper.glb` com as suas fotos `.jpg`,
 `icones/icone-*.png` e as miniaturas `ceu/*_mini.jpg` e `cenarios/*_mini.jpg`. Ficaram na pasta de propósito.
