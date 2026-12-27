@@ -360,6 +360,11 @@ kbd { display: inline-grid; place-items: center; box-sizing: border-box; min-wid
 .fim-placar { display: grid; gap: 6px; }
 #fim .cartao, #pausa .cartao { width: min(470px, 100%); }
 .modos.quatro { grid-template-columns: repeat(4, 1fr); }
+.modos.quatro .modo > span { white-space: nowrap; }
+@media (min-width: 701px) and (max-width: 840px) {
+  .modos.quatro .modo { padding-left: 9px; padding-right: 8px; }
+  .modos.quatro .modo > span { font-size: 19px; letter-spacing: 0.03em; }
+}
 #missoes { grid-template-columns: repeat(3, 1fr); }
 
 /* Telas: início, pausa e erro */
