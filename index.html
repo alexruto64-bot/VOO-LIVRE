@@ -263,6 +263,7 @@ body.toque .recado span { font-size: 11.5px; line-height: 1.25; }
 .arma-flare { --cor: #ffb547; }
 .vidro.vazio { --cor: #ff6a5a; }
 .vidro.vazio .ic { opacity: 0.35; filter: grayscale(1); }
+.vidro.guardado > * { opacity: 0.38; }
 /* alvo travado: o míssil está pronto. Míssil inimigo perto: hora dos flares */
 /* (o que pisca é a transparência de uma camada já pintada: assim o navegador não pinta o botão de novo a cada quadro) */
 .vidro::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none; }
@@ -824,7 +825,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 9.2</p>
+  <p class="capa-versao">Versão 9.3</p>
 </div>
 
 <div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
@@ -847,7 +848,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
       <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
       <div class="menu-versoes">
-        <p class="menu-versao">Versão 9.2</p>
+        <p class="menu-versao">Versão 9.3</p>
         <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
       </div>
     </div>
@@ -1000,7 +1001,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Leme: vira o nariz de lado</dd>
       <dt><kbd>W</kbd><kbd>S</kbd></dt><dd>Segure: W acelera (gasta gasolina), S freia</dd>
       <dt><kbd>Z</kbd></dt><dd>Metralhadora (tiros infinitos, com zoom)</dd>
-      <dt><kbd>Espaço</kbd></dt><dd>Míssil guiado (precisa de alvo travado)</dd>
+      <dt><kbd>Espaço</kbd></dt><dd>Míssil guiado (precisa de alvo travado; nas missões, só caças)</dd>
       <dt><kbd>X</kbd></dt><dd>Foguete, sem guia</dd>
       <dt><kbd>F</kbd></dt><dd>Flares: solte com o míssil perto, em curva fechada</dd>
       <dt><kbd>T</kbd></dt><dd>Segure para olhar para trás</dd>
@@ -1038,7 +1039,7 @@ a.secundario { display: inline-block; text-decoration: none; }
         <ul class="regras icones">
           <li><svg aria-hidden="true" style="color: var(--bom)"><use href="#i-casco"/></svg><span><b>Casco:</b> o arco verde à esquerda da mira é a sua vida. Fica amarelo, depois vermelho, e em zero o caça cai. O número só aparece quando ele está baixo.</span></li>
           <li><svg aria-hidden="true"><use href="#i-gas"/></svg><span><b>Gasolina:</b> o arco azul à direita da mira. Gasta com o acelerador apertado e volta sozinha.</span></li>
-          <li><svg aria-hidden="true" style="color: var(--ambar)"><use href="#i-alvo"/></svg><span><b>Círculo do meio:</b> é a mira do míssil. Laranja: travando. Vermelho: travado, pode lançar.</span></li>
+          <li><svg aria-hidden="true" style="color: var(--ambar)"><use href="#i-alvo"/></svg><span><b>Círculo do meio:</b> é a mira do míssil. Laranja: travando. Vermelho: travado, pode lançar. Nas missões, só aparece com um caça inimigo no ar.</span></li>
           <li><svg aria-hidden="true"><use href="#i-missil"/></svg><span><b>Anel das armas:</b> cada pedaço é um míssil, um foguete ou uma salva de flares, e o que está voltando vai enchendo. O míssil pisca em vermelho com o alvo travado; os flares piscam em amarelo na hora certa de soltar.</span></li>
           <li><svg aria-hidden="true" style="color: var(--perigo)"><use href="#i-alerta"/></svg><span><b>Míssil inimigo:</b> a placa vermelha mostra a distância dele e avisa a hora de soltar os flares. O triângulo vermelho em volta da mira aponta de que lado ele vem.</span></li>
           <li><svg aria-hidden="true" style="color: #5cc0ff"><use href="#i-alvo"/></svg><span><b>Marcas:</b> azul é inimigo, laranja é um ás e verde é companheiro. A barra de vida aparece em quem já levou dano, e a distância, em quem está na mira do míssil. Uma seta azul aponta para o inimigo mais perto quando ele está fora da tela. Nas missões, amarelo é alvo.</span></li>
@@ -1050,7 +1051,7 @@ a.secundario { display: inline-block; text-decoration: none; }
         <h3>Combate</h3>
         <ul class="regras icones">
           <li><svg aria-hidden="true"><use href="#i-tiro"/></svg><span><b>Metralhadora:</b> 5 segundos de tiro certeiro derrubam um caça. Atirando, a câmera dá um zoom. Com o inimigo perto da cruz, o tiro já sai para onde ele vai estar: não precisa acertar em cheio. Fique atrás dele, a até 2,5 km, com a cruz em cima por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça segue o inimigo sozinho. Para sair da trava, puxe o manche para o outro lado.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-missil"/></svg><span><b>Míssil guiado:</b> deixe o inimigo dentro do círculo, a até 5,5 km, por 1,2 segundo: o círculo e a marca dele ficam vermelhos e dá para lançar. Com alguém dentro, o círculo cresce. Se o inimigo sair dele, a trava cai. Tira 50% da vida.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-missil"/></svg><span><b>Míssil guiado:</b> deixe o inimigo dentro do círculo, a até 5,5 km, por 1,2 segundo: o círculo e a marca dele ficam vermelhos e dá para lançar. Com alguém dentro, o círculo cresce. Se o inimigo sair dele, a trava cai. Tira 50% da vida. Nas missões, só trava em caças.</span></li>
           <li><svg aria-hidden="true"><use href="#i-foguete"/></svg><span><b>Foguete:</b> vai reto, sem guia. Tira 60%.</span></li>
           <li><svg aria-hidden="true"><use href="#i-flare"/></svg><span><b>Flares:</b> só funcionam com o míssil a menos de 2 km, e enganam bem mais se você estiver em curva fechada na hora de soltar. Entre duas salvas há 3 segundos de espera. São 3 salvas: acabando, só voltam quando você renascer ou pegar uma caixa de suprimento. Nas missões, volta uma a cada 30 segundos.</span></li>
           <li><svg aria-hidden="true" style="color: #cfe6f5"><use href="#i-nuvem"/></svg><span><b>Nuvens:</b> entrando numa nuvem, o míssil que vem atrás de você pode perder o seu caça de vista.</span></li>
@@ -1080,7 +1081,7 @@ a.secundario { display: inline-block; text-decoration: none; }
         <ul class="regras icones">
           <li><svg aria-hidden="true" style="color: #ffd23f"><use href="#i-alvo"/></svg><span><b>Alvos:</b> as marcas amarelas. A missão acaba quando não sobra nenhum. As marcas azuis no chão e no mar são defesas: não precisa derrubar, mas elas atiram em você.</span></li>
           <li><svg aria-hidden="true" style="color: #ffd23f"><use href="#i-estrela"/></svg><span><b>Estrelas:</b> uma por cumprir a missão, uma por terminar com metade do casco ou mais e uma por terminar dentro do tempo, que aparece em cima, no meio.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-foguete"/></svg><span><b>Foguetes e mísseis:</b> a explosão pega também no que está perto. Com o alvo perto da cruz, o foguete já sai apontado para ele. Tanques de combustível explodem e levam os vizinhos.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-foguete"/></svg><span><b>Foguetes:</b> no chão e no mar, é foguete e metralhadora; o míssil guiado só trava em caças. Chegue a menos de 2,5 km e ponha o alvo dentro do anel da mira: o anel e o botão do foguete ficam vermelhos, e ele já sai apontado para o alvo. A explosão pega também no que está perto, e os tanques de combustível levam os vizinhos.</span></li>
           <li><svg aria-hidden="true" style="color: var(--perigo)"><use href="#i-radio"/></svg><span><b>Radar inimigo:</b> os lançadores de mísseis só atiram se um radar vir você. Voe baixo, passe atrás de um morro ou derrube o radar: eles ficam cegos.</span></li>
         </ul>
       </section>
@@ -1149,7 +1150,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
-<script src="valores.js?v=9.2"></script>
+<script src="valores.js?v=9.3"></script>
 <script>
 (() => {
   'use strict';
@@ -6796,7 +6797,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   if (emPe.addEventListener) emPe.addEventListener('change', checarPosicao); else if (emPe.addListener) emPe.addListener(checarPosicao);
   window.addEventListener('resize', checarPosicao);
   // Cada arma tem um anel partido em pedaços, um por míssil, foguete ou salva de flares; o que está voltando vai enchendo. O
-  // botão do míssil acende vermelho com o alvo travado, e o dos flares pisca na hora certa de soltar.
+  // botão do míssil acende vermelho com o alvo travado (e fica apagado nas missões sem caça inimigo no ar), o do foguete, nas missões, com
+  // um alvo no anel dele, e o dos flares pisca na hora certa de soltar.
   function novoSVG(tipo, atributos, pai) {
     const e = document.createElementNS('http://www.w3.org/2000/svg', tipo);
     for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
@@ -6822,7 +6824,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       const volta = a.nome === 'missil' ? armas.recargaGuiado / RECARGA_GUIADO : a.nome === 'foguete' ? armas.recargaFoguete / RECARGA_FOGUETE : 0;
       const n = max > 16 ? 1 : max;                    // munição demais para partir: um anel só, que esvazia
       const parte = Math.round(clamp(volta, 0, 1) * 24) / 24;
-      const chama = a.nome === 'missil' ? (alvoTravado && qtd > 0 ? 'pronto' : '') : a.nome === 'flare' ? (perigo && (semFim || qtd > 0) && armas.esperaFlare <= 0 ? 'agora' : '') : '';
+      const chama = a.nome === 'missil' ? (alvoTravado && qtd > 0 ? 'pronto' : guiadoSemUso() ? 'guardado' : '') : a.nome === 'foguete' ? (foguetePronto && qtd > 0 ? 'pronto' : '') : a.nome === 'flare' ? (perigo && (semFim || qtd > 0) && armas.esperaFlare <= 0 ? 'agora' : '') : '';
       const agora = [semFim, qtd, max, parte, chama].join();
       if (a.antes === agora) continue;
       a.antes = agora;
@@ -6837,6 +6839,7 @@ a.secundario { display: inline-block; text-decoration: none; }
         t.num.textContent = semFim ? '∞' : qtd;
         t.b.classList.toggle('vazio', !semFim && qtd <= 0);
         t.b.classList.toggle('pronto', chama === 'pronto');
+        t.b.classList.toggle('guardado', chama === 'guardado');
         t.b.classList.toggle('agora', chama === 'agora');
       }
     }
@@ -7566,7 +7569,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       eulerVoo.y += (lado * taxaArf + ctrl.guinada * taxaGui) * dt;
       eulerVoo.x = clamp(eulerVoo.x + sobe * taxaArf * dt, -LIMITE_NARIZ, LIMITE_NARIZ);
       // manche solto, sem inimigo no círculo: depois de meio segundo o nariz volta devagar para o horizonte
-      mancheSolto = alvoArf || alvoRol || prendeMira(candidato) || alvoSeguido ? 0 : mancheSolto + dt;
+      mancheSolto = alvoArf || alvoRol || quemSegue() || alvoSeguido ? 0 : mancheSolto + dt;
       if (config.nivela && mancheSolto > 0.5) eulerVoo.x -= clamp(eulerVoo.x * 1.2, -NIVELA, NIVELA) * Math.min(1, (mancheSolto - 0.5) * 1.5) * dt;
       let falta = lado * INCLINA_CURVA - eulerVoo.z;
       falta -= Math.PI * 2 * Math.round(falta / (Math.PI * 2));
@@ -7583,7 +7586,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     // Assistência de mira. A suave: assim que um inimigo entra no círculo, o nariz vai até ele devagar, até 25° por segundo,
     // e vai seguindo. A forte: com a mira travada (metralhadora), o nariz segue o ponto onde os tiros vão encontrá-lo, até
     // 90° por segundo. O manche manda: puxando para o lado contrário, ela quase some (e a trava da metralhadora solta).
-    const seguido = !comPiloto ? null : alvoSeguido && alvoSeguido.vivo ? alvoSeguido : prendeMira(candidato) ? candidato : null;
+    const seguido = !comPiloto ? null : alvoSeguido && alvoSeguido.vivo ? alvoSeguido : quemSegue();
     if (seguido && ajudaChao < 0.08) {
       const a = seguido === alvoSeguido ? ASSISTENCIA : ASSISTENCIA_SUAVE;
       frente.set(0, 0, -1).applyQuaternion(q);
@@ -7773,6 +7776,12 @@ a.secundario { display: inline-block; text-decoration: none; }
   let alvoTravado = null;                  // míssil guiado: inimigo travado (o míssil vai nele)
   let candidato = null;                    // míssil guiado: inimigo sendo travado
   let tempoTrava = 0, tempoForaCirculo = 0;
+  // Nas missões o míssil guiado só trava em caças: contra o que está no chão e no mar, é foguete e metralhadora. Sem caça inimigo no ar, o
+  // círculo dele some e o botão fica apagado. A assistência suave continua para todos: segue quem entrou primeiro no círculo.
+  const guiadoSemUso = () => modo === 'missoes' && !inimigos.some((i) => i.vivo && i.time !== aviao.time);
+  let noCentro = null, tempoForaCentro = 0;   // nas missões: quem a assistência suave segue (caça ou alvo do chão e do mar)
+  let foguetePronto = false;               // nas missões: há um alvo no anel do foguete, e ele já sai apontado para esse alvo
+  const quemSegue = () => { const p = modo === 'missoes' ? noCentro : candidato; return prendeMira(p) ? p : null; };
   let alvoSeguido = null;                  // metralhadora: inimigo com a mira travada (o caça ajuda a segui-lo)
   let candidatoMira = null;                // metralhadora: inimigo sendo travado
   let tempoMira = 0, tempoFora = 0;
@@ -9495,7 +9504,11 @@ a.secundario { display: inline-block; text-decoration: none; }
     const guiado = tipo === 'guiado';
     if (guiado) {
       if (armas.guiados <= 0) { mensagem('Sem mísseis|Um volta a cada ' + String(RECARGA_GUIADO).replace('.', ',') + ' s', 1.8, 'aviso', 'missil', 1); return; }
-      if (!alvoTravado) { mensagem('Sem alvo travado|Deixe um inimigo dentro do círculo até ele ficar vermelho', 1.8, 'aviso', 'alvo', 1); return; }
+      if (!alvoTravado) {
+        if (guiadoSemUso() || (noCentro && noCentro.unidade)) mensagem('O míssil só trava em caças|No chão e no mar, use o foguete', 1.8, 'aviso', 'missil', 1);
+        else mensagem('Sem alvo travado|Deixe um inimigo dentro do círculo até ele ficar vermelho', 1.8, 'aviso', 'alvo', 1);
+        return;
+      }
       armas.guiados--;
     } else {
       if (armas.foguetes <= 0) { mensagem('Sem foguetes|Um volta a cada ' + String(RECARGA_FOGUETE).replace('.', ',') + ' s', 1.8, 'aviso', 'foguete', 1); return; }
@@ -9705,6 +9718,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     }
     if (alvoTravado === ini) alvoTravado = null;
     if (candidato === ini) { candidato = null; tempoTrava = 0; }
+    if (noCentro === ini) noCentro = null;
     if (alvoSeguido === ini) alvoSeguido = null;
     if (candidatoMira === ini) { candidatoMira = null; tempoMira = 0; }
     if (naMira === ini) naMira = null;
@@ -10152,6 +10166,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     falasDaQueda(alvo, atacante);
     if (alvoTravado === alvo) alvoTravado = null;
     if (candidato === alvo) { candidato = null; tempoTrava = 0; }
+    if (noCentro === alvo) noCentro = null;
     if (alvoSeguido === alvo) alvoSeguido = null;
     if (candidatoMira === alvo) { candidatoMira = null; tempoMira = 0; }
     if (naMira === alvo) naMira = null;
@@ -10276,7 +10291,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     else explosaoAr(aviao.pos, velExp, 1.1);
     camBatida.copy(aviao.pos);
     destruido = true;
-    alvoTravado = candidato = naMira = alvoSeguido = candidatoMira = null;
+    alvoTravado = candidato = noCentro = naMira = alvoSeguido = candidatoMira = null;
     tempoTrava = tempoMira = 0;
   }
 
@@ -10491,7 +10506,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     jogo.caixas = 0;
     for (const t of tiros) t.vida = 0;
     limparEfeitos();
-    alvoTravado = candidato = naMira = alvoSeguido = candidatoMira = null;
+    alvoTravado = candidato = noCentro = naMira = alvoSeguido = candidatoMira = null;
     tempoTrava = tempoMira = 0;
     sequencia = fimSequencia = acertoMira = 0;
     tirarBandeira();
@@ -10727,18 +10742,25 @@ a.secundario { display: inline-block; text-decoration: none; }
     }
     // Míssil guiado: o inimigo tem de ficar dentro do círculo, a até 5,5 km, por 1,2 s. Quem está sendo travado continua
     // enquanto estiver lá dentro (com alguém dentro o círculo cresce), mesmo com outro mais perto da cruz; saindo, a trava cai.
+    // Nas missões, só os caças contam para a trava; quem a assistência suave segue (noCentro) pode ser também um alvo do chão ou do mar.
     const cosEntra = Math.cos(Math.atan(TRAVA_MISSIL.raio * janela.h / pxPorRad));
     const cosFica = Math.cos(Math.atan(TRAVA_MISSIL.raioComAlvo * janela.h / pxPorRad));
-    let alvoM = null, cosM = cosEntra, noCirculo = false;
+    let alvoM = null, cosM = cosEntra, noCirculo = false, novoCentro = null, cosC = cosEntra, segueNoCentro = false;
     for (const ini of miraveis) {
-      if (ini.unidade && !ini.visto) continue;       // atrás de um morro não trava
+      if (ini.unidade && !ini.visto) continue;       // atrás de um morro não conta
       tmpA.subVectors(ini.pos, aviao.pos);
       const d = tmpA.length();
       if (d > TRAVA_MISSIL.alcance || d < 1) continue;
       const cos = frenteJog.dot(tmpA.divideScalar(d));
+      if (ini === noCentro && cos >= cosFica) segueNoCentro = true;
+      if (cos > cosC) { cosC = cos; novoCentro = ini; }
+      if (ini.unidade) continue;                     // o que está no chão e no mar não trava
       if (ini === candidato && cos >= cosFica) noCirculo = true;
       if (cos > cosM) { cosM = cos; alvoM = ini; }
     }
+    if (segueNoCentro) tempoForaCentro = 0;
+    else if (noCentro && (tempoForaCentro += dt) > 0.25) noCentro = null;
+    if (modo === 'missoes' && !noCentro && novoCentro) { noCentro = novoCentro; tempoForaCentro = 0; }
     if (noCirculo) tempoForaCirculo = 0;
     else if (candidato) {
       tempoForaCirculo += dt;
@@ -11001,8 +11023,16 @@ a.secundario { display: inline-block; text-decoration: none; }
     // anel laranja: enche atrás do inimigo e fica fechado com a mira travada (metralhadora)
     const anel = alvoSeguido ? 1 : candidatoMira ? clamp(tempoMira / TEMPO_TRAVA, 0, 1) : 0;
     if (anel > 0) risca(DH.anel, m.x, m.y, 23, 23, 0, TINTAS.ambar, 1, 18.4, 1, anel);
-    // o círculo do míssil (não aparece no voo livre): laranja e girando enquanto trava, vermelho travado. Com um inimigo dentro, cresce
-    if (modo !== 'livre') {
+    // Nas missões, contra o que está no chão e no mar, o anel do foguete: com um alvo dentro dele e ao alcance fica vermelho, e o foguete já
+    // sai apontado para esse alvo
+    if (modo === 'missoes' && unidades.length && V.tiroBusca > 0) {
+      const r = Math.tan(V.tiroBusca * RAD) * janela.h * camera.zoom / (2 * Math.tan(camera.fov * RAD / 2));
+      risca(DH.aro, m.x, m.y, r + 4, r + 4, 0, foguetePronto ? TINTAS.vermelho : TINTAS.hud, foguetePronto ? 1 : 0.6, r, foguetePronto ? 1.3 : 0.7);
+    }
+    // o círculo do míssil: laranja e girando enquanto trava, vermelho travado. Com um inimigo dentro, cresce. Não aparece no voo livre nem,
+    // nas missões, sem caça inimigo no ar; quando aparece, vem de fora e se fecha
+    if (modo === 'livre' || guiadoSemUso()) hud.circulo = janela.h * TRAVA_MISSIL.raio * 1.7;
+    else {
       const alvo = janela.h * (alvoTravado || candidato ? TRAVA_MISSIL.raioComAlvo : TRAVA_MISSIL.raio), r = hud.circulo = aproximar(hud.circulo, alvo, 14, dt);
       risca(DH.circulo, m.x, m.y, r + 8, r + 8, 0, alvoTravado ? TINTAS.vermelho : candidato ? TINTAS.ambar : TINTAS.hud, 1, r, alvoTravado ? Math.PI / 4 : candidato ? agora * 4.2 % (Math.PI * 2) : 0);
     }
@@ -11029,13 +11059,13 @@ a.secundario { display: inline-block; text-decoration: none; }
       if (ini.vivo && ini.time !== aviao.time && ini.dist < menorDist) { menorDist = ini.dist; maisPerto = ini; }
     }
     // dos que importam mais (na mira do míssil, perto) para os que importam menos (longe, companheiros)
-    const peso = (i) => (i === alvoTravado || i === candidato ? 0 : i.dist > 2500 ? 40000 : 0) + (i.time === aviao.time ? 20000 : i.unidade && !i.objetivo ? 9000 : 0) + i.dist;
+    const peso = (i) => (i === alvoTravado || i === candidato || i === noCentro ? 0 : i.dist > 2500 ? 40000 : 0) + (i.time === aviao.time ? 20000 : i.unidade && !i.objetivo ? 9000 : 0) + i.dist;
     marcados.length = 0;
     for (const ini of inimigos) if (ini.vivo) marcados.push(ini);
     // nas missões: os alvos, sempre; as defesas, só as que dá para ver e que estão ao alcance
     for (const u of unidades) {
       u.dist = u.vivo ? u.pos.distanceTo(aviao.pos) : Infinity;
-      if (u.vivo && u.marca && !u.sumiu && (u.objetivo || u === alvoTravado || u === candidato || (u.visto && u.dist < 3200))) marcados.push(u);
+      if (u.vivo && u.marca && !u.sumiu && (u.objetivo || u === noCentro || (u.visto && u.dist < 3200))) marcados.push(u);
     }
     marcados.sort((a, b) => peso(a) - peso(b));
     let postas = 0;
@@ -11045,7 +11075,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       const travado = ini === alvoTravado, travando = !travado && ini === candidato, longe = d > 2500 && !travado && !travando;
       const l = amigo ? V.quadradoVerdeLargura * (ini.escoltado ? 1.5 : 1) : longe ? V.quadradoLongeLargura : V.quadradoLargura, a = amigo ? V.quadradoVerdeAltura * (ini.escoltado ? 1.3 : 1) : longe ? V.quadradoLongeAltura : V.quadradoAltura;
       const hx = Math.max(3, l * PX_POR_CM / 2 - 1), hy = Math.max(3, a * PX_POR_CM / 2 - 1), canto = Math.min(9, hx * 0.62, hy * 0.62);
-      if (longe || (amigo && !ini.escoltado) || (ini.unidade && !travado && !travando)) {
+      if (longe || (amigo && !ini.escoltado) || (ini.unidade && ini !== noCentro)) {
         let tapa = false;
         for (let k = 0; k < postas && !tapa; k++) tapa = Math.abs(s.x - lugares[k][0]) < hx + lugares[k][1] && Math.abs(s.y - lugares[k][2]) < hy + lugares[k][3];
         if (tapa) continue;
@@ -11068,6 +11098,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       }
       if (ini.vida < 100 && d < 3500) risca(DH.vida, s.x, s.y - hy - (travado ? 16 : 8), longe ? 14 : 22, 5, 0, ini.vida <= 35 ? TINTAS.perigo : TINTAS.verde, 1, clamp(ini.vida / 100, 0, 1), longe ? 10 : 18, 2);
       if (travado || travando) escreverHud(s.x, s.y + baixo + 9, distanciaHud(d), 16, travado ? TINTAS.rosa : TINTAS.ambar, 1);
+      else if (ini.unidade && ini === noCentro) escreverHud(s.x, s.y + baixo + 9, distanciaHud(d), 16, ini.objetivo ? TINTAS.amarelo : TINTAS.azul, 1);
     }
     return maisPerto;
   }
@@ -11096,6 +11127,7 @@ a.secundario { display: inline-block; text-decoration: none; }
         escrever(elHudAlt, 'hudAlt', String(alt < 200 ? Math.round(alt / 5) * 5 : Math.round(alt / 10) * 10));
       }
     }
+    foguetePronto = voando && !!alvoDoFoguete();
     if (comMira) desenharMira(m, dt, agora);
     if (voando && modo !== 'livre') {
       const maisPerto = marcarCacas();
@@ -12138,6 +12170,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   function soltarAlvo(p) {
     if (alvoTravado === p) alvoTravado = null;
     if (candidato === p) { candidato = null; tempoTrava = 0; }
+    if (noCentro === p) noCentro = null;
     if (alvoSeguido === p) alvoSeguido = null;
     if (candidatoMira === p) { candidatoMira = null; tempoMira = 0; }
     if (naMira === p) naMira = null;
@@ -12537,7 +12570,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       nome: 'Porta-aviões', cenario: 'litoral', ceu: 'tempestade', foto: 'porta', fala: 'miPorta', arq: ['porta_avioes', 'fragata', 'lancha'], mar: true, patio: true, cacasEm: 24, demora: 7,
       texto: 'O maior navio do inimigo, com escolta e caças. A missão mais difícil.',
       ordem: 'Destrua as 4 partes do porta-aviões',
-      dica: 'Foguetes tiram mais que mísseis: mergulhe em cima do convés e solte vários.', ganhou: 'O porta-aviões foi para o fundo.',
+      dica: 'Mergulhe em cima do convés e solte vários foguetes seguidos. O míssil é só para os caças.', ganhou: 'O porta-aviões foi para o fundo.',
       lotes: { porta_avioes: 1, fragata: 2, lancha: 2 },
       inicio: () => ({ x: 900, y: 420, z: 15200, rumo: rumoDe(900, 15200, 0, 9600) }),
       montar() {
@@ -12977,11 +13010,11 @@ a.secundario { display: inline-block; text-decoration: none; }
     for (let k = 0, n = LEVE ? 2 : 4; k < n; k++) particula(brilhos, { x: p.x, y: p.y, z: p.z, vx: (Math.random() - 0.5) * 40, vy: 6 + Math.random() * 26, vz: (Math.random() - 0.5) * 40, vida: 0.2 + Math.random() * 0.3, tam0: 3.4, tam1: 0.8, r: 1, g: 0.75, b: 0.4, alfa: 1, arrasto: 1.4, grav: 9.8 });
     if (Math.random() < 0.4) fumaca(p.x, p.y, p.z, 6, 0.9, 0.35, 0.5);
   }
-  // nas missões o foguete sai apontado para o alvo que está perto da cruz
+  // nas missões o foguete sai apontado para o alvo do chão ou do mar que está no anel da mira
+  const alvoDoFoguete = () => { const q = modo === 'missoes' ? inimigoNaCruz() : null; return q && q.unidade ? q : null; };
   function mirarFoguete(m) {
-    if (modo !== 'missoes' || m.guiado) return;
-    const q = inimigoNaCruz();
-    if (!q || !q.unidade) return;
+    const q = m.guiado ? null : alvoDoFoguete();
+    if (!q) return;
     mTmp.lookAt(m.pos, tmpA.set(0, 0, -1).applyQuaternion(q.quat).multiplyScalar(q.vel * q.pos.distanceTo(m.pos) / 700).add(q.pos), EIXO_Y);
     m.quat.setFromRotationMatrix(mTmp);
   }
@@ -13033,7 +13066,6 @@ a.secundario { display: inline-block; text-decoration: none; }
       if (!u.vivo || !u.marca || u.sumiu || (!u.objetivo && u.dist > ALCANCE_RADAR)) continue;
       const fora = lugar(u.pos, 6), q = tam * (u.objetivo ? 1 : 0.72), [x, y] = onde();
       risca(DH.losango, X + x, Y + y, q + 3, q + 3, 0, u.objetivo ? TINTAS.amarelo : TINTAS.perigo, fora ? 0.55 : 0.95, q);
-      if (u === alvoTravado) risca(DH.aro, X + x, Y + y, tam + 7, tam + 7, 0, TINTAS.vermelho, 1, tam + 3.5, 0.75);
     }
   }
 
@@ -13201,7 +13233,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 
   // tudo o que o jogo carrega neste aparelho (a página e o manifesto o próprio service worker já guarda)
   function arquivosDoJogo() {
-    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=9.2', 'icones/voo9-192.png', 'icones/voo9-512.png'];
+    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=9.3', 'icones/voo9-192.png', 'icones/voo9-512.png'];
     for (const id in CACAS) l.push(CACAS[id].arquivo, 'modelos/' + id + '_9.jpg');
     for (const n of ['floresta.json', 'floresta.glb', 'chao.jpg', 'chao_relevo.jpg', 'arvores.webp', 'casca.jpg', 'serra.bin']) l.push('cenarios/floresta/' + n);
     for (const id in CENARIOS) {
@@ -13405,7 +13437,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     // combate: vida, pontos, trava e as fichas de todos
     nuvens: () => ({ dentro: dentroNuv, lista: nuvens.filter((n) => !n.fiapo).map((n) => [n.cx, n.y, n.cz]) }),
     combate: () => ({ modo, estado, vida: aviao.vida, invulneravel: aviao.invulneravel, pontos: fichaJogador.pontos, abates: fichaJogador.abates, mortes: fichaJogador.mortes, nivel: jogo.nivel, tempo: jogo.tempo, acabou: jogo.acabou,
-      travado: alvoTravado ? alvoTravado.nome : null, candidato: candidato ? candidato.nome : null, tempoTrava, naMira: naMira ? naMira.nome : null, seguido: alvoSeguido ? alvoSeguido.nome : null, tempoMira,
+      travado: alvoTravado ? alvoTravado.nome : null, candidato: candidato ? candidato.nome : null, noCentro: noCentro ? noCentro.nome : null, foguetePronto, guiadoSemUso: guiadoSemUso(), tempoTrava, naMira: naMira ? naMira.nome : null, seguido: alvoSeguido ? alvoSeguido.nome : null, tempoMira,
       cacas: inimigos.map((i) => ({ nome: i.nome, time: i.time, vivo: i.vivo, vida: Math.round(i.vida), d: Math.round(i.pos.distanceTo(aviao.pos)), y: Math.round(i.pos.y), alvo: i.alvo ? i.alvo.ficha.nome : null,
         alvoY: i.alvo ? Math.round(i.alvo.pos.y) : null, dAlvo: i.alvo ? Math.round(i.alvo.pos.distanceTo(i.pos)) : null, nariz: Math.round(THREE.MathUtils.radToDeg(Math.asin(new THREE.Vector3(0, 0, -1).applyQuaternion(i.quat).y))), fuga: +i.fuga.toFixed(1), desvio: +i.desvio.toFixed(1) })),
       fichas: fichas.map((f) => ({ nome: f.nome, time: f.time, pontos: Math.round(f.pontos * 10) / 10, abates: f.abates, mortes: f.mortes })) }),

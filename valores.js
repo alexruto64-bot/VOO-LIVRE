@@ -72,7 +72,7 @@ window.VOO_TABELA = (() => {
       v('tiroVoo', 'Tempo de voo dos tiros', 's', 3.2, 0.5, 10),
       v('zoomTiro', 'Zoom ao atirar', '%', 50, 0, 150),
     ] },
-    { id: 'missil', titulo: 'Míssil teleguiado', itens: [
+    { id: 'missil', titulo: 'Míssil teleguiado', notas: { missoes: 'Nas missões, o seu só trava em caças: contra o que está no chão e no mar, use o míssil normal. Sem caça inimigo no ar, o botão dele fica apagado. Os mísseis dos lançadores do chão usam a velocidade, a curva, o tempo no ar e o dano daqui.' }, itens: [
       soCombate(v('missilTempo', 'Tempo para travar', 's', 1.2, 0.1, 10)),
       soCombate(v('missilDistancia', 'Distância para travar', 'm', 5500, 500, 15000)),
       v('missilVel', 'Velocidade', 'km/h', 5000, 1000, 12000),
@@ -83,7 +83,7 @@ window.VOO_TABELA = (() => {
       v('missilVolta', 'Volta um a cada', 's', 20, 1, 300),
       soCombate(v('missilDano', 'Dano', '%', 50, 1, 100)),
     ] },
-    { id: 'foguete', titulo: 'Míssil normal', nota: 'É o foguete, sem guia: vai reto para onde o nariz apontava.', itens: [
+    { id: 'foguete', titulo: 'Míssil normal', nota: 'É o foguete, sem guia: vai reto para onde o nariz apontava.', notas: { missoes: 'É o foguete, sem guia, e a sua arma contra o que está no chão e no mar. Vai reto. Com um alvo dentro do anel da mira, já sai apontado para ele.' }, itens: [
       v('fogueteVel', 'Velocidade', 'km/h', 5000, 1000, 12000),
       v('fogueteTempoVel', 'Tempo até a velocidade máxima', 's', 2.4, 0.2, 10),
       v('fogueteAr', 'Tempo no ar', 's', 8, 1, 60),
@@ -236,7 +236,7 @@ window.VOO_TABELA = (() => {
       'O caça continua ágil em alta velocidade.', 'Em alta velocidade ele demora mais para inclinar.',
       (t) => `Um giro completo das asas leva ${umaVolta(t.rolagemMaxima)}.`],
 
-    circuloVazio: [MAIOR, 'O círculo tracejado do meio da tela. Para travar o míssil teleguiado, o inimigo precisa entrar nele; é aí também que a assistência suave começa. Os caças do computador usam o mesmo círculo.',
+    circuloVazio: [MAIOR, 'O círculo tracejado do meio da tela. Para travar o míssil teleguiado, o inimigo precisa entrar nele; é aí também que a assistência suave começa. Os caças do computador usam o mesmo círculo. Nas missões, ele só aparece com um caça inimigo no ar.',
       'Fica mais fácil pegar alguém no círculo, para você e para eles.', 'É preciso mirar com mais precisão para travar.',
       (t) => `Ocupa ${n(t.circuloVazio / 7 * 100)}% da altura da tela.`],
     circuloComAlvo: [MAIOR, 'O tamanho do círculo depois que um inimigo entra nele. Enquanto o inimigo seguir aqui dentro, a trava continua contando.',
@@ -285,7 +285,7 @@ window.VOO_TABELA = (() => {
     danoTiro: [MAIOR, 'Quanto da vida cada tiro tira. Todo caça tem 100% de vida.',
       'Derruba mais rápido, e você também cai mais rápido (veja Dano que você recebe deles, nos pilotos).', 'As brigas duram mais.',
       (t) => `${n(t.tirosPorSegundo, 1)} tiros por segundo × ${n(t.danoTiro, 1)}% = ${n(t.tirosPorSegundo * t.danoTiro, 1)}% por segundo: acertando tudo, derruba em ${n(100 / (t.tirosPorSegundo * t.danoTiro), 1)} s.`],
-    tiroBusca: [MAIS_AJUDA, 'Com um inimigo a até tantos graus da cruz, o seu tiro sai sozinho para o ponto onde ele vai estar quando a bala chegar. É só manter a cruz em cima dele. Só vale para você.',
+    tiroBusca: [MAIS_AJUDA, 'Com um inimigo a até tantos graus da cruz, o seu tiro sai sozinho para o ponto onde ele vai estar quando a bala chegar. É só manter a cruz em cima dele. Só vale para você. Nas missões, é também o tamanho do anel da mira, onde o míssil normal já sai apontado para o alvo.',
       'Acerta mesmo com a cruz mais longe do inimigo.', 'É preciso mirar mais perto dele. Com 0, a ajuda desliga e você tem de mirar à frente.',
       (t) => (t.tiroBusca > 0 ? `Num celular, é um inimigo a até ${n(7 * Math.tan(t.tiroBusca * Math.PI / 180) / (2 * Math.tan(32 * Math.PI / 180)), 1)} cm da cruz.` : 'A ajuda está desligada.')],
     alvoTamanho: [MAIS_AJUDA, 'O tamanho dos inimigos na conta do acerto, só para o seu tiro. 100% é o tamanho de verdade. O desenho deles não muda.',
@@ -462,7 +462,7 @@ window.VOO_TABELA = (() => {
   const dadosDe = (modo) => MODOS.find((m) => m.id === modo) || MODOS[0];
   // as categorias de um jogo (e, dizendo o nível, só as daquele nível), com o que vale nele
   const gruposDe = (modo, nivel) => GRUPOS.filter((g) => !g.modos || g.modos.includes(modo))
-    .map((g) => Object.assign({}, g, { itens: g.itens.filter((i) => !ehItem(i) || ((!i.modos || i.modos.includes(modo)) && (!nivel || !i.niveis || i.niveis.includes(nivel)))) }));
+    .map((g) => Object.assign({}, g, { nota: (g.notas && g.notas[modo]) || g.nota, itens: g.itens.filter((i) => !ehItem(i) || ((!i.modos || i.modos.includes(modo)) && (!nivel || !i.niveis || i.niveis.includes(nivel)))) }));
   function padraoDe(i, modo, nivel) {
     const p = typeof i.padrao === 'object' ? i.padrao[modo] : i.padrao;
     return typeof p === 'function' ? p(nivel) : p;

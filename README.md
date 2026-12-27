@@ -134,6 +134,8 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 9.3**, as missões mais difíceis: o míssil guiado do jogador só trava em caças. No chão e no mar é foguete e
+  metralhadora, com um anel em volta da cruz que fica vermelho quando o foguete já sai apontado para o alvo.
 - **Versão 9.2**, com as missões:
   - veículos, base, navios, porta-aviões e avião de carga, feitos por programa para este jogo (`modelos/alvos/`; no celular, as
     versões `_peq`); todos os alvos do mesmo tipo vão para a placa de vídeo juntos;
@@ -237,6 +239,8 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
   - **Estrelas:** uma por cumprir a missão, uma por terminar com metade do casco ou mais e uma por terminar dentro do tempo, que
     aparece em cima, no meio. Ficam guardadas neste navegador (`localStorage` `voo-missoes`).
   - **Marcas:** amarelo é alvo; azul, no chão e no mar, é defesa, que não precisa derrubar, mas atira em você.
+  - **Armas** (versão 9.3): contra o que está no chão e no mar, foguete e metralhadora. O míssil guiado só trava em caças (missões 4
+    e 6): sem caça inimigo no ar, o círculo dele some e o botão fica apagado.
   - **Defesas do chão:** os canhões atiram a até 2.200 m. Os lançadores de mísseis, a até 4.500 m, e só depois que um radar vê
     você por 3 s: abaixo de 120 m, ou atrás de um morro, ele não vê; sem radar, os lançadores ficam cegos. Nos primeiros 10 s
     ninguém atira.
@@ -268,10 +272,10 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
 - **Míssil guiado** (Espaço): 4 por vez. Só lança com alvo travado: o inimigo precisa ficar 1,2 segundo dentro do círculo
   tracejado (uns 14° em volta da cruz), a até 5,5 km. Com alguém dentro, o círculo cresce. Depois do tempo, o círculo e a
   caixa dele ficam vermelhos. Se ele sair do círculo, a trava cai. Voa a 5.000 km/h e curva 120° por segundo; se o alvo sai da frente dele, perde a trava e segue reto. Um míssil
-  novo volta a cada 20 s.
-- **Foguete** (X): 12 por vez, voa reto, a 5.000 km/h, por 8 s. Um foguete novo volta a cada 6 s. Nas missões, com
-  um alvo perto da cruz, ele já sai apontado para esse alvo, e a explosão de foguetes e mísseis pega também o que está em volta,
-  a até 40 m.
+  novo volta a cada 20 s. Nas missões, só trava em caças.
+- **Foguete** (X): 12 por vez, voa reto, a 5.000 km/h, por 8 s. Um foguete novo volta a cada 6 s. Nas missões, um
+  anel de 5° em volta da cruz fica vermelho com um alvo do chão ou do mar dentro dele, a até 2.500 m, e aí o foguete já sai
+  apontado para esse alvo; a explosão de foguetes e mísseis pega também o que está em volta, a até 40 m.
 - **Flares** (F): solta uma salva de 6 chamarizes de calor atrás do avião. Só funcionam com o míssil a menos de 2 km:
   cada míssil perto tem 45% de chance de ir atrás deles com o caça em linha reta e 80% em curva fechada (manche mais que
   meio puxado). Entre duas salvas há 3 s de espera. São 3 salvas e elas não voltam sozinhas: acabando, só quando você cair
@@ -284,7 +288,8 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
 No mata-mata, quem cai volta na base com todas as armas e o tanque cheios.
 
 Na tela (refeita na 9.0 e limpa na 9.1): a mira é uma cruz pequena que mostra para onde o nariz aponta e fica vermelha quando
-há um inimigo embaixo dela. Em volta dela fica o círculo tracejado do míssil: verde vazio, laranja travando e vermelho travado.
+há um inimigo embaixo dela. Em volta dela fica o círculo tracejado do míssil: verde vazio, laranja travando e vermelho travado (nas missões, só com um
+caça inimigo no ar).
 Assim que um inimigo entra no círculo, a assistência suave vai levando o nariz até ele, até 25° por segundo, sem precisar de
 trava; o manche manda mais que ela. O arco à esquerda da mira é o casco (verde, amarelo, vermelho) e o da direita, a
 gasolina; a velocidade e a altitude ficam embaixo do radar. Cada arma tem um botão redondo com um anel: um pedaço por míssil, foguete ou
