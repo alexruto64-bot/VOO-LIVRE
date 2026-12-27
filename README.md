@@ -134,6 +134,8 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 9.4**, o mata-mata um pouco mais difícil: ali o tiro do jogador tira 80% do que tirava (1,2% da vida em vez de
+  1,5%). Acertar continua igual, e os mísseis, os foguetes, os tiros dos outros caças e os outros jogos não mudaram.
 - **Versão 9.3**, as missões mais difíceis: o míssil guiado do jogador só trava em caças. No chão e no mar é foguete e
   metralhadora, com um anel em volta da cruz que fica vermelho quando o foguete já sai apontado para o alvo.
 - **Versão 9.2**, com as missões:
@@ -248,8 +250,9 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
 ## Vida e pontos
 
 - Todos os caças têm vida de 100%. Um míssil guiado tira 50%; um foguete (o míssil sem guia), 60%; a metralhadora
-  acertando sem parar acaba com a vida em 5 segundos (1,5% por tiro). Bater no chão, num prédio ou no mar derruba na
-  hora; uma trombada tira 60%.
+  acertando sem parar acaba com a vida em 5 segundos (1,5% por tiro). No mata-mata, o tiro do jogador tira 1,2%, e leva uns
+  6 segundos (Força do seu tiro, na tabela de ajustes). Bater no chão, num prédio ou no mar derruba na hora; uma trombada
+  tira 60%.
 - Cada 1% de vida tirado de um adversário vale 1 ponto (derrubar um caça inteiro, 100 pontos). Quem derruba um caça
   sozinho, sem ninguém mais ter acertado nele, ganha mais 30 pontos.
 - Um caça que bate no chão ou num prédio dá os pontos que faltavam para quem o atacou por último ou, se ninguém, para

@@ -825,7 +825,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 9.3</p>
+  <p class="capa-versao">Versão 9.4</p>
 </div>
 
 <div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
@@ -848,7 +848,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
       <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
       <div class="menu-versoes">
-        <p class="menu-versao">Versão 9.3</p>
+        <p class="menu-versao">Versão 9.4</p>
         <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
       </div>
     </div>
@@ -1050,7 +1050,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       <section>
         <h3>Combate</h3>
         <ul class="regras icones">
-          <li><svg aria-hidden="true"><use href="#i-tiro"/></svg><span><b>Metralhadora:</b> 5 segundos de tiro certeiro derrubam um caça. Atirando, a câmera dá um zoom. Com o inimigo perto da cruz, o tiro já sai para onde ele vai estar: não precisa acertar em cheio. Fique atrás dele, a até 2,5 km, com a cruz em cima por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça segue o inimigo sozinho. Para sair da trava, puxe o manche para o outro lado.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tiro"/></svg><span><b>Metralhadora:</b> 5 segundos de tiro certeiro derrubam um caça (no mata-mata, uns 6). Atirando, a câmera dá um zoom. Com o inimigo perto da cruz, o tiro já sai para onde ele vai estar: não precisa acertar em cheio. Fique atrás dele, a até 2,5 km, com a cruz em cima por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça segue o inimigo sozinho. Para sair da trava, puxe o manche para o outro lado.</span></li>
           <li><svg aria-hidden="true"><use href="#i-missil"/></svg><span><b>Míssil guiado:</b> deixe o inimigo dentro do círculo, a até 5,5 km, por 1,2 segundo: o círculo e a marca dele ficam vermelhos e dá para lançar. Com alguém dentro, o círculo cresce. Se o inimigo sair dele, a trava cai. Tira 50% da vida. Nas missões, só trava em caças.</span></li>
           <li><svg aria-hidden="true"><use href="#i-foguete"/></svg><span><b>Foguete:</b> vai reto, sem guia. Tira 60%.</span></li>
           <li><svg aria-hidden="true"><use href="#i-flare"/></svg><span><b>Flares:</b> só funcionam com o míssil a menos de 2 km, e enganam bem mais se você estiver em curva fechada na hora de soltar. Entre duas salvas há 3 segundos de espera. São 3 salvas: acabando, só voltam quando você renascer ou pegar uma caixa de suprimento. Nas missões, volta uma a cada 30 segundos.</span></li>
@@ -1150,7 +1150,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
-<script src="valores.js?v=9.3"></script>
+<script src="valores.js?v=9.4"></script>
 <script>
 (() => {
   'use strict';
@@ -10012,7 +10012,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     if (atacante && atacante.time === alvo.time) return;         // sem fogo amigo
     if (alvo === aviao && atacante) quanto *= V.danoRecebido / 100;           // os inimigos tiram menos de você do que você deles
     if (alvo.resiste && (alvo.unidade || arma === 'tiro' || arma === 'guiado' || arma === 'foguete')) quanto /= alvo.resiste;      // o ás aguenta mais; os alvos, cada um o seu tanto
-    if (atacante === aviao && arma === 'tiro') numeros.acertos++;
+    if (atacante === aviao && arma === 'tiro') { numeros.acertos++; quanto *= V.forcaTiro / 100; }      // o seu tiro pode ser mais fraco que o deles (no mata-mata é)
     const tirou = Math.min(quanto, alvo.vida);
     alvo.vida -= tirou;
     if (atacante) {
@@ -10680,7 +10680,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     // recarga das armas
     recargaDasArmas(armas, dt);
 
-    // metralhadora: segurar Z (ou o botão de tiro na tela de toque). A cadência é fixa: 5 s de tiro certeiro derrubam.
+    // metralhadora: segurar Z (ou o botão de tiro na tela de toque). A cadência é fixa: 5 s de tiro certeiro derrubam (6,3 s no mata-mata).
     frenteJog.set(0, 0, -1).applyQuaternion(aviao.quat);
     armas.cadencia -= dt;
     if (atirandoAgora()) {
@@ -13233,7 +13233,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 
   // tudo o que o jogo carrega neste aparelho (a página e o manifesto o próprio service worker já guarda)
   function arquivosDoJogo() {
-    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=9.3', 'icones/voo9-192.png', 'icones/voo9-512.png'];
+    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=9.4', 'icones/voo9-192.png', 'icones/voo9-512.png'];
     for (const id in CACAS) l.push(CACAS[id].arquivo, 'modelos/' + id + '_9.jpg');
     for (const n of ['floresta.json', 'floresta.glb', 'chao.jpg', 'chao_relevo.jpg', 'arvores.webp', 'casca.jpg', 'serra.bin']) l.push('cenarios/floresta/' + n);
     for (const id in CENARIOS) {
