@@ -6,8 +6,8 @@ MELHOR JOGO DE AVIAO
 Jogo de avião em 3D para o navegador, no computador (teclado, mouse ou controle de videogame) ou no celular deitado
 (controles na tela). Quatro caças,
 quatro cenários (floresta com serra e rio, uma cidade grande, os Açores com ilhas de verdade e um mar com ilhotas), sete
-céus (do amanhecer à tempestade) e três modos: voo livre, sobrevivência (você contra ondas de caças) e mata-mata 5 × 5 em equipe. Abre numa capa, como
-um jogo de console, com menu, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
+céus (do amanhecer à tempestade) e quatro modos: voo livre, sobrevivência (você contra ondas de caças), mata-mata 5 × 5 em equipe
+e seis missões contra alvos no chão e no mar. Abre numa capa, como um jogo de console, com menu, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
 sem internet.
 
 ## Menu e configurações
@@ -47,9 +47,9 @@ patente aparece no menu e no fim de voo.
 ## Tabela de ajustes
 
 Em Configurações, **Abrir a tabela** leva à página `ajustes.html`, com todos os valores do jogo. Cada jogo tem a sua página
-(Sobrevivência, Mata-mata e Voo livre), e na Sobrevivência cada nível, de 1 a 15, tem os seus valores; depois do 15, o jogo
-segue com os do 15. Dentro de cada página, os valores ficam por categoria: Caça, Mira e assistência, Tiro, Míssil teleguiado,
-Míssil normal, Flares e nuvens, Pilotos do computador, Ondas de inimigos ou Partida, Caixas e ases, Rádio dos pilotos e Radar.
+(Sobrevivência, Mata-mata, Missões e Voo livre). Na Sobrevivência cada nível, de 1 a 15, tem os seus valores (depois do 15, o
+jogo segue com os do 15); nas Missões, cada uma das seis tem os seus. Dentro de cada página, os valores ficam por categoria: Caça, Mira e assistência, Tiro, Míssil teleguiado,
+Míssil normal, Flares e nuvens, Pilotos do computador, Ondas de inimigos ou Partida, Caixas e ases, Missão, Defesas do chão, Rádio dos pilotos e Radar.
 
 O que você muda lá fica guardado neste navegador (`localStorage` `voo-ajustes`) e vale a partir do próximo voo; o menu avisa
 quando há valores mudados. Para valer para todos os jogadores, é preciso mudar os padrões em `valores.js`, que é a lista única
@@ -134,6 +134,13 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 9.2**, com as missões:
+  - veículos, base, navios, porta-aviões e avião de carga, feitos por programa para este jogo (`modelos/alvos/`; no celular, as
+    versões `_peq`); todos os alvos do mesmo tipo vão para a placa de vídeo juntos;
+  - um alvo destruído explode, vira carcaça queimada e solta fumaça; um navio pega fogo e afunda devagar; um tanque de combustível
+    explode e leva os vizinhos;
+  - o risco de cada tiro nasce na boca do canhão e fica fino perto da câmera (antes, metade dele ficava para trás do caça e
+    parecia uma mancha branca), e agora aparece também na frente do mar e das nuvens.
 - **Versão 9.1**, o jogo leve no celular, com a mesma aparência:
   - o chão é desenhado em ladrilhos: detalhado perto e simples longe, e só o que a câmera vê;
   - tiros, brilhos, chamas e mísseis vão para a placa de vídeo em lotes, uma chamada para todos de cada tipo;
@@ -216,6 +223,23 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
   pontos (a soma dos pontos dos pilotos). No fim aparece o placar das duas equipes, do melhor para o pior; os 3
   primeiros da equipe que venceu ganham medalha, e os números do seu voo ficam embaixo. Os companheiros aparecem com um losango verde e o nome; em cima, no
   meio, o placar das equipes e o relógio; no canto, quem derrubou quem. Na pausa dá para ver o placar.
+- **Missões** (versão 9.2): seis ataques, cada um com o seu lugar e o seu céu, todos abertos desde o começo.
+
+  | Missão | Onde | O que fazer |
+  | --- | --- | --- |
+  | 1. Comboio | Cidade, de dia | Destruir os 8 veículos antes que cheguem à cidade |
+  | 2. Base na mata | Floresta, ao amanhecer | Destruir os 6 alvos da base; o melhor é começar pelo radar |
+  | 3. Caça aos navios | Ilhotas, com céu nublado | Afundar os 6 navios |
+  | 4. Escolta | Açores, ao entardecer | Proteger o avião de carga de 6 caças |
+  | 5. Cânions | Açores, de dia | Destruir os 3 radares e o comando, voando baixo |
+  | 6. Porta-aviões | Ilhotas, na tempestade | Destruir as 4 partes do porta-aviões |
+
+  - **Estrelas:** uma por cumprir a missão, uma por terminar com metade do casco ou mais e uma por terminar dentro do tempo, que
+    aparece em cima, no meio. Ficam guardadas neste navegador (`localStorage` `voo-missoes`).
+  - **Marcas:** amarelo é alvo; azul, no chão e no mar, é defesa, que não precisa derrubar, mas atira em você.
+  - **Defesas do chão:** os canhões atiram a até 2.200 m. Os lançadores de mísseis, a até 4.500 m, e só depois que um radar vê
+    você por 3 s: abaixo de 120 m, ou atrás de um morro, ele não vê; sem radar, os lançadores ficam cegos. Nos primeiros 10 s
+    ninguém atira.
 
 ## Vida e pontos
 
@@ -245,11 +269,14 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
   tracejado (uns 14° em volta da cruz), a até 5,5 km. Com alguém dentro, o círculo cresce. Depois do tempo, o círculo e a
   caixa dele ficam vermelhos. Se ele sair do círculo, a trava cai. Voa a 5.000 km/h e curva 120° por segundo; se o alvo sai da frente dele, perde a trava e segue reto. Um míssil
   novo volta a cada 20 s.
-- **Foguete** (X): 12 por vez, voa reto, a 5.000 km/h, por 8 s. Um foguete novo volta a cada 6 s.
+- **Foguete** (X): 12 por vez, voa reto, a 5.000 km/h, por 8 s. Um foguete novo volta a cada 6 s. Nas missões, com
+  um alvo perto da cruz, ele já sai apontado para esse alvo, e a explosão de foguetes e mísseis pega também o que está em volta,
+  a até 40 m.
 - **Flares** (F): solta uma salva de 6 chamarizes de calor atrás do avião. Só funcionam com o míssil a menos de 2 km:
   cada míssil perto tem 45% de chance de ir atrás deles com o caça em linha reta e 80% em curva fechada (manche mais que
   meio puxado). Entre duas salvas há 3 s de espera. São 3 salvas e elas não voltam sozinhas: acabando, só quando você cair
-  e renascer no mata-mata (na sobrevivência, no próximo voo). Os inimigos seguem as mesmas regras.
+  e renascer no mata-mata (na sobrevivência, no próximo voo). Nas missões volta uma a cada 30 s. Os inimigos seguem as mesmas
+  regras.
 
 - **Nuvens** (versão 9.0): entrando numa nuvem com um míssil atrás, há 70% de chance de ele perder o rumo (um sorteio por
   míssil).
@@ -273,7 +300,8 @@ Os avisos são poucos e curtos. Quem quiser ver também a legenda do rádio, que
 e as explicações liga **Mostrar mais avisos** em Configurações.
 
 **Radar:** no canto de cima, à esquerda, nos combates. Você é o triângulo branco no centro, com a frente do caça para
-cima; vermelho é inimigo, verde é companheiro, laranja é um ás, amarelo é a caixa de suprimento, e cada triângulo aponta para onde aquele caça voa. O círculo de dentro
+cima; vermelho é inimigo, verde é companheiro, laranja é um ás, amarelo é a caixa de suprimento, e cada triângulo aponta para onde aquele caça voa. Nas missões,
+losango amarelo é alvo e losango vermelho é defesa. O círculo de dentro
 marca 5,5 km, o alcance do míssil; quem está a mais de 10 km fica na borda, mais apagado.
 
 ## Explosões
@@ -343,6 +371,9 @@ MP3 pequenos, um atrás do outro em `radio/vozes_2.bin` (438 KB), com o índice 
 aberta só na hora de tocar. O estalo de quem aperta o botão, o chiado por baixo e o "kshh" de quem solta são feitos pelo jogo na
 hora. Para trocar as falas, gere os dois arquivos com outro número no nome (o jogo guarda os arquivos pelo nome) e mude
 `ARQ_RADIO` no `index.html`.
+
+As missões têm mais 17 falas do Comando, com a mesma voz e feitas do mesmo jeito, em `radio/vozes_missoes.bin` (209 KB) e
+`radio/falas_missoes.json`. São baixadas só quando uma missão começa, e cada uma toca no máximo uma vez por missão.
 
 **Música** (em `musica/`): o tema do menu toca nas telas do menu, no voo livre e no fim de voo; o de batalha, nos
 combates. A troca é suave e a música abaixa na pausa; o volume dela fica em Configurações. As duas são de Kevin MacLeod
@@ -415,7 +446,7 @@ simples do mesmo tamanho, para não pesar.
 
 Em **Configurações**, na parte **Jogar sem internet**:
 
-- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 40 MB no computador e 24 MB no celular, com as versões
+- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 44 MB no computador e 27 MB no celular, com as versões
   menores das texturas). Depois disso o jogo abre e roda sem internet. Se a internet cair no meio, é só tocar de novo para continuar.
 - **Instalar o app** (Chrome e Edge, no Android e no computador) põe o jogo com ícone próprio, em tela cheia e deitado.
   No iPhone e no iPad: Compartilhar → Adicionar à Tela de Início.

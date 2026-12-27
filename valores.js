@@ -8,12 +8,16 @@ window.VOO_TABELA = (() => {
   const MODOS = [
     { id: 'sobrevivencia', nome: 'Sobrevivência', niveis: 15 },
     { id: 'equipe', nome: 'Mata-mata 5 × 5', niveis: 1 },
+    { id: 'missoes', nome: 'Missões', niveis: 6, nomes: ['Comboio', 'Base na mata', 'Caça aos navios', 'Escolta', 'Cânions', 'Porta-aviões'] },
     { id: 'livre', nome: 'Voo livre', niveis: 1 },
   ];
-  const COMBATE = ['sobrevivencia', 'equipe'];
+  const COMBATE = ['sobrevivencia', 'equipe', 'missoes'];
   // padrao: um número, uma conta com o nível ou { jogo: um dos dois }. min e max: até onde a tabela deixa ir.
   const v = (id, nome, uni, padrao, min, max) => ({ id, nome, uni, padrao, min, max });
   const soCombate = (i) => Object.assign(i, { modos: COMBATE });
+  // nas missões, cada uma tem o seu: a lista vai da 1 à 6. so(): o valor só existe nestas missões
+  const porMissao = (...l) => (n) => l[Math.min(n, l.length) - 1];
+  const so = (niveis, i) => Object.assign(i, { niveis });
   // na sobrevivência o piloto melhora do nível 1 ao 10; do 11 em diante fica como o do 10
   const porNivel = (inicio, fim, casas = 0) => (n) => +(inicio + (fim - inicio) * Math.min(1, (n - 1) / 9)).toFixed(casas);
   // categorias da tabela. Um texto no meio dos itens é um subtítulo; modos: os jogos em que a categoria aparece (sem isso, todos)
@@ -94,29 +98,30 @@ window.VOO_TABELA = (() => {
       v('flaresReto', 'Chance voando reto', '%', 45, 0, 100),
       v('flaresCurva', 'Chance em curva fechada', '%', 80, 0, 100),
       v('flaresEspera', 'Espera entre salvas', 's', 3, 0, 30),
+      Object.assign(v('flaresVolta', 'Volta uma salva a cada', 's', 30, 1, 600), { modos: ['missoes'] }),
       'Nuvens',
       v('nuvemEsconde', 'Chance de a nuvem esconder você do míssil', '%', 70, 0, 100),
     ] },
     { id: 'pilotos', titulo: 'Pilotos do computador', modos: COMBATE, nota: 'Velocidade, travas e armas deles são as mesmas das outras categorias. Aqui fica só o jeito de pilotar.', itens: [
       'Dificuldade',
-      v('danoRecebido', 'Dano que você recebe deles', '%', { sobrevivencia: porNivel(40, 60), equipe: 50 }, 5, 200),
-      v('atacantes', 'Inimigos atacando você ao mesmo tempo', '', { sobrevivencia: (n) => (n < 4 ? 1 : n < 9 ? 2 : 3), equipe: 2 }, 1, 10),
+      v('danoRecebido', 'Dano que você recebe deles', '%', { sobrevivencia: porNivel(40, 60), equipe: 50, missoes: 40 }, 5, 200),
+      v('atacantes', 'Inimigos atacando você ao mesmo tempo', '', { sobrevivencia: (n) => (n < 4 ? 1 : n < 9 ? 2 : 3), equipe: 2, missoes: 1 }, 1, 10),
       'Voo',
-      v('pilotoCurva', 'Curva usada', '%', { sobrevivencia: porNivel(50, 80), equipe: 65 }, 10, 100),
-      v('pilotoPrevisao', 'Olha à frente para não bater no chão', 's', { sobrevivencia: porNivel(2.4, 3.5, 1), equipe: 3 }, 0.5, 10),
+      v('pilotoCurva', 'Curva usada', '%', { sobrevivencia: porNivel(50, 80), equipe: 65, missoes: 52 }, 10, 100),
+      v('pilotoPrevisao', 'Olha à frente para não bater no chão', 's', { sobrevivencia: porNivel(2.4, 3.5, 1), equipe: 3, missoes: 3 }, 0.5, 10),
       'Desvio de colisão',
       v('evitarTempo', 'Olha à frente para não bater em outro caça', 's', 1.2, 0, 6),
       v('evitarDistancia', 'Distância segura de outro caça', 'm', 100, 0, 1000),
       'Ataque',
-      v('pilotoRajada', 'Tiros por rajada', '', { sobrevivencia: porNivel(4, 8), equipe: 8 }, 1, 60),
-      v('pilotoPausa', 'Pausa entre rajadas', 's', { sobrevivencia: porNivel(4, 2, 1), equipe: 2.2 }, 0.1, 20),
-      v('pilotoPontaria', 'Pontaria: quanto antecipa o alvo', '%', { sobrevivencia: porNivel(30, 85), equipe: 75 }, 0, 100),
-      v('pilotoAntecipa', 'Pontaria: quanto conta com a curva do alvo', '%', { sobrevivencia: porNivel(0, 40), equipe: 40 }, 0, 100),
-      v('pilotoEspera', 'Espera entre lançamentos', 's', { sobrevivencia: porNivel(40, 22), equipe: 18 }, 1, 120),
-      v('pilotoMisseis', 'Mísseis no ar contra o mesmo alvo', '', { sobrevivencia: (n) => (n < 7 ? 1 : 2), equipe: 1 }, 1, 10),
+      v('pilotoRajada', 'Tiros por rajada', '', { sobrevivencia: porNivel(4, 8), equipe: 8, missoes: 5 }, 1, 60),
+      v('pilotoPausa', 'Pausa entre rajadas', 's', { sobrevivencia: porNivel(4, 2, 1), equipe: 2.2, missoes: 3.6 }, 0.1, 20),
+      v('pilotoPontaria', 'Pontaria: quanto antecipa o alvo', '%', { sobrevivencia: porNivel(30, 85), equipe: 75, missoes: 40 }, 0, 100),
+      v('pilotoAntecipa', 'Pontaria: quanto conta com a curva do alvo', '%', { sobrevivencia: porNivel(0, 40), equipe: 40, missoes: 5 }, 0, 100),
+      v('pilotoEspera', 'Espera entre lançamentos', 's', { sobrevivencia: porNivel(40, 22), equipe: 18, missoes: 38 }, 1, 120),
+      v('pilotoMisseis', 'Mísseis no ar contra o mesmo alvo', '', { sobrevivencia: (n) => (n < 7 ? 1 : 2), equipe: 1, missoes: 1 }, 1, 10),
       'Defesa',
-      v('pilotoFuga', 'Fuga de quem está atrás', '%', { sobrevivencia: porNivel(0, 50), equipe: 30 }, 0, 100),
-      v('pilotoFlares', 'Chance de soltar flares', '%', { sobrevivencia: porNivel(10, 50), equipe: 35 }, 0, 100),
+      v('pilotoFuga', 'Fuga de quem está atrás', '%', { sobrevivencia: porNivel(0, 50), equipe: 30, missoes: 6 }, 0, 100),
+      v('pilotoFlares', 'Chance de soltar flares', '%', { sobrevivencia: porNivel(10, 50), equipe: 35, missoes: 12 }, 0, 100),
     ] },
     { id: 'ondas', titulo: 'Ondas de inimigos', modos: ['sobrevivencia'], itens: [
       v('cacasNoNivel', 'Caças neste nível', '', (n) => Math.min(1 + n, 8), 1, 30),
@@ -138,6 +143,36 @@ window.VOO_TABELA = (() => {
       v('duracaoPartida', 'Duração', 'min', 5, 1, 30),
       v('renascerTempo', 'Tempo para voltar depois de cair', 's', 4, 1, 30),
       v('renascerProtecao', 'Proteção ao voltar', 's', 2.5, 0, 20),
+    ] },
+    { id: 'missao', titulo: 'Missão', modos: ['missoes'], nota: 'Cada missão tem os seus valores.', itens: [
+      'Estrelas',
+      v('missaoTempo', 'Tempo para ganhar a estrela', 's', porMissao(120, 150, 180, 200, 150, 210), 10, 1800),
+      v('missaoCasco', 'Casco no fim para ganhar a estrela', '%', 50, 1, 100),
+      'Alvos',
+      v('alvoVida', 'Vida dos alvos', '%', 100, 10, 1000),
+      v('alvoExplosao', 'Alcance das suas explosões', 'm', 40, 0, 300),
+      so([1], v('comboioVel', 'Velocidade do comboio', 'km/h', 60, 10, 200)),
+      so([4], v('escoltaVida', 'Vida do avião de carga', 'vezes', 4, 0.5, 50)),
+      so([4], v('escoltaVel', 'Velocidade do avião de carga', 'km/h', 600, 300, 1500)),
+      'Caças inimigos',
+      v('missaoCacas', 'Caças na missão', '', porMissao(0, 0, 0, 6, 0, 4), 0, 30),
+      v('missaoJuntos', 'Caças ao mesmo tempo', '', 2, 1, 10),
+    ] },
+    { id: 'defesas', titulo: 'Defesas do chão', modos: ['missoes'], nota: 'O dano delas também passa por "Dano que você recebe deles", na categoria dos pilotos.', itens: [
+      v('missaoCalma', 'Começo da missão sem ataque', 's', 10, 0, 120),
+      'Canhões',
+      v('canhaoAlcance', 'Alcance', 'm', 2200, 300, 6000),
+      v('canhaoRajada', 'Tiros por rajada', '', 8, 1, 60),
+      v('canhaoPausa', 'Pausa entre rajadas', 's', 3, 0.1, 30),
+      v('canhaoPontaria', 'Pontaria: quanto antecipa você', '%', 60, 0, 100),
+      v('canhaoDano', 'Dano por tiro', '%', 2, 0.1, 50),
+      'Lançadores de mísseis',
+      v('lancadorAlcance', 'Alcance', 'm', 4500, 500, 15000),
+      v('lancadorEspera', 'Espera entre lançamentos', 's', 16, 1, 120),
+      v('lancadorNoAr', 'Mísseis no ar ao mesmo tempo', '', 1, 0, 10),
+      'Radar do inimigo',
+      v('radarAltura', 'Só vê você acima de', 'm', 120, 0, 2000),
+      v('radarTempo', 'Tempo vendo você até o míssil sair', 's', 3, 0, 30),
     ] },
     { id: 'radio', titulo: 'Rádio dos pilotos', modos: COMBATE, itens: [
       v('radioSilencio', 'Silêncio mínimo entre duas falas', 's', 20, 0, 300),
@@ -301,7 +336,7 @@ window.VOO_TABELA = (() => {
       'Derruba com menos acertos, e você também cai com menos.', 'São precisos mais acertos.',
       (t) => acertos(t.fogueteDano)],
 
-    flaresQtd: [MAIOR, 'Quantas vezes cada caça pode soltar flares. Na sobrevivência não voltam; no mata-mata, voltam ao renascer.',
+    flaresQtd: [MAIOR, 'Quantas vezes cada caça pode soltar flares. Na sobrevivência não voltam; no mata-mata, voltam ao renascer; nas missões, voltam aos poucos.',
       'Mais chances de escapar dos mísseis, para você e para eles.', 'Cada salva precisa ser usada na hora certa. Com 0, ninguém tem.'],
     flaresAlcance: [MAIOR, 'Os flares só enganam um míssil que já está perto. Este número é essa distância: mais longe que isso, a salva é desperdiçada.',
       'Funcionam mais cedo.', 'É preciso esperar o míssil chegar bem perto.'],
@@ -370,6 +405,48 @@ window.VOO_TABELA = (() => {
       'Cair custa mais caro.', 'Volta logo para a briga.'],
     renascerProtecao: [MAIOR, 'Quantos segundos nada acerta o caça logo depois de voltar para a base. Vale para você e para os caças do computador.',
       'Mais tempo para sair da base em segurança.', 'Dá para ser acertado logo ao voltar.'],
+    flaresVolta: [MENOR, 'De quantos em quantos segundos volta 1 salva de flares nas missões, até encher de novo.',
+      'Demora mais para ter flares de novo.', 'Os flares voltam mais rápido.'],
+    missaoTempo: [{ tipo: 'bom', texto: '▲ Maior = estrela mais fácil' }, 'Cumprindo a missão em até este tempo, você ganha a estrela do relógio. O tempo não faz perder a missão.',
+      'Sobra mais tempo para ganhar a estrela.', 'É preciso ser mais rápido.', (t) => `São ${n(Math.floor(t.missaoTempo / 60))} min${t.missaoTempo % 60 ? ' e ' + n(t.missaoTempo % 60) + ' s' : ''}.`],
+    missaoCasco: [{ tipo: 'dificil', texto: '▲ Maior = estrela mais difícil' }, 'Quanto de casco precisa sobrar no fim da missão para ganhar a estrela do casco.',
+      'É preciso levar menos tiros.', 'Dá para ganhar a estrela mesmo com o caça bem machucado.'],
+    alvoVida: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'A vida de tudo o que fica no chão e no mar: alvos e defesas. 100% é a vida normal de cada um: um caminhão cai com 1 míssil e um cargueiro aguenta uns 4.',
+      'Eles aguentam mais tiros e mísseis.', 'Eles explodem mais depressa.'],
+    alvoExplosao: [MAIS_AJUDA, 'O seu míssil também machuca o que está em volta de onde ele explode. Este número é até onde chega essa explosão. Perto do centro ela pega quase inteira; na beirada, 30%.',
+      'Um míssil no meio do comboio pega vários de uma vez, e errar por pouco também vale.', 'Só machuca quem ele acerta em cheio. Com 0, não pega em mais ninguém.'],
+    comboioVel: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'A velocidade dos caminhões na estrada. Se um deles chegar à cidade, a missão falha.',
+      'Sobra menos tempo para parar o comboio.', 'Sobra mais tempo.', (t) => `O primeiro caminhão chega à cidade em uns ${n(5000 / (t.comboioVel / 3.6) / 60, 1)} min.`],
+    escoltaVida: [{ tipo: 'bom', texto: '▲ Maior = jogo mais fácil' }, 'Quantas vezes a vida de um caça o avião de carga tem. Se ele cair, a missão falha.',
+      'Ele aguenta mais ataques.', 'Ele cai mais depressa: é preciso chegar logo nos inimigos.'],
+    escoltaVel: [DEPENDE, 'A velocidade do avião de carga. Ele voa reto, uns 35 km, até sair da região.',
+      'A viagem acaba antes, mas é mais difícil ficar perto dele.', 'A viagem demora mais.', (t) => `A viagem inteira leva ${n(35000 / (t.escoltaVel / 3.6) / 60, 1)} min.`],
+    missaoCacas: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'Quantos caças inimigos aparecem durante a missão. Com 0, só as defesas do chão.',
+      'Mais caças para enfrentar.', 'A missão fica mais calma.'],
+    missaoJuntos: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'Quantos caças vêm de cada vez. Os próximos só chegam depois que estes caem.',
+      'Vêm mais caças juntos.', 'Dá para enfrentar um de cada vez.'],
+    missaoCalma: [{ tipo: 'bom', texto: '▲ Maior = jogo mais fácil' }, 'Quantos segundos, no começo da missão, as defesas ficam sem atirar em você.',
+      'Dá mais tempo de escolher por onde atacar.', 'Elas atiram assim que você chega perto.'],
+    canhaoAlcance: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'A distância em que os canhões do chão e dos navios começam a atirar em você.',
+      'Atiram de mais longe.', 'Só atiram com você bem perto.'],
+    canhaoRajada: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'Quantos tiros o canhão dá de cada vez, antes de parar.',
+      'Rajadas mais longas e mais dano.', 'Rajadas mais curtas e menos dano.'],
+    canhaoPausa: [{ tipo: 'dificil', texto: '▼ Menor = jogo mais difícil' }, 'Quantos segundos, em média, o canhão espera entre uma rajada e outra.',
+      'Fica mais tempo sem atirar.', 'Atira quase sem parar.'],
+    canhaoPontaria: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'O quanto o canhão mira à sua frente, no ponto onde os tiros vão encontrar você. 100% é a conta certa; 0% é mirar onde você está agora.',
+      'Acerta mais, mesmo com você passando rápido.', 'Os tiros passam mais atrás de você.'],
+    canhaoDano: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'Quanto cada tiro de canhão tira, antes da conta do "Dano que você recebe deles".',
+      'Cada tiro machuca mais.', 'Cada tiro machuca menos.', (t) => `Cada tiro tira ${n(t.canhaoDano * t.danoRecebido / 100, 1)}% do seu casco.`],
+    lancadorAlcance: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'A distância em que os lançadores do chão e dos navios soltam mísseis em você.',
+      'Lançam de mais longe.', 'Só lançam com você perto.'],
+    lancadorEspera: [{ tipo: 'dificil', texto: '▼ Menor = jogo mais difícil' }, 'Quantos segundos, em média, um lançador espera entre um míssil e outro.',
+      'Lançam menos.', 'Lançam mais seguido.'],
+    lancadorNoAr: [{ tipo: 'dificil', texto: '▲ Maior = jogo mais difícil' }, 'Quantos mísseis do chão podem estar atrás de você ao mesmo tempo.',
+      'Vêm vários juntos, e fica mais difícil despistar todos.', 'Vêm menos de uma vez. Com 0, os lançadores não atiram.'],
+    radarAltura: [{ tipo: 'bom', texto: '▲ Maior = jogo mais fácil' }, 'Voando mais baixo que esta altura, o radar do inimigo não vê você, e os lançadores não atiram. Atrás de um morro também não.',
+      'Dá para voar mais alto sem ser visto.', 'É preciso voar rente ao chão para se esconder. Com 0, ele vê você em qualquer altura.'],
+    radarTempo: [{ tipo: 'bom', texto: '▲ Maior = jogo mais fácil' }, 'Quantos segundos o radar precisa ficar vendo você até os lançadores poderem atirar.',
+      'Dá para subir um pouco, atacar e descer de novo sem levar míssil.', 'Os mísseis saem quase na hora.'],
     radioSilencio: [{ tipo: 'neutro', texto: '◆ Maior = rádio fala menos' }, 'Depois de uma fala do rádio, quantos segundos ele fica quieto. Só os avisos mais importantes, como o seu avião muito danificado, furam esse silêncio.',
       'O rádio fala menos.', 'O rádio fala mais.'],
     radarAlcance: [DEPENDE, 'A distância que a borda do radar representa. Quem está mais longe aparece na borda, mais apagado, só para mostrar o lado.',
@@ -383,9 +460,9 @@ window.VOO_TABELA = (() => {
     Object.assign(i, { selo, como, mais, menos, exemplo });
   }
   const dadosDe = (modo) => MODOS.find((m) => m.id === modo) || MODOS[0];
-  // as categorias de um jogo, só com o que vale nele
-  const gruposDe = (modo) => GRUPOS.filter((g) => !g.modos || g.modos.includes(modo))
-    .map((g) => Object.assign({}, g, { itens: g.itens.filter((i) => !ehItem(i) || !i.modos || i.modos.includes(modo)) }));
+  // as categorias de um jogo (e, dizendo o nível, só as daquele nível), com o que vale nele
+  const gruposDe = (modo, nivel) => GRUPOS.filter((g) => !g.modos || g.modos.includes(modo))
+    .map((g) => Object.assign({}, g, { itens: g.itens.filter((i) => !ehItem(i) || ((!i.modos || i.modos.includes(modo)) && (!nivel || !i.niveis || i.niveis.includes(nivel)))) }));
   function padraoDe(i, modo, nivel) {
     const p = typeof i.padrao === 'object' ? i.padrao[modo] : i.padrao;
     return typeof p === 'function' ? p(nivel) : p;
@@ -402,6 +479,7 @@ window.VOO_TABELA = (() => {
         const g = (guardados[m.id] || {})[n] || {}, novos = {};
         for (const i of ITENS) {
           const x = g[i.id];
+          if (i.niveis && !i.niveis.includes(n)) continue;
           if (Number.isFinite(x) && x >= i.min && x <= i.max && x !== padraoDe(i, m.id, n)) novos[i.id] = x;
         }
         r[m.id][n] = novos;

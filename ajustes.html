@@ -50,7 +50,8 @@ button { font: inherit; color: inherit; }
 h1 { margin: 2px 0 4px; font: 700 clamp(42px, 9vw, 66px)/0.95 var(--fonte-titulo); letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
 .sub { margin: 0; max-width: 58ch; color: #d8dde3; text-wrap: pretty; }
 
-.jogos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 12px; }
+.jogos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 12px; }
+@media (max-width: 640px) { .jogos { grid-template-columns: 1fr 1fr; } }
 .aba { min-height: 58px; padding: 6px 8px; border: 1px solid var(--borda); border-radius: 8px; background: var(--cartao); font: 600 clamp(19px, 4.4vw, 26px)/1 var(--fonte-titulo); letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; }
 .aba:hover { border-color: var(--laranja); }
 .aba[aria-pressed="true"] { border-color: var(--laranja); background: var(--laranja); color: var(--tinta-laranja); }
@@ -60,6 +61,7 @@ h1 { margin: 2px 0 4px; font: 700 clamp(42px, 9vw, 66px)/0.95 var(--fonte-titulo
 .titulo-nivel h2 { margin: 0; font: 600 28px/1 var(--fonte-titulo); letter-spacing: 0.06em; text-transform: uppercase; color: var(--laranja); }
 .titulo-nivel p { margin: 0; font-size: 13px; color: var(--suave); }
 .lista-niveis { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; }
+.lista-niveis.missoes { grid-template-columns: repeat(6, 1fr); }
 .nivel { position: relative; min-height: 44px; padding: 0; border: 1px solid var(--linha); border-radius: 7px; background: var(--cartao); font: 700 16px/1 var(--fonte-numero); cursor: pointer; }
 .nivel:hover { border-color: var(--laranja); }
 .nivel[aria-pressed="true"] { border-color: var(--laranja); background: var(--laranja); color: var(--tinta-laranja); }
@@ -170,10 +172,10 @@ main { padding-top: 10px; }
 
 <nav class="jogos dentro" id="jogos" aria-label="Páginas de cada jogo"></nav>
 
-<section class="niveis dentro" id="niveis" aria-label="Níveis da sobrevivência" hidden>
+<section class="niveis dentro" id="niveis" aria-label="Níveis" hidden>
   <div class="titulo-nivel">
     <h2 id="nome-nivel">Nível 1</h2>
-    <p>Cada nível tem todos os valores. Depois do 15, o jogo segue com os do 15.</p>
+    <p id="nota-nivel"></p>
   </div>
   <div class="lista-niveis" id="lista-niveis"></div>
   <div class="alcance" id="alcance" role="group" aria-label="Onde a mudança vale">
@@ -202,7 +204,7 @@ main { padding-top: 10px; }
   </div>
 </footer>
 
-<script src="valores.js?v=9.1"></script>
+<script src="valores.js?v=9.2"></script>
 <script>
 (() => {
   'use strict';
@@ -224,6 +226,10 @@ main { padding-top: 10px; }
   const guardar = () => { salvou = T.salvar(ajustes); };
 
   const dadosDoModo = () => T.MODOS.find((m) => m.id === modo);
+  // nas missões, cada "nível" é uma missão, com nome
+  const palavra = () => (dadosDoModo().nomes ? 'missão' : 'nível');
+  const nesta = () => (dadosDoModo().nomes ? 'nesta missão' : 'neste nível');
+  const valeEm = (i, n) => !i.niveis || i.niveis.includes(n);
   const contar = (m, n) => Object.keys(ajustes[m][n]).length;
   // os níveis que uma mudança atinge
   function niveisDaMudanca() {
@@ -235,6 +241,7 @@ main { padding-top: 10px; }
   }
   function gravar(i, x) {
     for (const n of niveisDaMudanca()) {
+      if (!valeEm(i, n)) continue;
       if (x === T.padraoDe(i, modo, n)) delete ajustes[modo][n][i.id];
       else ajustes[modo][n][i.id] = x;
     }
@@ -333,16 +340,16 @@ main { padding-top: 10px; }
       aviso.textContent = fora ? 'Use um valor de ' + num(i.min) + ' a ' + comUni(i.max, i) + '.' : trocado ? 'Assim não funciona: o jogo vai usar ' + comUni(usados[i.id], i) + '.' : '';
     }
     for (const b of $('categorias').children) {
-      const g = T.gruposDe(modo).find((x) => x.id === b.dataset.categoria);
+      const g = T.gruposDe(modo, nivel).find((x) => x.id === b.dataset.categoria);
       const n = g.itens.filter((i) => i.id in ajustes[modo][nivel]).length;
       const marca = b.querySelector('b');
       marca.hidden = !n;
       marca.textContent = n;
     }
-    for (const b of $('lista-niveis').children) b.classList.toggle('mudou', contar('sobrevivencia', +b.dataset.nivel) > 0);
+    for (const b of $('lista-niveis').children) b.classList.toggle('mudou', +b.dataset.nivel <= dadosDoModo().niveis && contar(modo, +b.dataset.nivel) > 0);
     const aqui = contar(modo, nivel);
     const total = T.MODOS.reduce((s, m) => s + Object.keys(ajustes[m.id]).reduce((t, n) => t + contar(m.id, n), 0), 0);
-    const onde = dadosDoModo().niveis > 1 ? 'neste nível' : 'neste jogo';
+    const onde = dadosDoModo().niveis > 1 ? nesta() : 'neste jogo';
     $('estado').innerHTML = !salvou ? 'Este navegador não deixou guardar.' : !total ? 'Tudo no padrão do jogo.'
       : '<b>' + aqui + (aqui === 1 ? ' valor mudado' : ' valores mudados') + '</b> ' + onde + ' · ' + total + ' na tabela toda, ' + (total === 1 ? 'guardado' : 'guardados') + ' neste aparelho.';
     $('copiar').disabled = !total;
@@ -351,13 +358,22 @@ main { padding-top: 10px; }
   }
 
   function desenhar() {
-    const dados = dadosDoModo(), grupos = T.gruposDe(modo);
+    const dados = dadosDoModo(), grupos = T.gruposDe(modo, nivel);
     if (!grupos.some((g) => g.id === categoria)) categoria = grupos[0].id;
     for (const b of $('jogos').children) b.setAttribute('aria-pressed', String(b.dataset.modo === modo));
     $('niveis').hidden = dados.niveis === 1;
-    $('nome-nivel').textContent = 'Nível ' + nivel;
+    $('nome-nivel').textContent = dados.nomes ? 'Missão ' + nivel + ': ' + dados.nomes[nivel - 1] : 'Nível ' + nivel;
+    $('nota-nivel').textContent = dados.nomes ? 'Cada missão tem todos os valores.' : 'Cada nível tem todos os valores. Depois do 15, o jogo segue com os do 15.';
+    $('niveis').setAttribute('aria-label', dados.nomes ? 'As missões' : 'Níveis da sobrevivência');
+    $('lista-niveis').classList.toggle('missoes', !!dados.nomes);
+    for (const [q, a, b] of [['nivel', 'Só nesta missão', 'Só neste nível'], ['adiante', 'Desta em diante', 'Deste em diante'], ['todos', 'Todas as missões', 'Todos os níveis']]) $('alcance').querySelector('[data-alcance="' + q + '"]').textContent = dados.nomes ? a : b;
     $('legenda').textContent = 'As setas mostram para que lado o valor fica melhor para quem usa.' + (modo === 'livre' ? '' : ' Os caças do computador têm os mesmos valores do seu: uma arma mais forte fica mais forte para você e para eles.');
-    for (const b of $('lista-niveis').children) b.setAttribute('aria-pressed', String(+b.dataset.nivel === nivel));
+    for (const b of $('lista-niveis').children) {
+      const k = +b.dataset.nivel;
+      b.hidden = k > dados.niveis;
+      b.setAttribute('aria-pressed', String(k === nivel));
+      b.setAttribute('aria-label', dados.nomes && k <= dados.niveis ? 'Missão ' + k + ': ' + dados.nomes[k - 1] : 'Nível ' + k);
+    }
     for (const b of $('alcance').querySelectorAll('[data-alcance]')) b.setAttribute('aria-pressed', String(b.dataset.alcance === alcance));
     $('categorias').replaceChildren(...grupos.map((g) => {
       const b = document.createElement('button');
@@ -407,7 +423,7 @@ main { padding-top: 10px; }
     b.textContent = m.nome;
     $('jogos').append(b);
   }
-  const maxNiveis = T.MODOS[0].niveis;
+  const maxNiveis = Math.max(...T.MODOS.map((m) => m.niveis));
   for (let n = 1; n <= maxNiveis; n++) {
     const b = document.createElement('button');
     b.className = 'nivel';
@@ -422,7 +438,7 @@ main { padding-top: 10px; }
     const [m, n] = location.hash.slice(1).split('/');
     if (T.MODOS.some((x) => x.id === m)) modo = m;
     if (+n >= 1 && +n <= maxNiveis) nivel = Math.round(+n);
-    if (dadosDoModo().niveis === 1) nivel = 1;
+    nivel = Math.min(nivel, dadosDoModo().niveis);
   }
   lerEndereco();
   window.addEventListener('hashchange', () => { lerEndereco(); desenhar(); });
@@ -460,7 +476,8 @@ main { padding-top: 10px; }
   // volta ao padrão só o que está aberto: o jogo, ou os níveis escolhidos em "Mudar em"
   $('padrao').addEventListener('click', () => {
     const ns = niveisDaMudanca();
-    const nome = dadosDoModo().niveis === 1 ? 'o ' + dadosDoModo().nome : ns.length === 1 ? 'o nível ' + ns[0] : ns.length === maxNiveis ? 'todos os níveis' : 'os níveis ' + ns[0] + ' a ' + ns[ns.length - 1];
+    const nome = dadosDoModo().niveis === 1 ? 'o ' + dadosDoModo().nome : dadosDoModo().nomes ? (ns.length === 1 ? 'a missão ' + ns[0] : ns.length === dadosDoModo().niveis ? 'todas as missões' : 'as missões ' + ns[0] + ' a ' + ns[ns.length - 1])
+      : ns.length === 1 ? 'o nível ' + ns[0] : ns.length === dadosDoModo().niveis ? 'todos os níveis' : 'os níveis ' + ns[0] + ' a ' + ns[ns.length - 1];
     if (!confirm('Voltar ' + nome + ' ao padrão?')) return;
     for (const n of ns) ajustes[modo][n] = {};
     guardar();
@@ -491,7 +508,7 @@ main { padding-top: 10px; }
             if (!porValor.has(x)) porValor.set(x, []);
             porValor.get(x).push(n);
           }
-          for (const [x, ns] of porValor) saida.push([m.nome, m.niveis > 1 ? (ns.length > 1 ? 'Níveis ' : 'Nível ') + faixas(ns) : '', g.titulo, i.nome + ': ' + comUni(x, i)].filter(Boolean).join(' · '));
+          for (const [x, ns] of porValor) saida.push([m.nome, m.niveis > 1 ? (m.nomes ? (ns.length > 1 ? 'Missões ' : 'Missão ') : ns.length > 1 ? 'Níveis ' : 'Nível ') + faixas(ns) : '', g.titulo, i.nome + ': ' + comUni(x, i)].filter(Boolean).join(' · '));
         }
       }
     }
