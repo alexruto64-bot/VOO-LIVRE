@@ -134,6 +134,10 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 10.4**, a pausa do jogo online, com mais gente na sala: o caça não sai mais do ar. Ele segue reto, sem piloto, e pode ser atacado e
+  derrubado, também quando a pessoa sai do jogo para atender o celular (ver Jogar online). Sozinho na sala, a pausa continua parando tudo.
+  E, na sala com código, quem a criou escolhe quantos caças do computador entram, de 0 até completar 16 com as pessoas, e a
+  partida só começa quando ele tocar em Começar. O 1 minuto de espera fica só na sala aberta.
 - **Versão 10.3**, o míssil guiado do jogador acerta bem mais: mira no ponto certo do encontro, e não passa mais ao lado de quem faz
   curva. Os flares passam a ser 2 salvas (eram 3), e volta uma a cada 15 s. E na sobrevivência a trava, o tiro e a fuga do mata-mata chegam aos poucos: o nível 1 continua como era e, do 10 em
   diante, a trava de mira do jogador fica em 40%, o tiro dele em 75%, e quem leva tiro foge (30%).
@@ -265,18 +269,27 @@ Na versão 10.0. No menu principal, **Jogar online**: a pessoa escreve o nome (a
 caça e onde jogar:
 
 - **Criar sala:** para jogar com amigos. A sala tem um código de 4 letras, que vai pelo WhatsApp com um link que já entra nela. Quem
-  cria escolhe o jogo, o cenário e o céu, e toca em Começar. Valem os números da tabela de ajustes dele.
+  cria escolhe o jogo, quantos caças do computador entram, o cenário e o céu, e toca em Começar. Valem os números da tabela de
+  ajustes dele.
 - **Sala aberta:** com quem estiver jogando agora. É sempre todos contra todos, por 5 minutos, com a tabela padrão, e o cenário e o
   céu mudam a cada partida. São 16 por sala; deu 16, quem chega vai para outra.
 
 | Jogo | Como é |
 | --- | --- |
-| Todos contra todos | Cada um por si. Os caças do computador completam até 8 no ar, e cada pessoa que entra toma o lugar de um deles |
-| Juntos | As pessoas numa equipe só, contra os caças do computador: 5 contra 5 e, com mais gente, até 8 do outro lado |
+| Todos contra todos | Cada um por si |
+| Juntos | As pessoas numa equipe só, contra os caças do computador |
 
-- **Sozinho na sala:** depois de 1 minuto sem ninguém chegar, a partida começa contra o computador. Quem chegar depois entra nela.
+- **Caças do computador** (versão 10.4): na sala com código, quem a criou escolhe quantos: de 0 (só as pessoas) até completar 16 no ar;
+  vem com 6, e a escolha fica guardada. Juntos, são pelo menos 1. Na sala aberta eles completam até 8, e cada pessoa que entra toma o
+  lugar de um deles.
+
+- **Sozinho na sala aberta:** depois de 1 minuto sem ninguém chegar, a partida começa contra o computador. Quem chegar depois entra
+  nela. Na sala com código não há contagem: quem a criou começa quando quiser, com alguém na sala ou com caças do computador.
 - **Dano:** entre pessoas, é inteiro. O dos caças do computador é o do mata-mata: metade.
-- **Pausa:** com mais gente na sala, a partida continua; o caça sai do ar e volta da base com a mesma vida. Sozinho, tudo para.
+- **Pausa** (versão 10.4): com mais gente na sala, a partida continua e o caça também: segue reto e nivelado, na velocidade normal, sem atirar nem
+  soltar flares. Sobe para passar 90 m acima do que houver no caminho e, a mais de 9 km do meio da briga, faz a volta. Leva dano como
+  sempre; se cair, só volta à base quando a pessoa tocar em Continuar. Com o jogo escondido (outro aplicativo, a tela apagada), quem leva
+  o caça é o aparelho de outro jogador, e a pessoa o pega de volta onde ele estiver. Sozinho na sala, tudo para.
 - **Conexão perdida:** o jogo tenta voltar sozinho. O lugar e os pontos ficam guardados por 2 minutos e meio.
 - **Jogo esquecido aberto:** 3 minutos voando sem mexer em nada, ou com o jogo escondido, e a pessoa sai da sala; na tela da sala, 10
   minutos.

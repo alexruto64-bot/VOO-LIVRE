@@ -739,6 +739,12 @@ a.secundario { display: inline-block; text-decoration: none; }
 .etiquetas button[aria-pressed="true"]:focus-visible { box-shadow: 0 0 0 2px var(--texto-suave); }
 .sala-texto { margin: 0; font: 400 13px/1.5 var(--fonte-rotulo); color: var(--texto); }
 #sala .segmentos.dois { margin-bottom: 0; }
+.sala-pcs { display: flex; align-items: center; gap: 8px; }
+.sala-pcs span { flex: 1; font: 600 18px/1.1 var(--fonte-titulo); letter-spacing: 0.04em; color: var(--texto); }
+.sala-pcs b { min-width: 34px; text-align: center; font: 600 28px/1 var(--fonte-titulo); color: var(--ambar); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.sala-pcs button { width: 52px; height: 42px; padding: 0; border: 2px solid var(--painel-borda); border-radius: 4px; background: var(--tecla); color: var(--texto); font: 600 28px/1 var(--fonte-titulo); cursor: pointer; touch-action: manipulation; }
+.sala-pcs button:hover, .sala-pcs button:focus-visible { border-color: var(--texto-suave); outline: none; }
+.sala-pcs button:disabled { opacity: 0.35; cursor: default; }
 #sala [hidden], #pausa .menu-item[hidden], #fim .secundario[hidden] { display: none; }
 body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
 .placar.todos caption { color: var(--ciano); }
@@ -901,7 +907,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 10.3</p>
+  <p class="capa-versao">Versão 10.4</p>
 </div>
 
 <div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
@@ -925,7 +931,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
       <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
       <div class="menu-versoes">
-        <p class="menu-versao">Versão 10.3</p>
+        <p class="menu-versao">Versão 10.4</p>
         <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
       </div>
     </div>
@@ -1002,7 +1008,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         <h3>Onde jogar</h3>
         <div class="modos" role="group" aria-label="Onde jogar">
           <button class="modo" type="button" id="on-aberta"><span>Sala aberta</span><small>Com quem estiver jogando agora. Todos contra todos.</small></button>
-          <button class="modo" type="button" id="on-criar"><span>Criar sala</span><small>Com seus amigos: você manda o código para eles.</small></button>
+          <button class="modo" type="button" id="on-criar"><span>Criar sala</span><small>Com seus amigos: você manda o código e escolhe como vai ser.</small></button>
         </div>
         <form class="on-codigo" id="on-form"><label for="on-codigo">Recebeu um código?</label><input class="campo codigo" id="on-codigo" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD"><button class="secundario" type="submit">Entrar</button></form>
       </section>
@@ -1042,6 +1048,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
           <button type="button" data-valor="todos" aria-pressed="false"><span>Todos contra todos</span><small>Cada um por si</small></button>
           <button type="button" data-valor="juntos" aria-pressed="false"><span>Juntos</span><small>Vocês contra os caças do computador</small></button>
         </div>
+        <div class="sala-pcs" id="sala-pcs" role="group" aria-label="Caças do computador"><span>Caças do computador</span><button type="button" data-soma="-1" aria-label="Um a menos">−</button><b id="sala-pcs-n" aria-live="polite">0</b><button type="button" data-soma="1" aria-label="Um a mais">+</button></div>
         <div class="etiquetas" id="sala-cenario" role="group" aria-label="Cenário">
           <button type="button" data-valor="floresta" aria-pressed="false">Floresta</button><button type="button" data-valor="cidade" aria-pressed="false">Cidade</button><button type="button" data-valor="acores" aria-pressed="false">Açores</button><button type="button" data-valor="litoral" aria-pressed="false">Ilhotas</button>
         </div>
@@ -6797,6 +6804,10 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   let inverter = false;
   let tempoBatida = 0;
   let destruido = false;            // o caça explodiu: some da tela e a câmera fica olhando
+  // online, com mais gente na sala, a pausa não para o jogo: o menu abre e o caça segue reto, sem piloto (o estado continua "voando" ou
+  // "batido"). Ver "a pausa com mais gente na sala"
+  let pausaViva = false;
+  const naPausa = () => estado === 'pausado' || pausaViva;
   const camBatida = new THREE.Vector3();
   // controles de toque: manche virtual (-1..1); tiro, olhar para trás, acelerar e frear segurados
   const toque = { arfagem: 0, rolagem: 0, atirando: false, tras: false, acelerar: false, frear: false };
@@ -6821,13 +6832,13 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   const BLOQUEAR = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']);
 
   window.addEventListener('keydown', (e) => {
-    const emTela = estado === 'inicio' || estado === 'pausado' || estado === 'fim';   // com um menu na frente, setas e Espaço são dele
+    const emTela = estado === 'inicio' || naPausa() || estado === 'fim';   // com um menu na frente, setas e Espaço são dele
     if (BLOQUEAR.has(e.code) && !emTela) e.preventDefault();
     teclas.add(e.code);
     ultimaEntrada = 'teclado';
     if (e.repeat) return;
     if (estado === 'inicio') { teclaMenu(e); return; }
-    if (estado === 'pausado' && telaAtual === 'config') { if (e.code === 'Escape' || e.code === 'KeyP') voltarTela(); else teclaMenu(e); return; }
+    if (naPausa() && telaAtual === 'config') { if (e.code === 'Escape' || e.code === 'KeyP') voltarTela(); else teclaMenu(e); return; }
     if (emTela && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) { teclaMenu(e); return; }
     switch (e.code) {
       case 'KeyC': trocarCamera(); break;
@@ -6840,7 +6851,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         break;
       case 'KeyP':
       case 'Escape':
-        if (estado === 'pausado') continuar(); else pausar();
+        if (naPausa()) continuar(); else pausar();
         break;
       case 'KeyR': recomecar(); break;
       case 'KeyH': tempoAjuda = 0; elAjuda.hidden = !elAjuda.hidden; elAjudaDica.hidden = true; break;
@@ -7040,7 +7051,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     // o controle que acabou de aparecer: um botão que já estava apertado não conta
     if (!pad.ligado) { pad.ligado = true; pad.antes = agora; if (estado === 'voando') mensagem('Controle ligado|Pode pilotar com o controle de videogame', 2.4, 'bom', '', 1); return; }
     if (lx || ly || agora.some(Boolean)) pad.uso = performance.now();
-    if (estado === 'voando') {
+    if (estado === 'voando' && !pausaViva) {
       pad.rolagem = agora[BP.ESQ] ? 1 : agora[BP.DIR] ? -1 : -lx;
       pad.arfagem = agora[BP.BAIXO] ? 1 : agora[BP.CIMA] ? -1 : ly;
       pad.leme = -eixoPad(g.axes[2]);
@@ -7063,7 +7074,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function menuDoControle(agora, clicou, lx, ly, dt) {
     const foco = document.activeElement;
     if (telaAtual === 'capa') { if (agora.some((v, k) => v && !pad.antes[k])) { ultimaEntrada = 'teclado'; entrarNoMenu(); } return; }
-    if (estado === 'batido') return;
+    if (estado === 'batido' && !pausaViva) return;
     const dy = agora[BP.BAIXO] || ly > 0.5 ? 1 : agora[BP.CIMA] || ly < -0.5 ? -1 : 0, dx = agora[BP.DIR] || lx > 0.5 ? 1 : agora[BP.ESQ] || lx < -0.5 ? -1 : 0;
     if (!dy && !dx) pad.repete = 0;
     else if ((pad.repete -= dt) <= 0) {
@@ -7080,8 +7091,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     }
     if (!dy && !dx) pad.andou = false;
     if (clicou(BP.A)) { ultimaEntrada = 'teclado'; if (foco && foco !== document.body && foco.offsetParent !== null) foco.click(); else if (telaAtual === 'inicio') iniciar(); else moverFoco(1); }
-    if (clicou(BP.START)) { if (estado === 'pausado') continuar(); else if (telaAtual === 'inicio') iniciar(); else if (estado === 'fim') recomecar(); }
-    if (clicou(BP.B)) { if (estado === 'pausado' && telaAtual !== 'config') continuar(); else if (telaAtual && telaAtual !== 'menu') voltarTela(); }
+    if (clicou(BP.START)) { if (naPausa()) continuar(); else if (telaAtual === 'inicio') iniciar(); else if (estado === 'fim') recomecar(); }
+    if (clicou(BP.B)) { if (naPausa() && telaAtual !== 'config') continuar(); else if (telaAtual && telaAtual !== 'menu') voltarTela(); }
   }
   function vibrarControle(ms, forca) {
     if (performance.now() - pad.uso > 5000) return;
@@ -7094,7 +7105,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // meio solta flares e os do lado lançam foguete. No começo do voo ele só vale depois de passar perto do meio.
   const rato = { x: 0, y: 0, arfagem: 0, rolagem: 0, atirando: false, vale: false };
   const elRato = $('rato');
-  const comMouse = () => config.mouse && !TOQUE && estado === 'voando';
+  const comMouse = () => config.mouse && !TOQUE && estado === 'voando' && !pausaViva;
   window.addEventListener('pointermove', (e) => {
     if (!config.mouse || e.pointerType !== 'mouse') return;
     const r = Math.min(window.innerWidth, window.innerHeight) * 0.36;
@@ -7103,7 +7114,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (d > 1) { x /= d; y /= d; }
     rato.x = x;
     rato.y = y;
-    if (estado === 'voando' && d < 0.55) rato.vale = true;
+    if (estado === 'voando' && !pausaViva && d < 0.55) rato.vale = true;
   });
   window.addEventListener('pointerdown', (e) => {
     if (!comMouse() || e.pointerType !== 'mouse') return;
@@ -7146,7 +7157,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     elMancheBase.classList.toggle('ensina', voos < 3);
   }
   function atualizarAjuda(dt) {
-    if (tempoAjuda <= 0 || estado !== 'voando') return;
+    if (tempoAjuda <= 0 || estado !== 'voando' || pausaViva) return;
     tempoAjuda -= dt;
     if (tempoAjuda <= 0) { elAjuda.hidden = true; elAjudaDica.hidden = true; }
   }
@@ -7159,7 +7170,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // um recado: "Título|explicação", com a cor do tipo (bom, aviso, perigo ou nenhum) e um ícone. peso: 2 = sempre inteiro; 1 = na tela
   // limpa (sem "Mostrar mais avisos") só o título, pequeno; sem peso = só com mais avisos
   function mensagem(texto, segundos, tipo, icone, peso) {
-    if (!peso && !config.avisos) return;
+    if ((!peso && !config.avisos) || (pausaViva && !(peso > 1))) return;      // (com o menu da pausa aberto, só o que é grave)
     const curto = !config.avisos && peso < 2, [titulo, explica] = texto.split('|');
     const novo = elMsg.hidden || elMsgTitulo.textContent !== titulo;
     elMsgTitulo.textContent = titulo;
@@ -7214,7 +7225,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   }
   // sai do voo para o menu: "Trocar caça ou cenário" vai para o Jogar; "Menu principal", para o menu
   function sairDoVoo(tela) {
-    if (estado !== 'pausado' && estado !== 'fim') return;
+    if (!naPausa() && estado !== 'fim') return;
+    pausaViva = false;
     estado = 'inicio';
     if (online.sala && tela !== 'sala') { sairDaSala(); tela = 'online'; }      // (online, "Sair" deixa a sala)
     rede = null;
@@ -7227,8 +7239,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   }
   function trocarCaca() { sairDoVoo(online.sala ? 'sala' : 'inicio'); }
   function pausar() {
-    if (estado !== 'voando') return;
-    estado = 'pausado';
+    if (estado !== 'voando' || pausaViva) return;
+    pausaViva = !!rede && rede.gente > 0;
+    if (!pausaViva) estado = 'pausado'; else soltarTravas();
     tirarBandeira();
     teclas.clear();
     soltarToques();
@@ -7238,22 +7251,36 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     elPausa.classList.toggle('equipes', modo === 'equipe');
     $('pausa-recomecar').hidden = !nasMissoes;
     $('trocar').textContent = nasMissoes ? 'Trocar caça ou missão' : 'Trocar caça ou cenário';
-    // online o jogo não para: o seu caça sai do ar até você voltar
     $('trocar').hidden = !!rede;
     $('pausa-menu').textContent = rede ? 'Sair da partida' : 'Menu principal';
-    $('pausa-sub').textContent = rede ? 'A partida continua. Seu caça volta quando você voltar.' : 'O avião espera você voltar.';
-    if (rede) pausarNaRede();
+    if (rede && !pausaViva) avisarFora(true);
     if (nasMissoes) pp.innerHTML = '<p class="nota"><b>' + missao.D.nome + '.</b> ' + missao.D.ordem + '. ' + missao.D.dica + '</p>';
-    if (modo === 'equipe') pp.innerHTML = '<p class="nota">Faltam ' + relogio(jogo.tempo) + '.' + (rede && rede.gente ? ' A partida continua sem você.' : '') + '</p>' + tabelaPlacar(-1);
+    pausaDita = '';
+    textoDaPausa();
     elPausa.hidden = false;
     focarPrimeiro(elPausa);
   }
   function continuar() {
-    if (estado !== 'pausado') return;
-    estado = 'voando';
+    if (!naPausa()) return;
+    // (quem acabou de voltar ao jogo ainda espera o servidor dizer onde está o caça: segue assim que ele responder)
+    const viva = pausaViva, espera = !!rede && !!rede.entregue;
+    if (espera) rede.entregue.segue = true; else { pausaViva = false; flashDano = 0; if (!viva) estado = 'voando'; }
     elPausa.hidden = true;
     if (telaAtual === 'config') mostrarTela(null);
-    if (rede) voltarDaPausa();
+    if (rede && !viva && !espera) avisarFora(false);
+  }
+  // o que a pausa diz: no mata-mata, o tempo e o placar; online, com mais gente na sala, também o caça, e muda enquanto ela está aberta
+  let pausaDita = '';
+  function textoDaPausa() {
+    $('pausa-sub').textContent = pausaViva ? 'A partida continua.' : rede ? 'Tudo parado até você voltar.' : 'O avião espera você voltar.';
+    if (modo !== 'equipe') return;
+    const caca = !pausaViva ? '' : estado === 'batido' ? ' <b>Seu caça caiu.</b> Ele volta à base quando você continuar.' : ' Seu caça segue reto, sem piloto, e pode ser atacado. Casco: <b>' + Math.ceil(aviao.vida) + '%</b>.';
+    const t = '<p class="nota">Faltam ' + relogio(jogo.tempo) + '.' + caca + '</p>' + tabelaPlacar(-1);
+    if (t !== pausaDita) $('pausa-placar').innerHTML = pausaDita = t;
+  }
+  function soltarTravas() {
+    alvoTravado = candidato = noCentro = naMira = alvoSeguido = candidatoMira = null;
+    tempoTrava = tempoMira = 0;
   }
   // Bateu no chão, numa árvore, num prédio ou caiu no mar: o caça explode.
   function baterAviao() {
@@ -7424,7 +7451,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if ((e.code === 'Enter' || e.code === 'Space') && telaAtual === 'inicio' && !e.target.closest('button, input, a')) { e.preventDefault(); iniciar(); }
   }
   function moverFoco(d) {
-    const tela = TELAS.includes(telaAtual) ? $(telaAtual) : estado === 'pausado' ? elPausa : estado === 'fim' ? $('fim') : null;
+    const tela = TELAS.includes(telaAtual) ? $(telaAtual) : naPausa() ? elPausa : estado === 'fim' ? $('fim') : null;
     if (!tela) return;
     const itens = [...tela.querySelectorAll('button:not(:disabled), input')].filter((b) => b.offsetParent !== null);
     if (!itens.length) return;
@@ -7435,20 +7462,20 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   const OPCOES = '.menu-item, .modo, .cenario, .missao, .caca, .opcao, .segmentos button, .decolar, .voltar, .principal, .secundario';
   let ultimoTique = null;
   document.addEventListener('pointerover', (e) => {
-    if (e.pointerType !== 'mouse' || estado === 'voando') return;
+    if (e.pointerType !== 'mouse' || (estado === 'voando' && !pausaViva)) return;
     const b = e.target.closest(OPCOES);
     if (b && b !== ultimoTique && !b.disabled) somMenu('passar');
     ultimoTique = b;
   });
   document.addEventListener('focusin', (e) => {
-    if (ultimaEntrada !== 'teclado' || estado === 'voando') return;
+    if (ultimaEntrada !== 'teclado' || (estado === 'voando' && !pausaViva)) return;
     const b = e.target.closest(OPCOES + ', input');
     if (b && b !== ultimoTique) somMenu('passar');
     ultimoTique = b;
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (!b || b.closest('#toque') || estado === 'voando') return;
+    if (!b || b.closest('#toque') || (estado === 'voando' && !pausaViva)) return;
     somMenu(b.matches('[data-voltar], #pausa-menu, #fim-menu') ? 'voltar' : 'escolher');
   });
 
@@ -7826,7 +7853,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   }
 
   function atualizarCamera(dt) {
-    olhandoTras = (apertada('KeyT') || toque.tras || pad.tras) && estado === 'voando';
+    olhandoTras = (apertada('KeyT') || toque.tras || pad.tras) && estado === 'voando' && !pausaViva;
     if (destruido) {
       // o caça explodiu: a câmera se afasta devagar e fica olhando o fogo
       offTmp.subVectors(camera.position, camBatida);
@@ -7884,7 +7911,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       camera.updateProjectionMatrix();
     }
     // atirando com a metralhadora, a câmera dá um zoom
-    const zoomAlvo = estado === 'voando' && !olhandoTras && atirandoAgora() ? ZOOM_TIRO : 1;
+    const zoomAlvo = estado === 'voando' && !pausaViva && !olhandoTras && atirandoAgora() ? ZOOM_TIRO : 1;
     if (camera.zoom !== zoomAlvo) {
       camera.zoom = Math.abs(camera.zoom - zoomAlvo) < 0.002 ? zoomAlvo : aproximar(camera.zoom, zoomAlvo, 10, dt);
       camera.updateProjectionMatrix();
@@ -7899,7 +7926,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
 
   function atualizarInstrumentos() {
     elAviso.hidden = !(aviao.estol && estado === 'voando');
-    if (estado !== 'voando' && pertoDoChao) { pertoDoChao = false; elSuba.hidden = true; }
+    if ((estado !== 'voando' || pausaViva) && pertoDoChao) { pertoDoChao = false; elSuba.hidden = true; }
   }
 
   // ---------- combate: sobrevivência e mata-mata em equipe ----------
@@ -8206,7 +8233,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function atualizarRadio() {
     const agora = performance.now();
     if (!elRadio.hidden && (agora > RADIO.legendaAte || estado === 'inicio')) elRadio.hidden = true;
-    if (!RADIO.vozes || estado === 'pausado' || estado === 'inicio') return;
+    if (!RADIO.vozes || naPausa() || estado === 'inicio') return;
     // conversa de vez em quando, no mata-mata, com o rádio quieto
     if (modo === 'equipe' && estado === 'voando' && !jogo.acabou && agora > RADIO.conversa) {
       RADIO.conversa = agora + 80000 + Math.random() * 60000;
@@ -8265,7 +8292,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       } catch (e) { m.g = false; }
     }
   }
-  const volumeMusica = () => nivelVol(config.volMusica) * NIVEL_MUSICA * (estado === 'pausado' ? 0.45 : 1);   // na pausa, abaixa
+  const volumeMusica = () => nivelVol(config.volMusica) * NIVEL_MUSICA * (naPausa() ? 0.45 : 1);   // na pausa, abaixa
   function retomarAudio() {
     if (!audio || audio.state === 'running') return;
     const p = audio.resume();
@@ -9526,7 +9553,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // dono: o avião do jogador ou um caça do computador (os dois têm pos, quat e vel). Devolve a salva.
   function soltarFlares(dono) {
     const jogador = dono === aviao, a = jogador ? armas : dono.armas;
-    if (jogador && estado !== 'voando') return null;
+    if (jogador && (estado !== 'voando' || pausaViva)) return null;
     if (a.esperaFlare > 0) { if (jogador) mensagem('Flares em ' + Math.ceil(a.esperaFlare) + ' s', 1.2, 'aviso', 'flare'); return null; }
     if (modo !== 'livre') {
       if (a.flares <= 0) { if (jogador) mensagem('Sem flares|Uma salva volta a cada ' + V.flaresVolta + ' s', 1.8, 'aviso', 'flare', 1); return null; }
@@ -9671,7 +9698,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (d < 3000 && !tocar('missil', 0.55 * clamp(1.3 - d / 3000, 0.2, 1), { pan: panDe(ini.pos), taxa: 0.95 })) somMissil();
   }
   function dispararMissil(tipo) {
-    if (estado !== 'voando') return;
+    if (estado !== 'voando' || pausaViva) return;
     const guiado = tipo === 'guiado';
     if (guiado) {
       if (armas.guiados <= 0) { mensagem('Sem mísseis|Um volta a cada ' + String(RECARGA_GUIADO).replace('.', ',') + ' s', 1.8, 'aviso', 'missil', 1); return; }
@@ -9736,7 +9763,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     return 0.4 + (t - 0.4) * PONTARIA_MISSIL;
   }
   // chance de um caça do computador soltar flares contra um míssil que chega perto (os mais hábeis soltam mais)
-  const chanceFlare = (p) => (p.dif && !p.remoto ? p.dif.flares : 0);
+  const chanceFlare = (p) => (p.dif && !p.remoto && !p.pessoa ? p.dif.flares : 0);      // (o caça de quem saiu do jogo segue sem se defender)
   // ronco do motor de um míssil que passa perto do jogador: mais alto e mais agudo chegando perto
   function somMissilPerto(m) {
     const d = m.pos.distanceTo(aviao.pos);
@@ -10023,6 +10050,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     }
     if (ini.escoltado) { voarEscoltado(ini, dt); return; }
     if (ini.remoto) { voarRemoto(ini, dt); return; }
+    if (ini.pessoa) { voarSemPiloto(ini, dt); return; }      // online: a pessoa saiu do jogo por um instante, e o caça dela ficou com este aparelho
     ini.tempoAtaque += dt;
     if (ini.invulneravel > 0) ini.invulneravel -= dt;
     recargaDasArmas(ini.armas, dt);
@@ -10226,7 +10254,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (atacante && atacante.time === alvo.time) return;         // sem fogo amigo
     if (rede && !rede.aplica && foiNaRede(alvo, quanto, atacante, arma)) return;      // online: a vida de cada caça é do aparelho dele
     // os caças do computador tiram menos de você do que você deles (online, entre pessoas é igual; e a batida no chão é sempre inteira)
-    if (alvo === aviao && atacante && !atacante.pessoa && arma !== 'chao' && arma !== 'agua') quanto *= V.danoRecebido / 100;
+    if ((alvo === aviao || alvo.pessoa) && atacante && !atacante.pessoa && arma !== 'chao' && arma !== 'agua') quanto *= V.danoRecebido / 100;
     if (alvo.resiste && (alvo.unidade || arma === 'tiro' || arma === 'guiado' || arma === 'foguete')) quanto /= alvo.resiste;      // o ás aguenta mais; os alvos, cada um o seu tanto
     if (atacante === aviao && arma === 'tiro') { numeros.acertos++; if (!alvo.unidade) quanto *= V.forcaTiro / 100; }      // o seu tiro pode ser mais fraco que o deles contra caças (no mata-mata, nas missões com caças e subindo de nível na sobrevivência é); no chão e no mar não muda
     const tirou = Math.min(quanto, alvo.vida);
@@ -10335,7 +10363,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // vibração curta: no celular (Android) e no controle de videogame
   let fimVibra = 0;
   function vibrar(ms, forca) {
-    if (!config.vibrar || estado === 'inicio') return;
+    if (!config.vibrar || estado === 'inicio' || pausaViva) return;
     const agora = performance.now();
     if (agora < fimVibra) return;
     fimVibra = agora + ms * 0.8;
@@ -10477,6 +10505,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       tempoBatida = V.renascerTempo;
       aviao.estol = false;
       destruirAviao(motivo);
+      if (pausaViva) { textoDaPausa(); return; }      // com a pausa aberta, quem conta é ela, e ele só volta quando a pessoa continuar
       mensagem((quem ? 'Derrubado por ' + quem.ficha.nome : arma === 'agua' ? 'Você caiu no mar' : 'Você bateu') + '|Você volta em ' + String(V.renascerTempo).replace('.', ',') + ' s', Math.max(1, V.renascerTempo - 0.2), 'perigo', 'caca', 2);
       return;
     }
@@ -10905,6 +10934,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
 
     // recarga das armas
     recargaDasArmas(armas, dt);
+    if (pausaViva) return;                 // sem piloto: não atira nem trava
 
     // metralhadora: segurar Z (ou o botão de tiro na tela de toque). A cadência é fixa: 5 s de tiro certeiro derrubam (6,7 s no mata-mata, nas missões com caças e do nível 10 da sobrevivência em diante).
     frenteJog.set(0, 0, -1).applyQuaternion(aviao.quat);
@@ -11368,7 +11398,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     return maisPerto;
   }
   function desenharHUDCombate(dt) {
-    const voando = estado === 'voando', agora = performance.now() / 1000 % 1000;
+    const voando = estado === 'voando' && !pausaViva, agora = performance.now() / 1000 % 1000;
     if (flash.visible) { tempoFlash -= dt; if (tempoFlash <= 0) flash.visible = false; }
     camera.updateMatrixWorld();
     frenteJog.set(0, 0, -1).applyQuaternion(aviao.quat);
@@ -11404,7 +11434,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     desenharAcertos(dt, m, comMira);
 
     // placar em cima, no meio: pontos, nível e inimigos (um tracinho por inimigo do nível, que apaga quando ele cai)
-    const naBriga = !elHud.hidden && !(telaAtual && estado === 'pausado');
+    const naBriga = !elHud.hidden && !(telaAtual && naPausa());
     const comNivel = modo === 'sobrevivencia' && naBriga;
     if (elCombate.hidden === comNivel) elCombate.hidden = !comNivel;
     if (comNivel) {
@@ -11586,7 +11616,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (!audio || !mestre) return;
     const t = audio.currentTime;
     // a pausa e a tela de início calam tudo
-    mestre.gain.setTargetAtTime(estado === 'pausado' || estado === 'inicio' ? 0 : nivelVol(config.volEfeitos), t, 0.06);
+    mestre.gain.setTargetAtTime(naPausa() || estado === 'inicio' ? 0 : nivelVol(config.volEfeitos), t, 0.06);
     const ligado = estado === 'voando' || estado === 'batido';
     const pc = clamp((aviao.motor - 0.82) / 0.18, 0, 1);
     if (!sonsVoo.motor && somBuf.motor) sonsVoo.motor = tocar('motor', 0, { repetir: true });
@@ -11658,7 +11688,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function medirFluidez(dtReal) {
     const F = fluidez;
     // pausa, menu, aba escondida e os engasgos de carregar alguma coisa não dizem nada sobre o aparelho
-    if (estado !== 'voando' || document.hidden || dtReal > 0.25) { F.soma = F.n = F.m1 = F.m2 = 0; F.pular = Math.max(F.pular, 0.6); if (estado === 'inicio') F.janelas = 0; return; }
+    if (estado !== 'voando' || pausaViva || document.hidden || dtReal > 0.25) { F.soma = F.n = F.m1 = F.m2 = 0; F.pular = Math.max(F.pular, 0.6); if (estado === 'inicio') F.janelas = 0; return; }
     F.esperaDescer -= dtReal;
     F.esperaSubir -= dtReal;
     F.esperaRitmo -= dtReal;
@@ -13409,12 +13439,14 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     dvSai.setUint16(i + 26, clamp(Math.round(p.vel * 20), 0, 65535), true);
   }
   // a cada quadro: manda o pacote quando chega a hora
-  function passoDaRede() {
+  // (ja: agora mesmo, sem esperar a hora)
+  function passoDaRede(ja) {
     if (rede.acabou || estado === 'pausado' || !ligado()) return;
     const agora = performance.now(), noAr = emJogo(aviao), dirijo = souMestre();
     // sem mais ninguém no ar não há para quem mandar: basta um sinal por segundo, com os pontos feitos
-    const ritmo = rede.gente && (noAr || dirijo || rede.fila.length) ? rede.ritmo : 1000, passou = agora - rede.ultimo;
-    if (passou < ritmo || online.ws.bufferedAmount > 16000) return;        // (internet entupida: espera sair o que já foi)
+    // (levando o caça de quem saiu do jogo, o servidor precisa saber onde ele está e quanta vida tem)
+    const levando = dirijo && rede.levo > 0, ritmo = rede.gente && (noAr || dirijo || rede.fila.length) ? rede.ritmo : !levando ? 1000 : rede.fila.length ? rede.ritmo : 300, passou = agora - rede.ultimo;
+    if (!ja && (passou < ritmo || online.ws.bufferedAmount > 16000)) return;        // (internet entupida: espera sair o que já foi)
     rede.ultimo = passou < ritmo * 1.6 ? rede.ultimo + ritmo : agora;      // mantém a média mesmo com poucos quadros por segundo
     let n = 0;
     if (noAr) porEstado(n++, aviao);
@@ -13462,7 +13494,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     let p = i + 3;
     for (let k = 0; k < n; k++, p += TAM_ESTADO) {
       const f = rede.porId.get(d.getUint8(p));
-      if (f && !f.jogador && !f.fora && (f.pessoa ? f.id === de : !souMestre())) chegouEstado(f, d, p, idade);
+      if (f && !f.jogador && !f.fora && (f.pessoa && !f.auto ? f.id === de : !souMestre())) chegouEstado(f, d, p, idade);
     }
     const resto = i + tam - p;
     if (resto > 1) for (const e of JSON.parse(paraTexto.decode(new Uint8Array(d.buffer, p, resto)))) aconteceu(e, idade);
@@ -13689,29 +13721,31 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // ----- quem está na partida -----
   function acertarPilotos(d) {
     // (mestre 0: ninguém no ar. Quem movia os caças do computador continua com eles, para nada sumir durante uma pausa)
-    Object.assign(rede, { mestre: d.mestre || rede.mestre, fim: d.fim, ritmo: d.ritmo, equipes: d.equipes.slice(), gente: 0 });
+    Object.assign(rede, { mestre: d.mestre || rede.mestre, fim: d.fim, ritmo: d.ritmo, equipes: d.equipes.slice(), gente: 0, levo: 0 });      // (levo: caças de quem saiu do jogo por um instante)
     const vistos = new Set();
     for (const [id, nome, time, vaga, pessoa, caca, pontos, abates, mortes, fora] of d.pilotos) {
       vistos.add(id);
       let f = rede.porId.get(id);
       if (!f) rede.porId.set(id, f = id === rede.eu ? fichaJogador : { id, jogador: false, caca: null, ultimo: null, volta: 0 });
-      Object.assign(f, { id, nome: limparNome(nome), time, vaga, pessoa: !!pessoa, modelo: caca, pontos, abates, mortes, fora: !!fora });
+      // fora: 1, sem caça no ar; 2, a pessoa saiu do jogo por um instante e o caça segue sem piloto, com o mestre
+      Object.assign(f, { id, nome: limparNome(nome), time, vaga, pessoa: !!pessoa, modelo: caca, pontos, abates, mortes, fora: fora === 1, auto: fora === 2 });
       if (f.caca) f.caca.nome = f.nome;
-      if (f.fora && f !== fichaJogador && f.caca) sumir(f.caca);
-      if (f.pessoa && !f.fora && f !== fichaJogador) rede.gente++;
+      if (f.fora && f !== fichaJogador && f.caca && f.caca.vivo) sumir(f.caca);
+      if (f.pessoa && !fora && f !== fichaJogador) rede.gente++;
+      if (f.auto && f !== fichaJogador) rede.levo++;
     }
     for (const [id, f] of rede.porId) if (!vistos.has(id) && f !== fichaJogador) { if (f.caca) sumir(f.caca); rede.porId.delete(id); }
     fichas = [fichaJogador, ...[...rede.porId.values()].filter((f) => f !== fichaJogador)];
     // os caças do computador mudaram de mãos: quem assume continua de onde eles estão
     for (const i of inimigos) {
-      const outro = i.pessoa || !souMestre();
+      const outro = (i.pessoa && !i.ficha.auto) || !souMestre();
       if (i.remoto === outro) continue;
       i.remoto = outro;
       if (outro) { const r = i.rota = novaRota(); r.t = performance.now(); r.pos.copy(i.pos); r.quat.copy(i.quat); r.vel = i.vel; }
       else Object.assign(i, { alvo: null, alvoAnt: null, tempoAlvo: 0, seguindo: null, trava: 0, tempoMira: 0, fuga: 0, desvio: 0, evita: 0, rajada: 0, tempoTiro: 0.6 + Math.random(), gasolina: 100 });
     }
-    if (rede.gente) rede.viuGente = true;
     pintarNomes();
+    acertarPausa();
   }
   function placarNaRede(d) {
     rede.fim = d.fim;
@@ -13758,11 +13792,13 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
 
   // ----- a partida -----
   function comecarNaRede(d) {
+    pausaViva = false;
     if (estado !== 'inicio') { estado = 'inicio'; $('fim').hidden = true; elPausa.hidden = true; }
     $('capa').hidden = true;
     rede = {
       n: d.n, eu: d.eu, modo: d.modo, duracao: d.duracao, inicio: d.inicio, fim: d.fim, mestre: d.mestre, ritmo: d.ritmo, equipes: [0, 0], porId: new Map(), gente: 0, rival: '',
       fila: [], ultimo: 0, num: Math.floor(Math.random() * 9000), lancados: new Set(), aplica: false, acabou: false, idade: 100, mandados: 0,
+      entregue: null, pedidos: 0,          // o caça ficou com outro aparelho (ver "a pausa com mais gente na sala")
     };
     modo = 'equipe';
     estado = 'voando';
@@ -13784,29 +13820,142 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (rede.modo === 'juntos') radio('comando', 'inicioEquipe', 1, 1.5);
     const n = fichas.filter((f) => f.pessoa).length;
     bandeira(rede.modo === 'todos' ? 'Todos contra todos' : 'Juntos', n > 1 ? n + ' pessoas na partida' : 'Contra os caças do computador', 'nivel');
-    if (document.hidden) pausar(); else avisarFora(false);
+    if (document.hidden) { pausar(); entregar(); } else avisarFora(false);
   }
-  function pausarNaRede() {
-    rede.viuGente = rede.gente > 0;
+
+  // ----- a pausa com mais gente na sala -----
+  // O jogo não para: o menu abre e o caça segue reto e nivelado, na velocidade normal, sem atirar nem soltar flares. Sobe para passar por
+  // cima do que houver no caminho e, longe demais da briga, faz a volta. Leva dano como sempre e, derrubado, só volta quando a pessoa
+  // continuar. Com a página aberta, quem faz isso é o próprio aparelho. Com o jogo escondido (outro aplicativo, a tela apagada) o aparelho
+  // para tudo: quem leva o caça é o mestre e, na volta, o servidor diz onde ele está ("voo"). Sozinho na sala, a pausa para tudo, até o
+  // relógio do servidor.
+  const FOLGA_SOLO = 90, SOBE_SOLO = 60 * RAD, OLHA_SOLO = 9;      // m acima do que está no caminho; o quanto o nariz sobe; s à frente
+  const LONGE_SOLO = 9000, VOLTA_SOLO = 9 * RAD;                   // m do meio da briga; por segundo, a curva da volta
+  const ESPERA_SOLO = 3;                                           // s sem mais ninguém na partida até a pausa parar tudo
+  const eulerSolo = new THREE.Euler(0, 0, 0, 'YXZ'), frenteSolo = new THREE.Vector3();
+  function voarSozinho(p, dt) {
+    const e = eulerSolo.setFromQuaternion(p.quat, 'YXZ'), giro = giroDe(p.vel), virada = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2));
+    // quanto o nariz precisa subir para passar por cima do que está à frente (cada quadro olha pontos um pouco diferentes)
+    const sx = -Math.sin(e.y), sz = -Math.cos(e.y), comeco = Math.random();
+    let sobe = 0;
+    for (let k = 0; k < 14; k++) {
+      const s = 25 + p.vel * OLHA_SOLO * ((k + comeco) / 14) ** 1.5;
+      sobe = Math.max(sobe, Math.atan2(alturaPerigo(p.pos.x + sx * s, p.pos.z + sz * s) + FOLGA_SOLO - p.pos.y, s));
+    }
+    // mergulhando, puxa com tudo; subindo sem precisar, volta ao nível devagar
+    const falta = Math.min(sobe, SOBE_SOLO) - e.x;
+    e.x += clamp(falta * 5, -giro * 0.3, giro) * dt;
+    const c = centroDaBriga(), cx = c.x - p.pos.x, cz = c.z - p.pos.z, desvia = virada(Math.atan2(-cx, -cz) - e.y);
+    const lado = cx * cx + cz * cz > LONGE_SOLO * LONGE_SOLO && Math.abs(desvia) > 0.15 ? Math.sign(desvia) : 0;
+    e.y += lado * VOLTA_SOLO * dt;
+    e.z += clamp(virada(lado * 0.45 - e.z) * Math.min(1, 3 * dt), -GIRO_ROLAGEM * dt, GIRO_ROLAGEM * dt);
+    p.quat.setFromEuler(e);
+    frenteSolo.set(0, 0, -1).applyQuaternion(p.quat);
+    comandarVelocidade(p, false, false, frenteSolo.y, VEL_PADRAO, dt);
+    p.pos.addScaledVector(frenteSolo, p.vel * dt);
+  }
+  // o meu caça, com a pausa aberta
+  let tempoDaPausa = 0, semNinguem = 0;                           // semNinguem: s com a pausa aberta e mais ninguém na partida
+  function passoDaPausa(dt) {
+    // não sobrou ninguém na partida: espera um pouco (o outro pode estar voltando neste instante) e tudo para
+    semNinguem = rede.gente || rede.acabou ? 0 : semNinguem + dt;
+    if (semNinguem > ESPERA_SOLO) { semNinguem = 0; congelar(); if (!pausaViva) return; }
+    if (estado === 'voando') {
+      voarSozinho(aviao, dt);
+      ctrl.arfagem = ctrl.rolagem = ctrl.guinada = ajudaChao = 0;
+      aviao.estol = false;
+      aviao.motor = aproximar(aviao.motor, 0.7, 5, dt);
+    } else tempoBatida -= dt;
+    if ((tempoDaPausa -= dt) <= 0) { tempoDaPausa = 0.5; textoDaPausa(); }
+  }
+  // o caça de quem saiu do jogo, no aparelho do mestre
+  function voarSemPiloto(ini, dt) {
+    ini.tempoAtaque += dt;
+    if (ini.invulneravel > 0) ini.invulneravel -= dt;
+    voarSozinho(ini, dt);
+    if (ini.pos.y < superficie(ini.pos.x, ini.pos.z) + 2) { bateu(ini, naAgua(ini.pos.x, ini.pos.z) ? 'agua' : 'chao'); return; }
+    iFrente.copy(frenteSolo);
+    somPassagem(ini, iFrente, dt);
+    ini.grupo.position.copy(ini.pos);
+    ini.grupo.quaternion.copy(ini.quat);
+    const perto = ini.pos.distanceToSquared(camera.position) < (LONGE_CACA * camera.zoom) ** 2, agora = performance.now();
+    if (ini.detalhe.visible !== perto) { ini.detalhe.visible = perto; ini.longe.visible = !perto; }
+    // trombada comigo (com os outros, quem percebe é o aparelho deles)
+    if (ini.time !== aviao.time && emJogo(aviao) && aviao.invulneravel <= 0 && ini.pos.distanceToSquared(aviao.pos) < (ini.raio + 7) ** 2 && agora > (ini.ficha.trombou || 0)) {
+      ini.ficha.trombou = agora + 2000;
+      ini.invulneravel = 0;
+      ferir(ini, 60, aviao, 'trombada');
+      ferir(aviao, 60, ini, 'trombada');
+    }
+  }
+  // com o menu aberto, alguém entrou na partida (estava tudo parado: ela anda, e a pausa deixa de parar o jogo)
+  function acertarPausa() {
+    if (!rede || rede.acabou || rede.entregue || document.hidden) return;
+    if (estado !== 'pausado' || !rede.gente) return;
+    for (const i of inimigos.slice()) if (i.remoto) sumir(i);
+    soltarTravas();
+    estado = 'voando';
+    pausaViva = true;
+    avisarFora(false);
+    textoDaPausa();
+  }
+  function congelar() {
+    if (estado !== 'voando') return;                         // (derrubado: só espera a pessoa continuar)
+    pausaViva = false;
+    estado = 'pausado';
     avisarFora(true);
+    textoDaPausa();
   }
-  // Voltou da pausa. Se havia mais gente, a partida andou e o caça ficou fora do ar: ele sai de novo da base, com a vida e as armas que
-  // tinha. Sozinho, tudo ficou parado (até o relógio do servidor), e o voo continua de onde estava.
-  function voltarDaPausa() {
-    if (!rede.viuGente) { avisarFora(false); return; }
+  // o jogo saiu da tela: conta onde o caça está e o deixa com outro aparelho
+  function entregar() {
+    if (!rede || rede.acabou || rede.entregue || !pausaViva) return;
+    passoDaRede(true);
+    mandar({ t: 'fora', ar: emJogo(aviao) ? 1 : 0 });
+    rede.entregue = { estado, segue: false, k: 0, desde: 0 };
+    pausaViva = false;
+    estado = 'pausado';
+  }
+  // voltou ao jogo: pergunta onde está o caça. Só vale a resposta do último pedido
+  function pedirVoo() {
+    Object.assign(rede.entregue, { k: ++rede.pedidos, desde: performance.now() });
+    mandar({ t: 'voltei', k: rede.pedidos });
+  }
+  function chegouVoo(d) {
+    const e = rede && !rede.acabou && rede.entregue;
+    if (!e || !e.k || d.k !== e.k || document.hidden) return;
+    rede.entregue = null;
+    // o que estava na tela ficou velho: os outros caças aparecem de novo com o próximo pacote de cada aparelho
     for (const i of inimigos.slice()) if (i.remoto) sumir(i);
     for (const m of misseis.slice()) { soltarFita(m.fita); scene.remove(m.malha); pararSom(m.som, 0.2); }
     misseis.length = 0;
-    alvoTravado = candidato = noCentro = naMira = alvoSeguido = candidatoMira = null;
-    tempoTrava = tempoMira = 0;
     rede.fila.length = 0;
-    posicionarNoInicio();
-    aviao.invulneravel = V.renascerProtecao;
-    avisarFora(false);
+    soltarTravas();
+    estado = e.estado;
+    if (d.ar) {
+      // outro aparelho trouxe o caça até aqui (com o que ele andou desde a última notícia)
+      aviao.pos.fromArray(d.pos);
+      aviao.quat.fromArray(d.quat).normalize();
+      aviao.vel = d.vel;
+      aviao.vida = Math.max(0.5, d.vida);
+      aviao.pos.addScaledVector(frenteSolo.set(0, 0, -1).applyQuaternion(aviao.quat), d.vel * clamp(d.ha / 1000 + 0.07, 0, 1.5));
+      camQuat.copy(aviao.quat);
+      estado = 'voando';
+    } else if (d.caiu) {
+      aviao.vida = 0;
+      camBatida.copy(aviao.pos);
+      destruido = true;
+      estado = 'batido';
+      tempoBatida = 0;
+    }
+    pausaViva = !e.segue;
+    semNinguem = 0;
+    textoDaPausa();
   }
   function fimNaRede(d) {
     acertarPilotos({ ...d, mestre: 0, fim: rede.fim, ritmo: rede.ritmo });
     rede.acabou = jogo.acabou = true;
+    rede.entregue = null;
+    pausaViva = false;
     jogo.tempo = 0;
     // o lugar é o número de quem foi melhor, mais um: empatados ficam no mesmo
     const todos = rede.modo === 'todos', turma = todos ? fichas : fichas.filter((f) => f.time === 0), lugar = turma.filter((f) => porPontos(f, fichaJogador) < 0).length + 1, [a, b] = rede.equipes;
@@ -13935,7 +14084,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     try { for (const g of navigator.getGamepads()) if (g && g.connected && (g.buttons.some((b) => b.pressed) || g.axes.slice(0, 4).some((x) => Math.abs(x) > 0.3))) mexeuEm = agora; } catch (e) { /* sem controle */ }
     if (document.hidden) { escondeuEm = escondeuEm || agora; return agora - escondeuEm > online.limite.escondido; }
     escondeuEm = 0;
-    return agora - mexeuEm > (estado === 'voando' || estado === 'batido' ? online.limite.voando : online.limite.sala);
+    return agora - mexeuEm > (!naPausa() && (estado === 'voando' || estado === 'batido') ? online.limite.voando : online.limite.sala);
   }
   // De tempos em tempos: mede o atraso e vê se a conexão ainda responde (no celular, trocar de rede às vezes não avisa nada)
   setInterval(() => {
@@ -13945,6 +14094,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (!online.ws) return;
     if (dormiu) online.ultima = agora;
     if (ligado()) pedirHora();
+    // voltou ao jogo e o servidor não disse onde está o caça: segue de onde ele parou aqui
+    if (ligado() && !document.hidden && rede && rede.entregue && rede.entregue.k && agora - rede.entregue.desde > 4000) chegouVoo({ k: rede.entregue.k, ar: 0, caiu: 0 });
     if (agora - online.ultima > 10000) { desligar(); caiu(); }
   }, 4000);
   window.addEventListener('offline', () => { if (online.ws && online.sala) { desligar(); caiu(); } });
@@ -13967,7 +14118,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // os ajustes do mata-mata de quem cria a sala valem para todos dela
   const meusAjustes = () => ({ duracao: VOO_TABELA.valores('equipe', 1).duracaoPartida, mudancas: VOO_TABELA.ler().equipe[1] });
   function criarSala() {
-    entrarOnline('/criar', { modo: 'todos', cenario: CENARIOS[cenarioEscolhido] && ['floresta', 'cidade', 'acores', 'litoral'].includes(cenarioEscolhido) ? cenarioEscolhido : 'floresta', ceu: ceuEscolhido, ...meusAjustes() });
+    entrarOnline('/criar', { modo: 'todos', cenario: CENARIOS[cenarioEscolhido] && ['floresta', 'cidade', 'acores', 'litoral'].includes(cenarioEscolhido) ? cenarioEscolhido : 'floresta', ceu: ceuEscolhido, pcs: pcsGuardados(), ...meusAjustes() });
   }
   function entrarPorCodigo() {
     const c = $('on-codigo').value.toUpperCase().replace(/[^A-Z]/g, '');
@@ -14031,6 +14182,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   document.addEventListener('visibilitychange', () => {
     if (!online.sala) return;
     if (estado === 'inicio' || estado === 'fim') avisarFora(document.hidden);      // (voando, quem avisa é a pausa)
+    else if (document.hidden) entregar();
+    else if (rede && rede.entregue) pedirVoo();
+    else acertarPausa();
     if (!document.hidden) manterAcesa(true);
   });
 
@@ -14049,8 +14203,10 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         manterAcesa(true);
         desenharSala();
       }
-      if (document.hidden || estado === 'pausado') avisarFora(true);
-    } else if (d.t === 'sala') chegouSala(d);
+      if (rede && rede.entregue && !document.hidden) pedirVoo();
+      else if (document.hidden || estado === 'pausado') avisarFora(true);
+    } else if (d.t === 'voo') chegouVoo(d);
+    else if (d.t === 'sala') chegouSala(d);
     else if (d.t === 'partida') chegouPartida(d);
     else if (d.t === 'pilotos') {
       if (rede && rede.n === d.n && !rede.acabou) acertarPilotos(d);
@@ -14097,8 +14253,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     // voltou de uma queda da conexão, e a partida é a mesma
     if (rede && !rede.acabou && rede.inicio === d.inicio && rede.eu === d.eu) {
       acertarPilotos(d);
-      if (estado === 'pausado') avisarFora(true);
-      else mensagem('Conexão de volta', 1.6, 'bom');
+      if (estado !== 'pausado') mensagem('Conexão de volta', 1.6, 'bom');
       return;
     }
     online.partida = d;
@@ -14153,6 +14308,12 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // ----- a sala -----
   const nomeDe = (id) => { const g = online.sala && online.sala.gente.find((x) => x.id === id); return g ? g.nome : 'o dono'; };
   const textoDe = (lista, v) => { const b = $(lista).querySelector('[data-valor="' + v + '"]'); return b ? b.textContent : ''; };
+  // Os caças do computador que o dono escolheu: de 0 até completar 16 com as pessoas. Juntos, pelo menos 1, para ter contra quem.
+  const menosPcs = (s) => (s.cfg.modo === 'juntos' ? 1 : 0);
+  const maisPcs = (s) => Math.max(menosPcs(s), 16 - s.gente.length);
+  const quantosPcs = (s) => (s.cfg && s.cfg.pcs >= 0 ? clamp(s.cfg.pcs, menosPcs(s), maisPcs(s)) : 0);
+  const temComQuem = (s) => s.gente.length > 1 || quantosPcs(s) > 0;
+  const pcsGuardados = () => { const n = parseInt(guardado(doJogo, 'voo-pcs'), 10); return n >= 0 && n < 16 ? n : 6; };
   function desenharSala() {
     const s = online.sala, meu = s.dono === online.eu && !s.aberta;
     $('sala-titulo').textContent = s.aberta ? 'Sala aberta' : meu ? 'Sua sala' : s.dono ? 'Sala de ' + nomeDe(s.dono) : 'Sala';
@@ -14181,14 +14342,21 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       $(id).hidden = !meu || !s.cfg;
       if (s.cfg) for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.valor === s.cfg[id.slice(5)]));
     }
+    $('sala-pcs').hidden = !meu || !s.cfg;
+    if (s.cfg) {
+      const n = quantosPcs(s);
+      $('sala-pcs-n').textContent = n;
+      for (const b of $('sala-pcs').querySelectorAll('button')) b.disabled = +b.dataset.soma < 0 ? n <= menosPcs(s) : n >= maisPcs(s);
+    }
     for (const b of $('sala-caca').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.valor === cacaEscolhido));
     if (s.cfg) {
       const min = String(s.cfg.duracao).replace('.', ',') + (s.cfg.duracao === 1 ? ' minuto' : ' minutos');
       $('sala-texto').textContent = meu ? min + ', com os números da sua tabela de ajustes.'
-        : (s.cfg.modo === 'todos' ? 'Todos contra todos' : 'Juntos, contra os caças do computador') + '. ' + textoDe('sala-cenario', s.cfg.cenario) + ', ' + textoDe('sala-ceu', s.cfg.ceu).toLowerCase() + ', ' + min + '.';
+        : (s.cfg.modo === 'todos' ? 'Todos contra todos' + (s.cfg.pcs < 0 || s.cfg.pcs === undefined ? '' : quantosPcs(s) ? ', com ' + pcsPorExtenso(s) : ', sem caças do computador') : 'Juntos, contra ' + (s.cfg.pcs >= 0 ? pcsPorExtenso(s) : 'os caças do computador')) + '. ' + textoDe('sala-cenario', s.cfg.cenario) + ', ' + textoDe('sala-ceu', s.cfg.ceu).toLowerCase() + ', ' + min + '.';
     }
     mostrarEspera();
   }
+  const pcsPorExtenso = (s) => { const n = quantosPcs(s); return n + (n === 1 ? ' caça do computador' : ' caças do computador'); };
   // o recado de baixo e a contagem; também a contagem no painel do fim
   function mostrarEspera() {
     const s = online.sala;
@@ -14202,12 +14370,12 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     else if (s.porque === 'sozinho') partes = ['Esperando mais gente. Se ninguém entrar, em ', b1, ' você joga contra o computador.'];
     else if (s.porque === 'junta') partes = ['A partida começa em ', b1, '.'];
     else if (s.porque === 'proxima') partes = ['A próxima partida começa em ', b1, '.'];
-    else if (meu) partes = [n > 1 ? 'Quando todos chegarem, é só começar.' : s.partida ? 'Chame alguém ou jogue contra o computador.' : 'Esperando seus amigos.'];
+    else if (meu) partes = [n > 1 ? 'Quando todos chegarem, é só começar.' : temComQuem(s) ? 'Espere seus amigos ou comece já, contra o computador.' : 'Esperando seus amigos. Para jogar sozinho, ponha caças do computador.'];
     else if (s.gente.length) partes = ['Esperando ' + nomeDe(s.dono) + ' começar.'];
     else partes = ['Entrando…'];
     const texto = partes.map((p) => (typeof p === 'string' ? p : p.textContent)).join('');
     if (el.textContent !== texto) el.replaceChildren(...partes);
-    b.hidden = !meu || !!online.partida || s.estado === 'partida' || !!online.voltando || (n < 2 && !s.partida);
+    b.hidden = !meu || !!online.partida || s.estado === 'partida' || !!online.voltando || !s.cfg || !temComQuem(s);
     if (estado === 'fim') botoesDaSala();
   }
   setInterval(() => { if (online.sala && (telaAtual === 'sala' || estado === 'fim')) mostrarEspera(); }, 250);
@@ -14217,8 +14385,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (!s || !rede) return;
     const meu = s.dono === online.eu && !s.aberta;
     b.className = 'principal' + (meu ? '' : ' espera');
-    b.disabled = !meu || !!online.voltando;
-    const texto = online.voltando ? 'Sem conexão…' : meu ? 'Jogar de novo' : s.comeca ? 'Próxima em ' + relogio(Math.max(0, (s.comeca - agoraServidor()) / 1000)) : s.aberta ? 'Próxima partida' : 'Esperando ' + nomeDe(s.dono);
+    b.disabled = !meu || !!online.voltando || !temComQuem(s);
+    const texto = online.voltando ? 'Sem conexão…' : meu ? (temComQuem(s) ? 'Jogar de novo' : 'Esperando amigos') : s.comeca ? 'Próxima em ' + relogio(Math.max(0, (s.comeca - agoraServidor()) / 1000)) : s.aberta ? 'Próxima partida' : 'Esperando ' + nomeDe(s.dono);
     if (b.textContent !== texto) b.textContent = texto;
     $('fim-trocar').textContent = 'Sala';
     $('fim-menu').textContent = 'Sair';
@@ -14229,10 +14397,20 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       const b = e.target.closest('[data-valor]'), s = online.sala;
       if (!b || !s || !s.cfg || s.dono !== online.eu) return;
       s.cfg[id.slice(5)] = b.dataset.valor;
-      mandar({ t: 'cfg', cfg: { modo: s.cfg.modo, cenario: s.cfg.cenario, ceu: s.cfg.ceu, ...meusAjustes() } });
-      desenharSala();
+      mandarCfg(s);
     });
   }
+  function mandarCfg(s) {
+    mandar({ t: 'cfg', cfg: { modo: s.cfg.modo, cenario: s.cfg.cenario, ceu: s.cfg.ceu, pcs: s.cfg.pcs, ...meusAjustes() } });
+    desenharSala();
+  }
+  $('sala-pcs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-soma]'), s = online.sala;
+    if (!b || !s || !s.cfg || s.dono !== online.eu) return;
+    s.cfg.pcs = clamp(quantosPcs(s) + +b.dataset.soma, menosPcs(s), maisPcs(s));
+    guardar(doJogo, 'voo-pcs', String(s.cfg.pcs));      // vale também para a próxima sala que ele criar
+    mandarCfg(s);
+  });
   $('sala-caca').addEventListener('click', (e) => {
     const b = e.target.closest('[data-valor]');
     if (!b || !online.sala) return;
@@ -14270,7 +14448,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       history.replaceState(null, '', location.pathname);
     } else if (/^[A-Z]{4}$/.test(cod) && Date.now() - quando < 150000) Object.assign(online, { convite: cod, volta: true });
   }
-  if (NESTE_PC) window.__vooRede = { online, get rede() { return rede; }, get aviao() { return aviao; }, get inimigos() { return inimigos; }, get misseis() { return misseis; }, get fichas() { return fichas; }, get jogo() { return jogo; }, agoraServidor, ferir: (q, a) => ferir(aviao, q, a || null, 'tiro'), tela: () => telaAtual };
+  if (NESTE_PC) window.__vooRede = { online, get rede() { return rede; }, get aviao() { return aviao; }, get inimigos() { return inimigos; }, get misseis() { return misseis; }, get fichas() { return fichas; }, get jogo() { return jogo; }, agoraServidor, ferir: (q, a) => ferir(aviao, q, a || null, 'tiro'), tela: () => telaAtual, get pausaViva() { return pausaViva; }, voarSozinho, superficie: (x, z) => superficie(x, z), alturaPerigo: (x, z) => alturaPerigo(x, z), centro: () => centroDaBriga().toArray() };
 
   // ---------- laço principal ----------
   function redimensionar() {
@@ -14295,7 +14473,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       tela.hz = clamp(d[3], 4, 34);
       tela.sonda = null;
     }
-    if (LEVE && agora - ultimo < RITMOS[estado === 'voando' || estado === 'batido' ? fluidez.ritmo : estado === 'pausado' ? 'pausa' : 'menu']) return;
+    if (LEVE && agora - ultimo < RITMOS[pausaViva ? 'menu' : estado === 'voando' || estado === 'batido' ? fluidez.ritmo : estado === 'pausado' ? 'pausa' : 'menu']) return;
     passoJogo(agora);
   }
   // os quadros por segundo, na tela do voo (Configurações): a média de cada segundo, o quadro mais demorado dele e o nível da fluidez
@@ -14319,6 +14497,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
 
     const autopiloto = estado === 'inicio' || (estado === 'fim' && !destruido);   // atrás da tela de início ou do fim da partida
     if (autopiloto) simular(dt, false);
+    else if (pausaViva) passoDaPausa(dt);
     else if (estado === 'voando') simular(dt, true);
     else if (estado === 'batido') {
       tempoBatida -= dt;

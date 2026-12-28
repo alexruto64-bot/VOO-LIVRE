@@ -4,20 +4,24 @@
 // Como funciona: cada aparelho manda onde está o caça dele, mais ou menos 10 vezes por segundo, e o servidor repassa a todos da sala. Cada
 // caça tem um aparelho dono, que decide a vida dele. Os caças do computador são movidos pelo aparelho de um dos jogadores (o "mestre");
 // se ele sai, outro assume. Os pontos são somados aqui, para todos verem o mesmo placar.
+//
+// Quem abre a pausa continua movendo o próprio caça, que segue reto. Quem sai do jogo (outro aplicativo, a tela apagada) não consegue: o
+// aparelho para tudo. Ele avisa ("fora", com ar: 1), e o caça continua no ar com o mestre ("auto") até a pessoa voltar ou ser derrubada.
 
 export const PROTOCOLO = 1;                // muda quando a conversa entre o jogo e o servidor muda: quem está com outro número precisa atualizar
 export const REGRAS = {
   maximo: 16,                              // pessoas por sala; deu isso, a sala aberta seguinte é outra
-  esperaSozinho: 60,                       // s: sem ninguém para jogar junto, a partida começa contra o computador
+  esperaSozinho: 60,                       // s: na sala aberta, sem ninguém para jogar junto, a partida começa contra o computador
   esperaAberta: 10,                        // s: na sala aberta, a partir da segunda pessoa
   entrePartidas: 20,                       // s: na sala aberta, até a partida seguinte
   largada: 3,                              // s: do começo até o relógio andar (o tempo de todos carregarem)
-  sumiu: 3,                                // s sem notícia durante a partida: o caça sai do ar até a pessoa voltar
+  sumiu: 3,                                // s sem notícia durante a partida: o caça sai do ar até a pessoa voltar (quem avisa que saiu do jogo deixa o caça no ar: ver "auto")
   guardaVaga: 150,                         // s: quem perdeu a conexão ainda volta para o mesmo lugar, com os pontos
   donoFora: 45,                            // s: o dono da sala sumiu, outro passa a mandar
   salaVazia: 300,                          // s sem ninguém: a sala acaba
   salaParada: 900,                         // s na espera sem ninguém entrar, sair ou mudar nada: a sala fecha (uma sala esquecida gasta a cota grátis)
   semConversa: 50,                         // s sem nenhuma mensagem: a conexão morreu
+  // na sala com código, quem a criou escolhe quantos caças do computador entram (pcs). Sem essa escolha (na sala aberta), valem estes:
   cacasTodos: 8,                           // todos contra todos: os caças do computador completam até isto
   equipe: 5,                               // juntos: a equipe das pessoas é completada até isto, contra pelo menos isto do outro lado
   inimigosMax: 8,                          // juntos: no máximo isto de caças do outro lado
@@ -61,6 +65,7 @@ function limparConfig(c, antes) {
     ceu: umDe(c.ceu, CEUS, antes.ceu || 'dia'),
     duracao: numero(c.duracao, 1, 30, antes.duracao || 5),
     mudancas: c.mudancas ? m : antes.mudancas || {},      // o que o dono mudou na tabela de ajustes do mata-mata
+    pcs: Math.round(numero(c.pcs, -1, REGRAS.maximo - 1, antes.pcs === undefined || antes.pcs === null ? -1 : antes.pcs)),      // caças do computador que o dono escolheu (-1: sem escolha)
   };
 }
 
@@ -141,12 +146,15 @@ export class Sala {
     const j = con.jogador;
     if (!j) return;
     if (d.t === 'sair') this.sair(j);
-    else if (d.t === 'fora') { if (!j.fora) { j.fora = true; j.foraEm = agora; this.mudou(); } }
-    else if (d.t === 'voltei') { if (j.fora) { j.fora = false; j.visto = agora; this.mudou(); } }
+    else if (d.t === 'fora') { if (!j.fora) { Object.assign(j, { fora: true, foraEm: agora, auto: d.ar === 1 && this.estado === 'partida' && j.voou === this.partida && !!j.voo, caiu: false }); this.mudou(); } }
+    else if (d.t === 'voltei') {
+      if (Number.isInteger(d.k)) this.devolver(j, d.k, agora);
+      if (j.fora) { Object.assign(j, { fora: false, auto: false, caiu: false, visto: agora }); this.mudou(); }
+    }
     else if (d.t === 'caca') { j.caca = umDe(d.id, CACAS, j.caca); this.mudou(); }
     else if (d.t === 'nome') { j.nome = this.nomeLivre(d.nome, j); this.mudou(); }
     else if (d.t === 'cfg') { if (j.id === this.dono && !this.aberta && this.estado === 'espera') { this.cfg = limparConfig(d.cfg, this.cfg); this.mudou(); } }
-    else if (d.t === 'comecar') { if (j.id === this.dono && !this.aberta && this.estado === 'espera') this.comecar(); }
+    else if (d.t === 'comecar') { if (j.id === this.dono && !this.aberta && this.estado === 'espera' && this.temComQuem()) this.comecar(); }
   }
   mandar(con, d) { if (con) con.enviar(typeof d === 'string' || d instanceof Uint8Array ? d : JSON.stringify(d)); }
   aTodos(d) { const s = JSON.stringify(d); for (const j of this.ligados()) this.mandar(j.con, s); }
@@ -191,7 +199,8 @@ export class Sala {
       this.gente.set(id, j);
       if (this.estado === 'partida') this.lugar(j);
     }
-    Object.assign(j, { con, fora: false, caiuEm: 0, foraEm: 0, visto: agora + (this.estado === 'partida' ? 12000 : 0), caca: umDe(d.caca, CACAS, j.caca || 'f16') });
+    // (quem deixou o caça no ar e perdeu a conexão continua assim até dizer que voltou)
+    Object.assign(j, { con, fora: !!j.auto || !!j.caiu, caiuEm: 0, foraEm: 0, visto: agora + (this.estado === 'partida' ? 12000 : 0), caca: umDe(d.caca, CACAS, j.caca || 'f16') });
     con.jogador = j;
     this.mandar(con, { t: 'oi', eu: j.id, codigo: this.codigo, aberta: this.aberta, s: agora });
     if (this.estado === 'partida') { this.arrumarBots(); this.mandarPartida(j); }
@@ -206,6 +215,19 @@ export class Sala {
     this.tirar(j);
     this.mudou();
     if (con) { this.conexoes.delete(con); con.fechar(1000, 'saiu'); }
+  }
+
+  // a pessoa voltou ao jogo: onde está o caça dela, se outro aparelho o levava, ou se ele foi derrubado enquanto isso
+  devolver(j, k, agora) {
+    const r = { t: 'voo', k, ar: 0, caiu: j.caiu ? 1 : 0 };
+    if (j.auto && j.voo) {
+      const d = new DataView(j.voo.buffer, j.voo.byteOffset);
+      Object.assign(r, {
+        ar: 1, ha: agora - j.vooEm, vida: d.getUint8(2) / 2, vel: d.getUint16(26, true) / 20,
+        pos: [6, 10, 14].map((i) => d.getFloat32(i, true)), quat: [18, 20, 22, 24].map((i) => d.getInt16(i, true) / 32767),
+      });
+    }
+    this.mandar(j.con, r);
   }
 
   // ---------- a espera ----------
@@ -229,15 +251,22 @@ export class Sala {
     this.mandarSala();
     this.aoMudar();
   }
+  // na sala com código não há contagem: a partida começa quando o dono mandar
   contar(agora) {
-    const n = this.presentes().length;
+    const n = this.aberta ? this.presentes().length : 0;
     const marcar = (porque, s, base = agora) => { if (this.porque !== porque) { this.porque = porque; this.comeca = base + s * 1000; } };
     if (!n) { this.porque = ''; this.comeca = 0; }
-    else if (this.aberta && this.partida) marcar('proxima', REGRAS.entrePartidas, Math.max(this.acabouEm, agora - REGRAS.entrePartidas * 500));
-    else if (this.aberta && n > 1) marcar('junta', REGRAS.esperaAberta);
-    else if (n === 1 && !this.partida && this.gente.size === 1) marcar('sozinho', REGRAS.esperaSozinho);
+    else if (this.partida) marcar('proxima', REGRAS.entrePartidas, Math.max(this.acabouEm, agora - REGRAS.entrePartidas * 500));
+    else if (n > 1) marcar('junta', REGRAS.esperaAberta);
+    else if (this.gente.size === 1) marcar('sozinho', REGRAS.esperaSozinho);
     else { this.porque = ''; this.comeca = 0; }
   }
+  // quantos caças do computador entram agora: os que o dono escolheu, até completar 16 com as pessoas. Juntos, pelo menos 1, para ter contra quem
+  quantosPcs() {
+    const cabem = REGRAS.maximo - this.gente.size;
+    return this.cfg.modo === 'todos' ? Math.min(this.cfg.pcs, cabem) : Math.max(1, Math.min(this.cfg.pcs, cabem));
+  }
+  temComQuem() { return this.gente.size > 1 || this.cfg.pcs < 0 || this.quantosPcs() > 0; }
   proximaAberta() {
     const [cenario, ceu] = RODIZIO[this.partida % RODIZIO.length];
     return limparConfig({ modo: 'todos', cenario, ceu, duracao: REGRAS.minutosAberta, mudancas: {} });
@@ -245,7 +274,7 @@ export class Sala {
   mandarSala() {
     const s = {
       t: 'sala', codigo: this.codigo, aberta: this.aberta, dono: this.dono, estado: this.estado, partida: this.partida, s: this.hora(),
-      comeca: this.comeca, porque: this.porque, cfg: { modo: this.cfg.modo, cenario: this.cfg.cenario, ceu: this.cfg.ceu, duracao: this.cfg.duracao },
+      comeca: this.comeca, porque: this.porque, cfg: { modo: this.cfg.modo, cenario: this.cfg.cenario, ceu: this.cfg.ceu, duracao: this.cfg.duracao, pcs: this.cfg.pcs },
       gente: [...this.gente.values()].map((j) => ({ id: j.id, nome: j.nome, caca: j.caca, fora: !j.con || j.fora ? 1 : 0 })),
     };
     this.aTodos(s);
@@ -269,7 +298,7 @@ export class Sala {
     this.bots.clear();
     this.fila.length = 0;
     this.mestre = 0;
-    for (const j of this.gente.values()) { Object.assign(j, { pontos: 0, abates: 0, mortes: 0, vaga: -1, visto: agora + 12000 }); }      // (12 s a mais para carregar)
+    for (const j of this.gente.values()) { Object.assign(j, { pontos: 0, abates: 0, mortes: 0, vaga: -1, visto: agora + 12000, auto: false, caiu: false, voo: null }); }      // (12 s a mais para carregar)
     for (const j of this.gente.values()) this.lugar(j);
     this.arrumarBots();
     this.escolherMestre();
@@ -284,7 +313,7 @@ export class Sala {
     p.vaga = 0;
     while (usadas.has(p.vaga)) p.vaga++;
   }
-  // os caças do computador completam a partida; quem entra toma o lugar de um deles
+  // os caças do computador: os que o dono escolheu (juntos, todos do outro lado) ou, na sala aberta, os que completam a partida
   arrumarBots() {
     const n = this.gente.size, porTime = (t) => [...this.bots.values()].filter((b) => this.cfg.modo === 'todos' || b.time === t);
     const acertar = (time, quantos) => {
@@ -300,7 +329,10 @@ export class Sala {
         tem.push(b);
       }
     };
-    if (this.cfg.modo === 'todos') acertar(0, Math.max(0, REGRAS.cacasTodos - n));
+    if (this.cfg.pcs >= 0) {
+      acertar(0, this.cfg.modo === 'todos' ? this.quantosPcs() : 0);
+      if (this.cfg.modo !== 'todos') acertar(1, this.quantosPcs());
+    } else if (this.cfg.modo === 'todos') acertar(0, Math.max(0, REGRAS.cacasTodos - n));
     else {
       acertar(0, Math.max(0, REGRAS.equipe - n));
       acertar(1, Math.max(REGRAS.equipe, Math.min(REGRAS.inimigosMax, n)));
@@ -314,7 +346,8 @@ export class Sala {
     this.mestre = aqui.length ? aqui.reduce((a, b) => (b.entrou < a.entrou ? b : a)).id : 0;
   }
   listaPilotos() {
-    const linha = (p) => [p.id, p.nome, p.time, p.vaga, p.pessoa ? 1 : 0, p.caca, Math.round(p.pontos), p.abates, p.mortes, p.pessoa && (!p.con || p.fora) ? 1 : 0];
+    // (o último: 0, está jogando; 1, fora do ar; 2, a pessoa saiu do jogo e o caça continua no ar, com o mestre)
+    const linha = (p) => [p.id, p.nome, p.time, p.vaga, p.pessoa ? 1 : 0, p.caca, Math.round(p.pontos), p.abates, p.mortes, p.pessoa && (!p.con || p.fora) ? (p.auto ? 2 : 1) : 0];
     return [...this.gente.values()].map(linha).concat([...this.bots.values()].map(linha));
   }
   mandarPartida(j) {
@@ -322,6 +355,7 @@ export class Sala {
       s: this.hora(), inicio: this.inicio, fim: this.fim, mestre: this.mestre, ritmo: ritmoDe(this.gente.size), pilotos: this.listaPilotos(), equipes: this.equipes.map(Math.round) });
   }
   mandarPilotos() {
+    this.repassar();                                               // (pelo mesmo motivo do placar)
     this.mudouPlacar = false;
     this.ultimoPlacar = this.hora();
     this.aTodos({ t: 'pilotos', n: this.partida, s: this.hora(), fim: this.fim, mestre: this.mestre, ritmo: ritmoDe(this.gente.size), pilotos: this.listaPilotos(), equipes: this.equipes.map(Math.round) });
@@ -335,6 +369,7 @@ export class Sala {
     this.bots.clear();
     this.mestre = 0;
     this.paradaDesde = 0;
+    for (const j of this.gente.values()) Object.assign(j, { auto: false, caiu: false, voo: null });
     if (this.aberta) this.cfg = this.proximaAberta();
     this.mudou();
   }
@@ -347,26 +382,34 @@ export class Sala {
     if (!j || this.estado !== 'partida' || dado.length < 4 || dado[0] !== 1) return;
     const n = dado[1], corte = 4 + n * TAM_ESTADO;
     if (n > 24 || dado.length < corte) return;
-    const dele = (id) => id === j.id || (j.id === this.mestre && this.bots.has(id));
+    const dele = (id) => id === j.id || (j.id === this.mestre && (this.bots.has(id) || !!(this.gente.get(id) || {}).auto));
+    // só passam os caças que são dele agora: um mestre antigo, que ainda não soube da troca, manda também os que já mudaram de mãos
     let mostra = false;
-    for (let k = 0; k < n; k++) {
-      const id = dado[4 + k * TAM_ESTADO];
-      if (!dele(id)) return;                                      // um mestre antigo, que ainda não soube da troca
+    const passam = [];
+    for (let i = 4; i < corte; i += TAM_ESTADO) {
+      const id = dado[i], p = this.gente.get(id);
+      if (!dele(id)) continue;
+      passam.push(i);
       if (id === j.id) mostra = true;
+      if (p) { p.voo = dado.slice(i, i + TAM_ESTADO); p.vooEm = agora; }
     }
     if (mostra || agora > j.visto) j.visto = agora;
-    if (mostra && (j.fora || j.voou !== this.partida || !this.mestre)) { j.fora = false; j.voou = this.partida; this.mudou(); }
-    let sai = dado;
+    if (mostra && (j.fora || j.voou !== this.partida || !this.mestre)) { Object.assign(j, { fora: false, auto: false, caiu: false, voou: this.partida }); this.mudou(); }
+    const fica = 4 + passam.length * TAM_ESTADO;
+    let sai = dado.slice(0, fica);
+    sai[1] = passam.length;
+    if (passam.length < n) passam.forEach((i, k) => sai.set(dado.subarray(i, i + TAM_ESTADO), 4 + k * TAM_ESTADO));
     if (dado.length > corte) {
       let lista = null;
       try { lista = JSON.parse(lerTexto.decode(dado.subarray(corte))); } catch (e) { /* veio quebrado: fica sem os acontecimentos */ }
       const bons = Array.isArray(lista) ? lista.slice(0, 60).map((e) => this.acontecimento(e, dele)).filter(Boolean) : [];
       const texto = bons.length ? porTexto.encode(JSON.stringify(bons)) : new Uint8Array(0);
-      sai = new Uint8Array(corte + texto.length);
-      sai.set(dado.subarray(0, corte));
-      sai.set(texto, corte);
-    } else sai = dado.slice();
-    if (!n && sai.length <= 4) return;                            // só para dizer que está aqui
+      const tudo = new Uint8Array(fica + texto.length);
+      tudo.set(sai);
+      tudo.set(texto, fica);
+      sai = tudo;
+    }
+    if (sai.length <= 4) return;                                  // só para dizer que está aqui
     this.fila.push([j.id, sai]);
     const falta = 45 - (agora - this.ultimoRepasse);
     if (falta <= 0) this.repassar();
@@ -412,6 +455,7 @@ export class Sala {
       const p = this.piloto(a), quem = this.piloto(b);
       if (!dele(a) || !p || !ARMAS.includes(c)) return null;
       p.mortes++;
+      if (p.auto) { p.auto = false; p.caiu = true; }      // derrubaram quem tinha saído do jogo: ele fica sabendo quando voltar
       if (quem && quem !== p) { quem.abates++; if (d) this.somar(b, REGRAS.bonusSozinho); }
       this.mudouPlacar = true;
       return ['c', a, quem ? b : 0, c, d ? 1 : 0];
@@ -462,6 +506,7 @@ export class Sala {
     else if (this.estado === 'partida' && this.mudouPlacar && agora - this.ultimoPlacar > 950) {
       this.mudouPlacar = false;
       this.ultimoPlacar = agora;
+      this.repassar();                                             // (as notícias antes da conta: senão o aparelho soma de novo o que já veio somado)
       this.aTodos({ t: 'placar', p: [...this.gente.values(), ...this.bots.values()].map((p) => [p.id, Math.round(p.pontos), p.abates, p.mortes]), equipes: this.equipes.map(Math.round), fim: this.fim });
     }
   }
