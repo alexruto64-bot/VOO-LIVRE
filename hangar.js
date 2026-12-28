@@ -55,22 +55,37 @@ globalThis.VOO_HANGAR = (jogo) => {
     const f = E.FOTOS.find((x) => x.id === id) || E.FOTOS[0], linhas = Math.ceil(E.FOTOS.length / POR_LINHA);
     return 'background-position:' + (f.lugar % POR_LINHA) / (POR_LINHA - 1) * 100 + '% ' + (linhas > 1 ? Math.floor(f.lugar / POR_LINHA) / (linhas - 1) * 100 : 0) + '%;background-size:' + POR_LINHA * 100 + '% ' + linhas * 100 + '%';
   }
+  // ---------- as medalhas, o número do nível e as divisas da patente (os desenhos estão no index.html) ----------
+  const medalha = (id, metal) => '<svg class="med' + (metal ? ' ' + metal : '') + '" viewBox="0 0 64 48" aria-hidden="true"><use href="#i-med"/>' + (id.startsWith('i-') ? '<use href="#' + id + '" x="21.500" y="12" width="21" height="21"/>' : '<use href="#m-' + id + '"/>') + '</svg>';
+  const placaNivel = (n, classe) => '<span class="nv' + (classe ? ' ' + classe : '') + '">' + n + '</span>';
+  // a divisa de cada patente, da mais simples à mais alta: barras em V e estrelas
+  function divisa(k) {
+    const v = [1, 2, 3, 1, 2, 3, 0, 0, 0, 0][k], e = [0, 0, 0, 1, 1, 1, 1, 2, 3, 4][k], l = v * 5.500 + 5, alto = v ? l + (e ? 9 : 0) : 14, largo = Math.max(18, e * 10 + 4);
+    const estrela = (x, y) => '<path fill="#ffd24d" d="M' + x + ' ' + (y - 5) + 'l1.500 3.300 3.600.4-2.700 2.400.8 3.500-3.200-1.800-3.200 1.800.8-3.500-2.700-2.400 3.600-.4z"/>';
+    let d = '';
+    for (let i = 0; i < e; i++) d += estrela(largo / 2 + (i - (e - 1) / 2) * 10, v ? 5 : 7.500);
+    for (let i = 0; i < v; i++) d += '<path fill="none" stroke="#ffd24d" stroke-width="2.800" d="M' + (largo / 2 - 7) + ' ' + (alto - 2 - i * 5.500) + 'l7-5 7 5"/>';
+    return '<svg class="divisa" viewBox="0 0 ' + largo + ' ' + alto + '" aria-hidden="true">' + d + '</svg>';
+  }
   const foto = (id, classe) => '<i class="foto' + (classe ? ' ' + classe : '') + '" style="' + estiloFoto(id) + '"></i>';
 
   // ---------- as telas ----------
   const VOLTAR = '<button class="voltar" type="button" data-voltar aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   const MOEDAS = '<span class="hg-moedas" aria-label="Suas moedas">' + ic('moeda') + '<b data-moedas></b></span>';
-  const topo = (titulo) => '<header class="hg-topo">' + VOLTAR + '<h2>' + titulo + '</h2>' + MOEDAS + '</header>';
-  $('hangar').innerHTML = topo('Hangar') + '<div class="hg-nome" id="hg-nome"></div><section class="hg-painel" id="hg-painel"></section><p class="hg-espera" id="hg-espera" hidden></p><div class="hg-fila" id="hg-fila" role="group" aria-label="Caças"></div>';
-  $('caixas').innerHTML = topo('Caixas') + '<div class="cx-lista" id="cx-lista" role="group" aria-label="Suas caixas"></div><div class="cx-pe"><p id="cx-texto"></p><button class="decolar" id="cx-abrir" type="button">Abrir</button></div><div class="cx-premios" id="cx-premios" hidden></div>';
-  $('premios').innerHTML = topo('Prêmio do dia') + '<div class="pr-corpo"><div class="pr-dias" id="pr-dias"></div><section class="pr-desafios"><h3>Desafios de hoje</h3><div id="pr-desafios"></div></section></div>';
-  $('perfil').innerHTML = topo('Perfil') + '<div class="pf-corpo"><section class="pf-eu" id="pf-eu"></section><section class="pf-fotos"><h3>Escolha a sua foto</h3><div class="pf-grade" id="pf-grade" role="group" aria-label="Fotos de perfil"></div><p class="nota" id="pf-dica"></p></section></div>';
+  const topo = (titulo, meio) => '<header class="hg-topo">' + VOLTAR + '<h2>' + titulo + '</h2>' + (meio || '') + MOEDAS + '</header>';
+  $('hangar').innerHTML = topo('Hangar') + '<div class="hg-nome" id="hg-nome"></div><section class="hg-painel chapa" id="hg-painel"></section><p class="hg-espera" id="hg-espera" hidden></p><div class="hg-fila" id="hg-fila" role="group" aria-label="Caças"></div>';
+  $('caixas').innerHTML = topo('Caixas') + '<div class="cx-lista"><button type="button" class="cx-base" id="cx-base"></button><div id="cx-lista" role="group" aria-label="Suas caixas"></div></div><div class="cx-pe chapa"><p id="cx-texto"></p><button class="decolar" id="cx-abrir" type="button">Abrir</button></div><div class="cx-premios" id="cx-premios" hidden></div>';
+  $('premios').innerHTML = topo('Prêmios') + '<div class="pr-corpo"><section class="pr-semana"><h3>Um prêmio por dia</h3><div class="pr-dias" id="pr-dias"></div></section><section class="pr-desafios chapa"><h3>Desafios de hoje</h3><div id="pr-desafios"></div></section></div>';
+  const ABAS_PERFIL = [['piloto', 'Piloto'], ['carreira', 'Carreira'], ['conquistas', 'Conquistas']];
+  $('perfil').innerHTML = topo('Perfil', '<div class="abas" id="pf-abas" role="tablist">' + ABAS_PERFIL.map(([id, nome]) => '<button type="button" role="tab" data-pf="' + id + '">' + nome + '<i class="selo" hidden></i></button>').join('') + '</div>')
+    + '<div class="pf-corpo" id="pf-piloto"><section class="pf-eu chapa" id="pf-eu"></section><section class="pf-fotos chapa"><h3>Escolha a sua foto</h3><div class="pf-grade" id="pf-grade" role="group" aria-label="Fotos de perfil"></div><p class="nota" id="pf-dica"></p></section></div>'
+    + '<div class="pf-carreira" id="pf-carreira" hidden></div><div class="pf-conquistas" id="pf-conquistas" hidden></div>';
 
   let tela = null, vista = 'casa';
   const telas = { menu: pintarCasa, hangar: pintarHangar, caixas: pintarCaixas, premios: pintarPremios, perfil: pintarPerfil };
   // o hangar aparece atrás destas telas (nas outras, o que aparece é o mundo do jogo)
-  const COM_HANGAR = ['capa', 'menu', 'hangar', 'caixas', 'premios', 'perfil', 'online', 'config', 'comojogar', 'creditos'];
-  const VISTA_DE = { hangar: 'hangar', caixas: 'caixas', menu: 'casa', capa: 'casa' };
+  const COM_HANGAR = ['capa', 'historia', 'menu', 'hangar', 'caixas', 'premios', 'perfil', 'online', 'config', 'comojogar', 'creditos'];
+  const VISTA_DE = { hangar: 'hangar', caixas: 'caixas', menu: 'casa', capa: 'casa', historia: 'historia' };
   // o jogo avisa qual tela abriu (null: está voando)
   function abriu(id) {
     const antes = tela;
@@ -83,7 +98,8 @@ globalThis.VOO_HANGAR = (jogo) => {
     pintarTopo();
     if (telas[id]) telas[id]();
     if (id === 'menu' || id === 'capa' || id === 'hangar') mostrarCaca(id === 'hangar' ? visto : emUso());
-    if (id === 'menu') { avisarPartidaSolta(); if (perfil.novidade) mostrarNovidade(); }
+    else if (id === 'historia') mostrarCaca(LISTA[0]);      // o comandante apresenta o primeiro caça
+    if (id === 'menu') { avisarPartidaSolta(); if (perfil.novidade || presente) mostrarNovidade(); }
   }
   // as moedas de todas as telas, e o que está esperando em cada botão da tela inicial
   let moedasTela = -1, contando = 0;
@@ -98,32 +114,82 @@ globalThis.VOO_HANGAR = (jogo) => {
 
   // ----- a tela inicial
   function pintarCasa() {
-    const n = nivel(), pat = patente(), id = emUso(), F = E.FICHAS[id];
+    const n = nivel(), pat = patente(), id = emUso(), F = E.FICHAS[id], agora = Date.now();
     $('casa-foto').style.cssText = estiloFoto(perfil.foto);
-    $('casa-nome').textContent = nomePiloto();
+    $('casa-nome').textContent = nomePiloto(); $('casa-nome').classList.toggle('longo', nomePiloto().length > 9);
     $('casa-patente').textContent = pat.nome;
+    $('casa-divisa').innerHTML = divisa(pat.k);
     $('casa-nivel').textContent = n.nivel;
     $('casa-xp').style.width = Math.round(n.parte * 100) + '%';
     $('casa-caca-nome').textContent = F.curto;
-    const c = perfil.cacas[id], melhorias = c ? E.MELHORIAS.reduce((s, m) => s + c[m.id], 0) : 0;
-    $('casa-caca-texto').textContent = F.nome.split(' ').filter((x) => !F.curto.includes(x)).join(' ') + (melhorias ? ' · ' + plural(melhorias, 'melhoria', 'melhorias') : '');
+    $('casa-caca-texto').textContent = 'Poder ' + fmt(E.poderDe(perfil, id, P));
     const meus = LISTA.filter((x) => perfil.cacas[x]);
     for (const b of document.querySelectorAll('[data-caca-vai]')) b.hidden = meus.length < 2;
-    const cx = perfil.caixas.comum + perfil.caixas.rara + perfil.caixas.lendaria;
-    selo('selo-caixas', cx ? String(cx) : '');
-    selo('selo-premio', E.premioDoDia(perfil, P, hoje()).pode ? '1' : '');
-    selo('selo-hangar', LISTA.some((x) => podeComprar(x)) ? '1' : '');
-    $('casa-desafios').innerHTML = '<h3>Desafios de hoje</h3>' + listaDesafios(true);
+    // o que cada botão tem para mostrar
+    const cx = perfil.caixas.comum + perfil.caixas.rara + perfil.caixas.lendaria, base = E.caixaDaBase(perfil, P, agora), dia = E.premioDoDia(perfil, P, hoje()).pode, compra = LISTA.filter(podeComprar).pop(), prontas = E.conquistas(perfil, P).filter((c) => c.pode).length, feitos = E.desafiosDoDia(perfil, P, hoje()).filter((d) => d.pago).length;
+    selo('selo-caixas', cx + base.pode ? String(cx + base.pode) : '');
+    selo('selo-premio', dia ? '1' : '');
+    selo('selo-hangar', compra ? '1' : '');
+    selo('selo-perfil', prontas ? String(prontas) : '');
+    $('diz-hangar').textContent = compra ? 'Dá para comprar o ' + E.FICHAS[compra].curto : meus.length + ' de ' + LISTA.length + ' caças';
+    $('diz-caixas').textContent = base.pode ? 'Chegou uma da base' : cx ? plural(cx, 'para abrir', 'para abrir') : 'Da base em ' + faltaTempo(base.falta);
+    $('diz-premios').textContent = dia ? 'Pegue o de hoje' : feitos === 3 ? 'Desafios feitos' : feitos + ' de 3 desafios';
+    $('diz-perfil').textContent = prontas ? plural(prontas, 'conquista pronta', 'conquistas prontas') : 'Carreira e conquistas';
+    const s = perfil.serie, e = $('casa-serie');
+    e.hidden = s < 1;
+    if (s) e.innerHTML = ic('chama') + '<span>' + (s > 1 ? s + ' seguidas' : 'Vença de novo') + ': <b>+' + Math.min(P.serieTeto, s * P.serieBonus) + '%</b></span>';
+    mostrarQuase(true);
   }
-  function selo(id, texto) { const e = $(id); e.hidden = !texto; e.textContent = texto; }
-  function listaDesafios(curta) {
+
+  // ----- "falta pouco": o prêmio que está mais perto, na tela inicial (um de cada vez) e no fim da partida
+  const faltaTempo = (ms) => { const m = Math.ceil(ms / 60000); return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; };
+  function pecasDoQuase(q) {
+    const moedas = (n) => ic('moeda') + fmt(n);
+    if (q.tipo === 'caca') return { figura: '<img src="' + fotoCaca(q.id) + '" alt="">', sobre: q.pronto ? 'Já dá para comprar' : 'Próximo caça', texto: E.FICHAS[q.id].curto + (q.pronto ? '' : !q.noNivel ? ': no nível ' + q.nivel : ': faltam ' + fmt(q.falta) + ' moedas'), premio: q.pronto ? moedas(q.preco) : '' };
+    if (q.tipo === 'dia') return { figura: ic('presente'), sobre: 'Pronto para pegar', texto: 'Prêmio de hoje', premio: '' };
+    if (q.tipo === 'treino') return { figura: ic('estrela'), sobre: 'Treine com o comandante', texto: 'Ganhe ' + (q.moedas ? moedas(q.moedas) : '') + (q.moedas && q.rara ? ' e ' : '') + (q.rara ? plural(q.rara, 'caixa rara', 'caixas raras') : ''), premio: '' };
+    if (q.tipo === 'base') return { figura: ic('bau', 'comum'), sobre: q.pronto ? 'Chegou, é de graça' : 'Caixa da base', texto: q.pronto ? 'Caixa da base' : 'Chega em ' + faltaTempo(q.falta), premio: '' };
+    if (q.tipo === 'conquista') return { figura: medalha(DESENHO_CONQUISTA[q.id]), sobre: q.pronto ? 'Conquista feita' : 'Conquista: ' + fmt(q.feito) + ' de ' + fmt(q.meta), texto: q.pronto ? q.nome : q.texto, premio: moedas(q.moedas) };
+    if (q.tipo === 'desafio') return { figura: ic('alvo'), sobre: 'Desafio de hoje: ' + fmt(q.feito) + ' de ' + fmt(q.meta), texto: q.texto, premio: moedas(q.moedas) };
+    return { figura: placaNivel(q.nivel), sobre: 'Próximo nível', texto: 'Faltam ' + fmt(q.falta) + ' pontos', premio: ic('bau', q.caixa) };
+  }
+  function faixaQuase(q, comum) {
+    const x = pecasDoQuase(q);
+    return '<button type="button" class="quase chapa' + (q.pronto ? ' pronto' : '') + (comum ? ' ' + comum : '') + '" data-vai="' + q.onde + '" data-tipo="' + q.tipo + '"><span class="q-figura">' + x.figura + '</span><span class="q-texto"><small>' + x.sobre + '</small><b>' + x.texto + '</b></span>'
+      + (q.pronto ? '<em class="q-pegar">' + (q.tipo === 'caca' ? 'Ver' : q.tipo === 'treino' ? 'Treinar' : 'Pegar') + '</em>' : x.premio ? '<span class="q-premio">' + x.premio + '</span>' : '') + (q.pronto ? '' : '<i class="barra"><i style="width:' + Math.round(q.parte * 100) + '%"></i></i>') + '</button>';
+  }
+  let quaseVez = 0, listaQuase = [];
+  function mostrarQuase(comecar) {
+    if (comecar) { quaseVez = 0; listaQuase = E.quaseLa(perfil, P, hoje(), Date.now(), LISTA).filter((q, k) => q.pronto || k < 4); }
+    const q = listaQuase[quaseVez % Math.max(1, listaQuase.length)], e = $('casa-quase');
+    e.hidden = !q;
+    if (q) e.innerHTML = faixaQuase(q) + (listaQuase.length > 1 ? '<span class="q-pontos">' + listaQuase.map((_, k) => '<i' + (k === quaseVez % listaQuase.length ? ' class="agora"' : '') + '></i>').join('') + '</span>' : '');
+  }
+  setInterval(() => {
+    if (document.hidden) return;
+    if (tela === 'menu' && !tocouQuase) { quaseVez++; mostrarQuase(); }
+    tocouQuase = false;
+  }, 5000);
+  let tocouQuase = false;
+  // para onde cada prêmio leva: a tela certa, já na aba certa
+  function irPara(onde, tipo, id) {
+    if (tipo === 'treino') { jogo.treinar(); return; }
+    if (onde === 'perfil') abaPerfil = tipo === 'conquista' ? 'conquistas' : tipo === 'nivel' ? 'carreira' : 'piloto';
+    jogo.mostrarTela(onde);
+    if (onde === 'hangar' && id) verCaca(id);
+  }
+  $('casa-quase').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vai]'), q = listaQuase[quaseVez % Math.max(1, listaQuase.length)];
+    if (b && q) irPara(q.onde, q.tipo, q.id);
+  });
+  function selo(e, texto) { if (typeof e === 'string') e = $(e); e.hidden = !texto; e.textContent = texto; }
+  function listaDesafios() {
     const l = E.desafiosDoDia(perfil, P, hoje()), todos = l.length && l.every((d) => d.pago);
-    return l.map((d) => '<div class="desafio' + (d.pago ? ' feito' : '') + '"><span>' + d.texto + '</span><b>' + (d.pago ? ic('certo') : ic('moeda') + fmt(d.moedas)) + '</b><i class="barra"><i style="width:' + Math.round((d.pago ? 1 : d.feito / d.meta) * 100) + '%"></i></i>' + (curta ? '' : '<small>' + (d.pago ? 'Feito' : fmt(d.feito) + ' de ' + fmt(d.meta)) + '</small>') + '</div>').join('')
+    return l.map((d) => '<div class="desafio' + (d.pago ? ' feito' : '') + '"><span>' + d.texto + '</span><b>' + (d.pago ? ic('certo') : ic('moeda') + fmt(d.moedas)) + '</b><i class="barra"><i style="width:' + Math.round((d.pago ? 1 : d.feito / d.meta) * 100) + '%"></i></i><small>' + (d.pago ? 'Feito' : fmt(d.feito) + ' de ' + fmt(d.meta)) + '</small></div>').join('')
       + '<p class="desafio-extra' + (todos ? ' feito' : '') + '">' + ic('bau', 'rara') + (todos ? 'Você fez os três: caixa rara ganha' : 'Faça os três e ganhe uma caixa rara') + '</p>';
   }
   $('menu').addEventListener('click', (e) => {
     const b = e.target.closest('[data-caca-vai]');
-    if (e.target.closest('#casa-desafios')) jogo.mostrarTela('premios');
     if (!b) return;
     const meus = LISTA.filter((x) => perfil.cacas[x]), i = meus.indexOf(emUso());
     jogo.escolherCaca(meus[(i + +b.dataset.cacaVai + meus.length) % meus.length]);
@@ -135,11 +201,11 @@ globalThis.VOO_HANGAR = (jogo) => {
   const emUso = () => (perfil.cacas[jogo.cacaEscolhido()] ? jogo.cacaEscolhido() : LISTA[0]);
   let visto = LISTA[0], aba = 'forca', provando = null;
   const podeComprar = (id) => { const q = E.precoDe(perfil, id, P); return !q.meu && perfil.moedas >= q.preco && (q.noNivel || q.preco === 0); };
-  const fotoCaca = (id) => 'modelos/' + id + '_11.webp';
+  const fotoCaca = (id) => 'modelos/' + id + '_12.webp';
   function pintarHangar() {
     const F = E.FICHAS[visto], q = E.precoDe(perfil, visto, P), usando = visto === emUso();
-    $('hg-nome').innerHTML = '<h3>' + F.nome + '</h3><p>' + F.pais + ' · geração ' + String(F.geracao).replace('.', ',') + (q.meu ? usando ? ' · <b>em uso</b>' : ' · <b>é seu</b>' : '') + '</p>';
-    const abas = q.meu ? '<div class="hg-abas" role="tablist">' + [['forca', 'Força'], ['melhorar', 'Melhorar'], ['pintura', 'Pintura']].map(([id, nome]) => '<button type="button" role="tab" data-aba="' + id + '" aria-selected="' + (aba === id) + '">' + nome + '</button>').join('') + '</div>' : '';
+    $('hg-nome').innerHTML = '<h3>' + F.nome + '</h3><p>' + F.pais + ' · geração ' + String(F.geracao).replace('.', ',') + (q.meu ? usando ? ' · <b>em uso</b>' : ' · <b>é seu</b>' : '') + '</p><p class="hg-texto">' + F.texto + '</p>';
+    const abas = q.meu ? '<div class="abas" role="tablist">' + [['forca', 'Força'], ['melhorar', 'Melhorar'], ['pintura', 'Pintura']].map(([id, nome]) => '<button type="button" role="tab" data-aba="' + id + '" aria-selected="' + (aba === id) + '">' + nome + '</button>').join('') + '</div>' : '';
     $('hg-painel').innerHTML = abas + (q.meu && aba === 'melhorar' ? painelMelhorar() : q.meu && aba === 'pintura' ? painelPintura() : painelForca(F, q, usando));
     // a fila de caças: os cartões só são trocados quando mudam, para a rolagem não voltar ao começo
     const fila = $('hg-fila');
@@ -152,31 +218,37 @@ globalThis.VOO_HANGAR = (jogo) => {
       b.setAttribute('aria-pressed', String(id === visto));
     }
   }
-  // as barras de força: a parte clara é a de fábrica, a laranja é a das melhorias, e o risco é a do caça em uso
+  // o poder e as armas em cima; embaixo as barras: a parte clara é a de fábrica, a laranja é a das melhorias, e o risco é a do caça em uso.
+  // A do míssil é em km: a distância em que ele trava
+  const km = (x) => String(Math.round(x * 10) / 10).replace('.', ',') + ' km';
   function barras(id) {
-    const f = E.forcaDe(perfil, id, P), base = E.forcaDe(perfil, id, P, true), uso = id === emUso() ? null : E.forcaDe(perfil, emUso(), P), largura = (v) => clamp((v - 0.8) / 0.5, 0.04, 1) * 100;
-    return '<dl class="hg-barras">' + E.FORCAS.map(([k, nome]) => '<div><dt>' + nome + '</dt><dd><i class="barra"><i style="width:' + largura(f[k]) + '%"></i><i class="base" style="width:' + largura(base[k]) + '%"></i>' + (uso ? '<u style="left:' + largura(uso[k]) + '%"></u>' : '') + '</i><b>' + Math.round(f[k] * 100) + '</b></dd></div>').join('') + '</dl>'
-      + '<p class="hg-armas"><span>' + ic('missil') + (jogo.base().missilQtd + f.misseis) + '</span><span>' + ic('foguete') + jogo.base().fogueteQtd + '</span><span>' + ic('flare') + (jogo.base().flaresQtd + f.flares) + '</span></p>';
+    const f = E.forcaDe(perfil, id, P), base = E.forcaDe(perfil, id, P, true), uso = id === emUso() ? null : E.forcaDe(perfil, emUso(), P), poder = E.poderDe(perfil, id, P), dif = uso ? poder - E.poderDe(perfil, emUso(), P) : poder - E.poderDe(perfil, id, P, true);
+    const largura = (k, v) => clamp(k === 'trava' ? (v - 1.2) / 4 : (v - 0.8) / 0.5, 0.04, 1) * 100, B = jogo.base();
+    return '<div class="hg-poder"><p><small>Poder</small><b>' + fmt(poder) + '</b>' + (dif ? '<em class="' + (dif > 0 ? 'mais' : 'menos') + '">' + (dif > 0 ? '+' : '−') + fmt(Math.abs(dif)) + '</em>' : '') + '</p><p class="hg-armas"><span>' + ic('missil') + (B.missilQtd + f.misseis) + '</span><span>' + ic('foguete') + B.fogueteQtd + '</span><span>' + ic('flare') + (B.flaresQtd + f.flares) + '</span></p></div>'
+      + '<dl class="hg-barras">' + [...E.FORCAS, ['trava', 'Míssil']].map(([k, nome]) => '<div><dt>' + nome + '</dt><dd><i class="barra"><i style="width:' + largura(k, f[k]) + '%"></i><i class="base" style="width:' + largura(k, base[k]) + '%"></i>' + (uso ? '<u style="left:' + largura(k, uso[k]) + '%"></u>' : '') + '</i><b>' + (k === 'trava' ? km(f[k]) : Math.round(f[k] * 100)) + '</b></dd></div>').join('') + '</dl>'
+      + '<p class="hg-missil">Míssil <b>' + VOO_ARMAS.nome(id) + '</b>: ' + fmt(Math.round(B.missilVel * f.mvel / 50) * 50) + ' km/h, trava a ' + km(f.trava) + '</p>';
   }
   function painelForca(F, q, usando) {
-    let html = '<p class="hg-texto">' + F.texto + '</p>' + barras(visto);
-    if (q.meu) return html + '<div class="hg-acoes">' + (usando ? '<button class="principal" type="button" data-faz="jogar">Jogar com ele</button>' : '<button class="principal" type="button" data-faz="usar">Usar este caça</button>') + '</div>';
+    let html = barras(visto);
+    if (q.meu) return html + '<div class="hg-acoes">' + (usando ? '<button class="decolar" type="button" data-faz="jogar">Jogar com ele</button>' : '<button class="principal" type="button" data-faz="usar">Usar este caça</button>') + '</div>';
     const tem = perfil.moedas >= q.preco, meta = metaAgora() === visto;
     html += '<div class="hg-pecas"><span>' + ic('peca') + '<b>' + fmt(q.pecas) + '</b> de ' + fmt(q.precisa) + ' peças</span><button class="hg-meta" type="button" data-faz="meta" aria-pressed="' + meta + '">' + (meta ? ic('certo') + 'Peças para ele' : 'Quero peças dele') + '</button><i class="barra"><i style="width:' + Math.round(q.pecas / Math.max(1, q.precisa) * 100) + '%"></i></i></div>';
     const comprar = !q.noNivel ? '<button class="principal comprar" type="button" disabled>' + ic('cadeado') + 'Nível ' + q.nivel + '</button>'
-      : '<button class="principal comprar" type="button" data-faz="comprar"' + (tem ? '' : ' disabled') + ' aria-label="Comprar por ' + fmt(q.preco) + ' moedas">' + (q.preco < q.cheio ? '<s>' + fmt(q.cheio) + '</s>' : '') + ic('moeda') + fmt(q.preco) + '</button>';
-    return html + '<div class="hg-acoes dupla"><button class="secundario" type="button" data-faz="testar">Testar</button>' + comprar + '</div><p class="hg-falta">' + (!q.noNivel ? 'Com todas as peças, sai de graça.' : !tem ? 'Faltam ' + fmt(q.preco - perfil.moedas) + ' moedas.' : 'Cada peça baixa o preço.') + '</p>';
+      : '<button class="decolar comprar" type="button" data-faz="comprar"' + (tem ? '' : ' disabled') + ' aria-label="Comprar por ' + fmt(q.preco) + ' moedas">' + (q.preco < q.cheio ? '<s>' + fmt(q.cheio) + '</s>' : '') + ic('moeda') + fmt(q.preco) + '</button>';
+    return html + '<div class="hg-acoes">' + comprar + '</div><p class="hg-falta">' + (!q.noNivel ? 'Com todas as peças, sai de graça.' : !tem ? 'Faltam ' + fmt(q.preco - perfil.moedas) + ' moedas. Cada peça baixa o preço.' : 'Cada peça baixa o preço.') + '</p>';
   }
   // de que caça vêm mais peças nas caixas: o escolhido ou, sem escolha, o próximo da lista
   const metaAgora = () => (perfil.meta && !perfil.cacas[perfil.meta] && existe(perfil.meta) ? perfil.meta : LISTA.find((id) => !perfil.cacas[id]));
+  const DESENHO_MELHORIA = { motor: 'peca', asas: 'asa', casco: 'casco', canhao: 'tiro', radar: 'alvo', missil: 'missil' };
   function painelMelhorar() {
-    const c = perfil.cacas[visto];
+    const c = perfil.cacas[visto], trava = E.forcaDe(perfil, visto, P).trava;
     return '<ul class="hg-melhorias">' + E.MELHORIAS.map((m) => {
       const n = c[m.id], preco = E.precoMelhoria(perfil, visto, m.id, P);
-      return '<li><span><b>' + m.nome + '</b><small>' + (preco === null ? 'no máximo' : '+' + fmt(P.melhoraGanho) + '% de ' + m.efeito) + '</small></span><i class="pontos" aria-label="Nível ' + n + ' de ' + E.MAXIMO_MELHORIA + '">' + '<i class="tem"></i>'.repeat(n) + '<i></i>'.repeat(E.MAXIMO_MELHORIA - n) + '</i>'
+      return '<li' + (m.id === melhorou ? ' class="subiu"' : '') + '><i class="ml-ic">' + ic(DESENHO_MELHORIA[m.id]) + '</i><span><b>' + m.nome + '</b><small>' + (m.id === 'missil' ? preco === null ? 'trava a ' + km(trava) : km(trava).replace(' km', '') + ' → ' + km(trava + P[visto + '_travaMais']) : preco === null ? 'no máximo' : '+' + fmt(P.melhoraGanho) + '% ' + m.efeito) + '</small></span><i class="pontos" aria-label="Nível ' + n + ' de ' + E.MAXIMO_MELHORIA + '">' + '<i class="tem"></i>'.repeat(n) + '<i></i>'.repeat(E.MAXIMO_MELHORIA - n) + '</i>'
         + (preco === null ? '<em>' + ic('certo') + '</em>' : '<button type="button" class="preco" data-melhora="' + m.id + '"' + (perfil.moedas >= preco ? '' : ' disabled') + ' aria-label="Melhorar ' + m.nome + ' por ' + fmt(preco) + ' moedas">' + ic('moeda') + fmt(preco) + '</button>') + '</li>';
     }).join('') + '</ul>';
   }
+  let melhorou = null;                     // a melhoria que acabou de ser comprada: a linha dela acende
   function painelPintura() {
     const c = perfil.cacas[visto], ver = provando || c.pintura, tem = E.temPintura(perfil, ver), preco = E.precoPintura(ver, P), nome = E.PINTURAS.find((x) => x.id === ver).nome;
     return '<div class="hg-tintas" role="group" aria-label="Pinturas">' + E.PINTURAS.map((x) => '<button type="button" class="tinta' + (E.temPintura(perfil, x.id) ? '' : ' falta') + '" data-tinta="' + x.id + '" aria-pressed="' + (x.id === ver) + '" aria-label="' + x.nome + '"><i style="' + amostra(x.id) + '"></i>' + (E.temPintura(perfil, x.id) ? '' : ic('cadeado')) + '</button>').join('') + '</div>'
@@ -204,7 +276,7 @@ globalThis.VOO_HANGAR = (jogo) => {
       if (provando) { provando = null; mostrarCaca(visto); }
       pintarHangar();
     } else if (m) {
-      if (E.melhorar(perfil, visto, m.dataset.melhora, P).ok) { somDeCompra(); jogo.mudouForca(); mudou(); }
+      if (E.melhorar(perfil, visto, m.dataset.melhora, P).ok) { somDeCompra(); jogo.vibrar(25); brilhar(0.5); jogo.mudouForca(); melhorou = m.dataset.melhora; mudou(); melhorou = null; }
     } else if (t) {
       provando = t.dataset.tinta === perfil.cacas[visto].pintura ? null : t.dataset.tinta;
       const c = perfil.cacas[visto];
@@ -223,7 +295,6 @@ globalThis.VOO_HANGAR = (jogo) => {
       mudou();
       festaDoCaca(nome);
     },
-    testar() { jogo.testar(visto); },
     meta() { perfil.meta = visto; mudou(); },
     tinta() {
       if (!provando || !E.comprarPintura(perfil, provando, P).ok) return;
@@ -250,7 +321,22 @@ globalThis.VOO_HANGAR = (jogo) => {
   let caixaVista = 'comum', abrindo = 0;
   const TIPOS_CAIXA = ['comum', 'rara', 'lendaria'];
   const entre = (a, b) => (a === b ? fmt(a) : fmt(a) + ' a ' + fmt(b));
+  function pintarBase() {
+    const b = E.caixaDaBase(perfil, P, Date.now()), e = $('cx-base');
+    e.className = 'cx-base chapa' + (b.pode ? ' pronto' : '');
+    e.innerHTML = ic('relogio') + '<span><b>Caixa da base</b><small>' + (b.pode ? 'Grátis a cada ' + fmt(P.baseHoras) + ' h' : 'Chega em ' + faltaTempo(b.falta)) + '</small></span>' + (b.pode ? '<em class="q-pegar">Pegar</em>' : '') + (b.pode ? '' : '<i class="barra"><i style="width:' + Math.round(b.parte * 100) + '%"></i></i>');
+  }
+  setInterval(() => { if (tela === 'caixas' && !document.hidden) pintarBase(); }, 15000);
+  $('cx-base').addEventListener('click', () => {
+    const t = abrindo ? null : E.pegarDaBase(perfil, P, Date.now());
+    if (!t) return;
+    caixaVista = t;
+    somDeCompra();
+    jogo.vibrar(30);
+    mudou();
+  });
   function pintarCaixas() {
+    pintarBase();
     $('cx-lista').innerHTML = TIPOS_CAIXA.map((t) => '<button type="button" class="cx-cartao ' + t + '" data-caixa="' + t + '" aria-pressed="' + (t === caixaVista) + '">' + ic('bau', t) + '<span>' + E.CAIXAS[t].nome.replace('Caixa ', '') + '</span><b>' + fmt(perfil.caixas[t]) + '</b></button>').join('');
     const d = E.dentroDaCaixa(caixaVista, P), tem = perfil.caixas[caixaVista] > 0, falta = Math.max(1, d.garante - perfil.semExtra[caixaVista]);
     $('cx-texto').innerHTML = '<b>' + E.CAIXAS[caixaVista].nome + '</b><span>' + ic('moeda') + entre(d.moedas[0], d.moedas[1]) + ' moedas</span><span>' + ic('peca') + entre(d.pecas[0], d.pecas[1]) + ' peças de avião</span><span>' + ic('estrela') + 'Pintura ou foto: ' + String(d.extra).replace('.', ',') + '%'
@@ -313,9 +399,9 @@ globalThis.VOO_HANGAR = (jogo) => {
     const q = E.premioDoDia(perfil, P, hoje()), n = q.lista.length, atual = q.pode ? q.passo : (q.passo + n - 1) % n;      // já pegou hoje: o passo de hoje fica marcado
     $('pr-dias').innerHTML = q.lista.map((d, k) => {
       const feito = k < atual || (k === atual && !q.pode), caixa = !['moedas', 'pecas'].includes(d.que);
-      return '<div class="pr-dia' + (feito ? ' feito' : k === atual ? ' agora' : '') + (caixa ? ' ' + d.que : '') + '"><small>' + (k === atual ? 'Hoje' : 'Dia ' + (k + 1)) + '</small>' + ic(caixa ? 'bau' : d.que === 'pecas' ? 'peca' : 'moeda', caixa ? d.que : '') + '<b>' + (caixa ? (d.n > 1 ? fmt(d.n) + ' × ' : '') + NOME_PREMIO[d.que].replace('caixa ', '') : fmt(d.n) + (d.que === 'pecas' ? ' peças' : '')) + '</b>' + (feito ? '<u>' + ic('certo') + '</u>' : '') + '</div>';
-    }).join('') + '<div class="pr-pegar">' + (q.pode ? '<button class="decolar" id="pr-pegar" type="button">Pegar</button>' : '<p>' + (pegou || 'Prêmio de hoje já pego. Amanhã tem outro.') + '</p>') + '</div>';
-    $('pr-desafios').innerHTML = listaDesafios(false);
+      return '<div class="pr-dia chapa' + (feito ? ' feito' : k === atual ? ' agora' : '') + (caixa ? ' ' + d.que : '') + '"><small>' + (k === atual ? 'Hoje' : 'Dia ' + (k + 1)) + '</small>' + ic(caixa ? 'bau' : d.que === 'pecas' ? 'peca' : 'moeda', caixa ? d.que : '') + '<b>' + (caixa ? (d.n > 1 ? fmt(d.n) + ' × ' : '') + NOME_PREMIO[d.que].replace('caixa ', '') : fmt(d.n) + (d.que === 'pecas' ? ' peças' : '')) + '</b>' + (feito ? '<u>' + ic('certo') + '</u>' : '') + '</div>';
+    }).join('') + '<div class="pr-pegar">' + (q.pode ? '<button class="decolar" id="pr-pegar" type="button">Pegar</button>' : '<p>' + (pegou || 'O de hoje já é seu. Amanhã tem outro!') + '</p>') + '</div>';
+    $('pr-desafios').innerHTML = listaDesafios();
   }
   $('pr-dias').addEventListener('click', (e) => {
     if (!e.target.closest('#pr-pegar')) return;
@@ -329,7 +415,42 @@ globalThis.VOO_HANGAR = (jogo) => {
 
   // ----- o perfil
   let fotoDica = '';
+  let abaPerfil = 'piloto';
   function pintarPerfil() {
+    for (const b of $('pf-abas').children) { const id = b.dataset.pf; b.setAttribute('aria-selected', String(id === abaPerfil)); selo(b.querySelector('.selo'), id === 'conquistas' ? String(E.conquistas(perfil, P).filter((c) => c.pode).length || '') : ''); $('pf-' + id).hidden = id !== abaPerfil; }
+    ({ piloto: pintarPiloto, carreira: pintarCarreira, conquistas: pintarConquistas })[abaPerfil]();
+  }
+  $('pf-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-pf]'); if (b) { abaPerfil = b.dataset.pf; pintarPerfil(); } });
+  // a carreira: o que cada nível dá, numa fila que corre para o lado. O nível de agora fica no meio
+  function pintarCarreira() {
+    const n = nivel(), pat = patente(), e = $('pf-carreira'), trilha = E.trilha(P, 2, 50);
+    e.innerHTML = '<div class="tr-topo chapa"><span class="tr-divisa">' + divisa(pat.k) + '</span><div><b>' + pat.nome + '</b><small>' + (pat.proxima ? pat.proxima.nome + ' no nível ' + pat.proxima.nivel : 'A patente mais alta') + '</small></div><div class="tr-nivel">' + placaNivel(n.nivel) + '<i class="barra"><i style="width:' + Math.round(n.parte * 100) + '%"></i></i>' + placaNivel(n.nivel + 1, 'apagado') + '<small>Faltam ' + fmt(n.falta) + ' pontos</small></div></div><div class="tr-fila" id="tr-fila">'
+      + trilha.map((t) => {
+        const feito = t.nivel <= n.nivel, prox = t.nivel === n.nivel + 1, caca = t.cacas.find(existe);
+        return '<div class="tr-passo chapa' + (feito ? ' feito' : prox ? ' agora' : '') + (caca ? ' com-caca' : '') + '" data-n="' + t.nivel + '">' + placaNivel(t.nivel, feito ? '' : prox ? 'vez' : 'apagado')
+          + (caca ? '<img src="' + fotoCaca(caca) + '" alt="" loading="lazy"><small>Libera o ' + E.FICHAS[caca].curto + '</small>' : t.patente ? divisa(E.PATENTES.indexOf(t.patente)) + '<small>' + t.patente + '</small>' : t.foto ? foto(t.foto) + '<small>Foto nova</small>' : ic('bau', t.caixa) + '<small>' + E.CAIXAS[t.caixa].nome + '</small>')
+          + '<p>' + (caca || t.patente || t.foto ? ic('bau', t.caixa) : '') + ic('moeda') + fmt(t.moedas) + '</p>' + (feito ? '<u>' + ic('certo') + '</u>' : '') + '</div>';
+      }).join('') + '</div>';
+    const fila = $('tr-fila'), alvo = fila.querySelector('.agora');
+    if (alvo) fila.scrollLeft = alvo.offsetLeft - fila.clientWidth / 2 + alvo.offsetWidth / 2;
+  }
+  // as conquistas: as prontas primeiro, depois as que faltam menos
+  const DESENHO_CONQUISTA = { cacador: 'i-caca', vencedor: 'i-trofeu', invencivel: 'i-chama', teleguiado: 'i-missil', atirador: 'i-tiro', foguete: 'i-foguete', ases: 'i-estrela', sobrevivente: 'i-casco', dever: 'i-bandeira', condecorado: 'i-medalha', colecao: 'i-hangar', oficina: 'i-chave' };
+  const METAIS = ['aco', 'bronze', 'prata', 'ouro'];
+  function pintarConquistas() {
+    const l = E.conquistas(perfil, P).sort((a, b) => b.pode - a.pode || a.tudo - b.tudo || b.feito / b.meta - a.feito / a.meta);
+    $('pf-conquistas').innerHTML = l.map((c) => '<div class="cq chapa' + (c.pode ? ' pronto' : c.tudo ? ' tudo' : '') + '">' + medalha(DESENHO_CONQUISTA[c.id], METAIS[c.nivel]) + '<div><b>' + c.nome + '</b><small>' + (c.tudo ? 'Completa' : c.texto) + '</small></div>'
+      + (c.pode ? '<button type="button" class="preco" data-conquista="' + c.id + '" aria-label="Pegar ' + fmt(c.moedas) + ' moedas">' + ic('moeda') + fmt(c.moedas) + '</button>' : c.tudo ? '<em>' + ic('certo') + '</em>' : '<span class="cq-premio">' + ic('moeda') + fmt(c.moedas) + '</span>')
+      + (c.pode || c.tudo ? '' : '<i class="barra"><i style="width:' + Math.round(c.feito / c.meta * 100) + '%"></i></i><small class="cq-conta">' + fmt(c.feito) + ' de ' + fmt(c.meta) + '</small>') + '</div>').join('');
+  }
+  $('pf-conquistas').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-conquista]');
+    if (!b || !E.pegarConquista(perfil, b.dataset.conquista, P)) return;
+    somDeFesta();
+    jogo.vibrar(40);
+    mudou();
+  });
+  function pintarPiloto() {
     const n = nivel(), pat = patente(), N = perfil.numeros, num = (nome, v) => '<div><dt>' + nome + '</dt><dd>' + v + '</dd></div>';
     if (document.activeElement !== $('pf-nome')) {
       $('pf-eu').innerHTML = '<div class="pf-topo">' + foto(perfil.foto, 'grande') + '<div><label class="pf-nome"><input class="campo" id="pf-nome" type="text" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Seu nome" aria-label="Seu nome de piloto" value="' + limpo(perfil.nome) + '"></label><p><b>' + pat.nome + '</b> · nível ' + n.nivel + '</p><i class="barra"><i style="width:' + Math.round(n.parte * 100) + '%"></i></i><small>Faltam ' + fmt(n.falta) + ' pontos para o nível ' + (n.nivel + 1) + (pat.proxima ? '. ' + pat.proxima.nome + ' no nível ' + pat.proxima.nivel : '') + '.</small></div></div>'
@@ -356,25 +477,33 @@ globalThis.VOO_HANGAR = (jogo) => {
   $('perfil').addEventListener('change', (e) => { if (e.target.id === 'pf-nome') { trocarNome(e.target.value); e.target.value = perfil.nome; } });
   $('perfil').addEventListener('keydown', (e) => { if (e.target.id === 'pf-nome' && e.key === 'Enter') e.target.blur(); });
 
-  // ----- o aviso da primeira vez
+  // ----- o aviso da primeira vez, e o presente de quem terminou o treino
+  let presente = null;
+  function presentear(r) { presente = r; if (r) guardarPerfil(); }
   function mostrarNovidade() {
-    const c = chegou || { jogava: false, moedas: 0, caixas: perfil.caixas.rara, nivel: nivel().nivel }, l = [];
+    const passeio = !perfil.historia, t = presente, boas = !!perfil.novidade;      // passeio: o comandante ainda vai mostrar a base, e a caixa fica para depois
+    const c = !boas ? { caixas: 0 } : chegou || { caixas: perfil.caixas.rara - (t ? t.rara : 0) }, l = [], caixas = Math.max(0, c.caixas) + (t ? t.rara : 0);
+    if (t && t.moedas) l.push([ic('moeda'), '<b>' + fmt(t.moedas) + ' moedas</b> por terminar o treino.']);
     if (c.jogava) {
       if (c.abates) l.push([ic('caca'), plural(c.abates, 'caça derrubado', 'caças derrubados') + ' na sua carreira: você começa no <b>nível ' + c.nivel + '</b>, ' + patente().nome + '.']);
       if (c.moedas) l.push([ic('moeda'), '<b>' + fmt(c.moedas) + ' moedas</b> pelo que você já fez.']);
       if (c.caca) l.push([ic('hangar'), 'O <b>' + E.FICHAS[c.caca].curto + '</b>, que você usava, já é seu.']);
-    } else l.push([ic('hangar'), 'O <b>' + E.FICHAS[LISTA[0]].curto + '</b> é o seu primeiro caça. Jogue para ganhar moedas e conquistar os outros.']);
-    if (c.caixas) l.push([ic('bau', 'rara'), '<b>' + plural(c.caixas, 'caixa rara', 'caixas raras') + '</b> de boas-vindas, com moedas e peças de avião.']);
-    $('novidade').innerHTML = '<div class="painel cartao"><p class="olho">' + (c.jogava ? 'Novidade' : 'Boas-vindas, piloto') + '</p><h2 class="titulo-tela">' + (c.jogava ? 'Agora vale prêmio' : 'Seu hangar') + '</h2><ul class="regras icones">' + l.map(([i, t]) => '<li>' + i + '<span>' + t + '</span></li>').join('') + '</ul><div class="botoes"><button class="principal" type="button" data-nov="abrir">' + (perfil.caixas.rara ? 'Abrir a caixa' : 'Ver o hangar') + '</button><button class="secundario" type="button" data-nov="fechar">Depois</button></div></div>';
+    } else if (boas) l.push([ic('hangar'), 'O <b>' + E.FICHAS[LISTA[0]].curto + '</b> é o seu primeiro caça. Jogue para ganhar moedas e conquistar os outros.']);
+    if (caixas) l.push([ic('bau', 'rara'), '<b>' + plural(caixas, 'caixa rara', 'caixas raras') + '</b>' + (boas ? ' de boas-vindas' : '') + ', com moedas e peças de avião.']);
+    const olhoDele = t ? 'Treino completo' : c.jogava ? 'Novidade' : 'Boas-vindas, piloto', titulo = t ? 'Presente da base' : c.jogava ? 'Agora vale prêmio' : 'Seu hangar';
+    $('novidade').innerHTML = '<div class="chapa cartao"><p class="olho">' + olhoDele + '</p><h2 class="titulo-tela">' + titulo + '</h2><ul class="regras icones">' + l.map(([i, x]) => '<li>' + i + '<span>' + x + '</span></li>').join('') + '</ul><div class="botoes">'
+      + (passeio ? '<button class="principal" type="button" data-nov="fechar">Pegar</button>' : '<button class="principal" type="button" data-nov="abrir">' + (perfil.caixas.rara ? 'Abrir a caixa' : 'Ver o hangar') + '</button><button class="secundario" type="button" data-nov="fechar">Depois</button>') + '</div></div>';
     $('novidade').hidden = false;
+    if (t) somDeCompra();
   }
   $('novidade').addEventListener('click', (e) => {
     const b = e.target.closest('[data-nov]');
     if (!b) return;
     delete perfil.novidade;
+    presente = null;
     guardarPerfil();
     $('novidade').hidden = true;
-    if (b.dataset.nov === 'abrir') { caixaVista = 'rara'; jogo.mostrarTela(perfil.caixas.rara ? 'caixas' : 'hangar'); }
+    if (b.dataset.nov === 'abrir') { caixaVista = 'rara'; jogo.mostrarTela(perfil.caixas.rara ? 'caixas' : 'hangar'); } else jogo.fechouNovidade();
   });
 
   // ---------- o prêmio de cada partida ----------
@@ -390,30 +519,87 @@ globalThis.VOO_HANGAR = (jogo) => {
     guardarPerfil();
     return ultimoPremio;
   }
-  // a faixa do fim da partida: moedas, nível, caixas e desafios
-  function mostrarPremio(r) {
+  // O prêmio na tela do fim, contado aos poucos: as linhas de moedas, as medalhas, o nível enchendo, a caixa e o que falta pouco. Um toque
+  // pula a contagem. mais: { destaque: no lugar das medalhas, semMoedas: o que dizer se não houver nenhuma, online: sem atalhos para fora
+  // da sala, abates, caiu }
+  let passosDoFim = [];
+  function pararPremio() { for (const p of passosDoFim) clearTimeout(p.id); passosDoFim = []; }
+  function pularPremio() {
+    const l = passosDoFim;
+    if (!l.length) return;
+    pararPremio();
+    $('fim-premio').classList.add('pronto');
+    for (const p of l) p.faz(true);
+  }
+  function roteiro(l) {
+    passosDoFim = l.map(([t, faz]) => { const p = { faz }; p.id = setTimeout(() => { passosDoFim = passosDoFim.filter((x) => x !== p); faz(false); }, t); return p; });
+    if (reduzir) pularPremio();
+  }
+  function mostrarPremio(r, mais) {
     const el = $('fim-premio');
+    pararPremio();
     el.hidden = !r;
     if (!r) return;
-    const cx = TIPOS_CAIXA.filter((t) => r.caixas[t] > 0).map((t) => '<span class="fp-caixa">' + ic('bau', t) + (r.caixas[t] > 1 ? fmt(r.caixas[t]) + ' caixas ' + { comum: 'comuns', rara: 'raras', lendaria: 'lendárias' }[t] : E.CAIXAS[t].nome) + '</span>').join('');
-    const sobe = r.subiu.length, d = r.depois;
-    el.innerHTML = '<p class="fp-moedas">' + ic('moeda') + '<b id="fp-moedas">+' + fmt(r.total) + '</b>' + (r.primeira ? '<small>1ª vitória do dia: em dobro</small>' : '') + '</p>'
-      + '<p class="fp-nivel' + (sobe ? ' subiu' : '') + '"><b>Nível ' + d.nivel + (sobe ? '!' : '') + '</b><i class="barra"><i id="fp-xp" style="width:' + Math.round((sobe ? 0 : r.antes.parte) * 100) + '%"></i></i><small>' + (r.patente ? 'Nova patente: ' + r.patente : r.pontos ? '+' + fmt(r.pontos) + ' pontos' : 'Faltam ' + fmt(d.falta) + ' pontos para o próximo') + '</small></p>'
-      + (cx || r.desafios.length || r.limite ? '<p class="fp-extras">' + cx + r.desafios.map((x) => '<span class="fp-desafio">' + ic('certo') + x.texto + '</span>').join('') + (r.limite && !cx ? '<span class="fp-limite">Caixas de hoje: já ganhou todas</span>' : '') + '</p>' : '');
-    // as moedas sobem e a barra enche
-    const b = $('fp-moedas'), t0 = performance.now(), dura = reduzir ? 1 : 900;
-    const passo = (t) => { const k = clamp((t - t0) / dura, 0, 1); b.textContent = '+' + fmt(r.total * (1 - (1 - k) ** 3)); if (k < 1 && b.isConnected) requestAnimationFrame(passo); };
-    requestAnimationFrame(passo);
-    setTimeout(() => { const x = $('fp-xp'); if (x) x.style.width = Math.round(d.parte * 100) + '%'; }, 350);
-    if (sobe) somDeFesta(); else if (r.total) for (let k = 0; k < 4; k++) jogo.bipe(1180 + k * 120, 0.04, 0.035, 0.25 + k * 0.08);
+    const m = mais || {}, d = r.depois, sobe = r.subiu.length, atraso = (ms) => ' style="--t:' + Math.round(ms) + 'ms"', passos = [];
+    // as moedas, linha por linha
+    const linhas = [...r.linhas, ...(r.desafios.length ? [[r.desafios.length > 1 ? r.desafios.length + ' desafios cumpridos' : 'Desafio cumprido', r.moedasDesafios]] : []), ...(r.moedasNivel ? [[sobe > 1 ? sobe + ' níveis novos' : 'Nível ' + d.nivel, r.moedasNivel]] : [])];
+    const T0 = 420, TL = Math.min(260, 1700 / Math.max(1, linhas.length)), T1 = T0 + linhas.length * TL + 120;
+    let html = '<section class="fp-moedas chapa"><h3>Moedas</h3><ul>' + linhas.map(([nome, n], k) => '<li' + atraso(T0 + k * TL) + '><span>' + nome + '</span><b>+' + fmt(n) + '</b></li>').join('') + (linhas.length ? '' : '<li' + atraso(T0) + '><span>' + m.semMoedas + '</span></li>') + '</ul><p>' + ic('moeda') + '<b id="fp-moedas">0</b></p></section>';
+    let soma = 0;
+    linhas.forEach(([, n], k) => { soma += n; const ate = soma; passos.push([T0 + k * TL, (pulou) => { contar(ate); if (!pulou) jogo.bipe(nota(7 + Math.min(14, k * 2)), 0.05, 0.045, 0); }]); });
+    // as medalhas da batalha (nas missões, as estrelas)
+    const l = r.medalhas.slice().sort((a, b) => b.pontos - a.pontos), mostra = l.slice(0, 6), TM = 150;
+    html += '<section class="fp-feitos chapa">' + (m.destaque || (l.length ? '<h3>Medalhas <small>+' + fmt(r.dasMedalhas) + ' pontos</small></h3><div class="fp-medalhas' + (mostra.length > 3 ? ' muitas' : '') + '">' + mostra.map((x, k) => '<div' + atraso(T1 + k * TM) + '>' + medalha(x.id) + (x.n > 1 ? '<em>×' + x.n + '</em>' : '') + '<small>' + x.nome + '</small></div>').join('') + '</div>' : '<h3>Medalhas</h3><p class="fp-dica">Derrube dois caças em até ' + fmt(P.medJanela) + ' segundos para ganhar a primeira.</p>'))
+      + (m.destaque || m.abates === undefined ? '' : '<p class="fp-conta"><span>Derrubou <b>' + fmt(m.abates) + '</b></span>' + (m.caiu >= 0 ? '<span>Caiu <b>' + fmt(m.caiu) + '</b></span>' : '') + (r.serie > 1 && r.vitoria ? '<span class="fp-serie">' + ic('chama') + '<b>' + r.serie + '</b> seguidas</span>' : '') + '</p>') + '</section>';
+    if (!m.destaque) mostra.forEach((x, k) => passos.push([T1 + k * TM, (pulou) => { if (!pulou) { jogo.bipe(nota(12 + k * 2), 0.06, 0.06, 0); jogo.bipe(nota(19 + k * 2), 0.1, 0.05, 0.05); jogo.vibrar(12); } }]));
+    // o nível
+    const T2 = T1 + (m.destaque ? 200 : mostra.length * TM) + 150, T3 = T2 + (sobe ? 950 : 750);
+    html += '<section class="fp-lado"><div class="fp-nivel chapa">' + '<span class="nv" id="fp-nivel">' + r.antes.nivel + '</span><div><b id="fp-titulo">' + (r.pontos ? '+' + fmt(r.pontos) + ' pontos' : 'Nível ' + r.antes.nivel) + '</b><i class="barra"><i id="fp-xp" style="width:' + Math.round(r.antes.parte * 100) + '%"></i></i><small id="fp-diz">Faltam ' + fmt(sobe ? r.antes.falta : d.falta) + ' para o nível ' + ((sobe ? r.antes.nivel : d.nivel) + 1) + '</small></div></div>';
+    passos.push([T2, (pulou) => {
+      const x = $('fp-xp');
+      if (!x) return;
+      x.style.width = (sobe ? 100 : Math.round(d.parte * 100)) + '%';
+      if (sobe && !pulou) for (let k = 0; k < 6; k++) jogo.bipe(nota(k * 2), 0.05, 0.03, k * 0.1);
+    }]);
+    if (sobe) passos.push([T2 + 720, (pulou) => {
+      const x = $('fp-xp');
+      if (!x) return;
+      $('fp-nivel').textContent = d.nivel;
+      $('fp-titulo').textContent = r.patente ? 'Agora você é ' + r.patente + '!' : 'Subiu para o nível ' + d.nivel + '!';
+      $('fp-diz').textContent = 'Faltam ' + fmt(d.falta) + ' para o nível ' + (d.nivel + 1);
+      x.parentNode.classList.add('zerou');
+      x.style.width = '0%';
+      setTimeout(() => { x.parentNode.classList.remove('zerou'); x.style.width = Math.round(d.parte * 100) + '%'; }, 60);
+      x.closest('.fp-nivel').classList.add('subiu');
+      if (!pulou) { somDeFesta(); jogo.vibrar(60); }
+    }]);
+    // as caixas e o que falta pouco para ganhar
+    const cx = TIPOS_CAIXA.filter((t) => r.caixas[t] > 0).reverse(), q = E.quaseLa(perfil, P, hoje(), Date.now(), LISTA).filter((x) => x.tipo !== 'treino' && (x.pronto || x.tipo !== 'base')), perto = q.slice(0, cx.length ? 1 : 2);
+    if (cx.length) html += '<' + (m.online ? 'div' : 'button type="button" data-vai="caixas"') + ' class="fp-caixa chapa ' + cx[0] + '"' + atraso(T3) + '>' + cx.map((t) => ic('bau', t)).join('') + '<span><b>' + (cx.length > 1 || r.caixas[cx[0]] > 1 ? plural(cx.reduce((s, t) => s + r.caixas[t], 0), 'caixa', 'caixas') : E.CAIXAS[cx[0]].nome) + '</b><small>' + (m.online ? 'Guardada em Caixas' : 'Veja o que tem dentro') + '</small></span>' + (m.online ? '' : '<em class="q-pegar">Abrir</em>') + '</' + (m.online ? 'div' : 'button') + '>';
+    else if (r.limite) html += '<p class="fp-dica chapa"' + atraso(T3) + '>Você já ganhou todas as caixas de hoje. Amanhã tem mais!</p>';
+    html += (m.online ? '' : perto.map((x, k) => '<div class="fp-quase"' + atraso(T3 + 260 + k * 160) + '>' + faixaQuase(x) + '</div>').join('')) + '</section>';
+    if (cx.length) passos.push([T3, (pulou) => { if (!pulou) { jogo.bipe(110, 0.12, 0.06, 0); somDeCompra(); jogo.vibrar(30); } }]);
+    el.className = 'fim-premio';
+    el.innerHTML = html;
+    // o total sobe a cada linha
+    let agora = 0, alvo = 0, quadro = 0;
+    function contar(ate) {
+      const de = agora, t0 = performance.now(), dura = reduzir || el.classList.contains('pronto') ? 1 : 240;
+      alvo = ate;
+      cancelAnimationFrame(quadro);
+      const passo = (t) => { const b = $('fp-moedas'), k = clamp((t - t0) / dura, 0, 1); if (!b) return; agora = de + (alvo - de) * k; b.textContent = fmt(agora); if (k < 1) quadro = requestAnimationFrame(passo); };
+      passo(t0 + (dura === 1 ? 1 : 0));
+      if (dura > 1) quadro = requestAnimationFrame(passo);
+    }
+    roteiro(passos);
   }
   // a partida em andamento fica anotada: se o celular fechar o jogo no meio, o que ela já rendeu é pago na volta
   function anotarPartida(partida) { if (!paga && partida && partida.pontos >= 1) gravar(CHAVE_ABERTA, Object.assign({}, partida, { saiu: true })); }
   // quem saiu no meio (ou teve o jogo fechado) recebe o que fez, e um aviso curto espera a tela inicial abrir
   let avisoSolto = null, fimAviso = 0;
   function sobrou(r) {
-    if (!r || !r.total) return;
-    avisoSolto = { total: r.total + (avisoSolto ? avisoSolto.total : 0), nivel: r.subiu.length ? r.depois.nivel : avisoSolto ? avisoSolto.nivel : 0 };
+    if (!r || !(r.total || r.pontos)) return;
+    avisoSolto = { total: r.total + (avisoSolto ? avisoSolto.total : 0), pontos: r.pontos + (avisoSolto ? avisoSolto.pontos : 0), nivel: r.subiu.length ? r.depois.nivel : avisoSolto ? avisoSolto.nivel : 0 };
     if (tela === 'menu') avisarPartidaSolta();
   }
   {
@@ -424,7 +610,7 @@ globalThis.VOO_HANGAR = (jogo) => {
     const q = avisoSolto, e = $('casa-aviso');
     if (!q) return;
     avisoSolto = null;
-    e.innerHTML = ic('moeda') + '<span><b>+' + fmt(q.total) + '</b> moedas pela partida interrompida' + (q.nivel ? '. Nível ' + q.nivel + '!' : '') + '</span>';
+    e.innerHTML = ic(q.total ? 'moeda' : 'estrela') + '<span><b>+' + (q.total ? fmt(q.total) + '</b> moedas' : fmt(q.pontos) + '</b> pontos') + ' pela partida interrompida' + (q.nivel ? '. Nível ' + q.nivel + '!' : '') + '</span>';
     e.hidden = false;
     clearTimeout(fimAviso);
     fimAviso = setTimeout(() => { e.hidden = true; }, 4200);
@@ -437,85 +623,29 @@ globalThis.VOO_HANGAR = (jogo) => {
   function somDeAbrir() { for (let k = 0; k < 9; k++) jogo.bipe(130 + k * 22, 0.04, 0.05, k * 0.08); }
 
   // ---------- o hangar em 3D ----------
-  // O fundo é uma foto (feita por computador) desenhada na tela inteira. O caça, a plataforma e a caixa são 3D de verdade, vistos por uma
-  // câmera que olha reto para a frente: o ponto de fuga dela fica em cima do ponto de fuga da foto, e por isso os dois combinam.
-  let cena = null, cam, fundo, giro, palco, suporte, chao, anel, reflexo, sombra, bau, luzes, exposto = null, pedido = null;
-  const FOCO_FOTO = [0.494, 0.412], FORMA_FOTO = 1920 / 1088;
-  // onde fica o meio da cena na tela (-1 a 1), a distância da câmera em relação ao comprimento do caça e a altura dela
-  const VISTAS = { casa: { x: -0.075, y: -0.12, d: 1.62, a: 3.5 }, hangar: { x: -0.38, y: 0.06, d: 1.44, a: 3.6 }, caixas: { x: -0.08, y: -0.06, d: 1.85, a: 4.6 }, fundo: { x: -0.05, y: -0.1, d: 1.6, a: 3.3 } };
-  const agora = { x: -0.05, y: -0.1, d: 1.42, a: 3.3, comp: 15, luz: 1 }, FRENTE = Math.PI + 0.72;      // FRENTE: o giro que mostra o caça de frente, um pouco de lado
-  let rumo = FRENTE, solto = 0, puxando = null, alturaExtra = 0, brilhoExtra = 0, quentes = 0;      // quentes: quadros já feitos com tudo no lugar
-  const NOME_FUNDO = 'texturas/hangar' + (LEVE ? '_peq' : '') + '.webp';
-  function fazerCena() {
-    cena = new THREE.Scene();
-    cam = new THREE.PerspectiveCamera(34, 2, 1, 160);
-    fundo = { mapa: { value: null }, foco: { value: new THREE.Vector4(0, 0, FOCO_FOTO[0], FOCO_FOTO[1]) }, passo: { value: new THREE.Vector2(0.5, 0.5) }, luz: { value: 0 } };
-    const tela = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-      uniforms: fundo, depthTest: false, depthWrite: false,
-      vertexShader: 'uniform vec4 foco; uniform vec2 passo; varying vec2 vUv; void main() { vUv = foco.zw + (position.xy - foco.xy) * passo; gl_Position = vec4(position.xy, 1.0, 1.0); }',
-      fragmentShader: 'uniform sampler2D mapa; uniform float luz; varying vec2 vUv; void main() { vec3 c = texture2D(mapa, vUv).rgb; c *= luz * (1.0 + 0.7 * smoothstep(0.6, 1.0, max(c.r, max(c.g, c.b)))); gl_FragColor = vec4(c, 1.0);\n#include <encodings_fragment>\n}',
-    }));
-    tela.frustumCulled = false;
-    tela.renderOrder = -10;
-    cena.add(tela);
-    new THREE.TextureLoader().load(NOME_FUNDO, (t) => { t.encoding = THREE.sRGBEncoding; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; fundo.mapa.value = t; fundo.luz.value = 1; });
-    cena.environment = ambiente();
-    luzes = { frente: new THREE.DirectionalLight(0xf2f7ff, 1.55), porta: new THREE.DirectionalLight(0xffa04d, 2.4), lado: new THREE.DirectionalLight(0x6fb8ff, 0.7) };
-    luzes.frente.position.set(5, 11, 13);
-    luzes.porta.position.set(4, 5, -14);
-    luzes.lado.position.set(-14, 5, 4);
-    cena.add(luzes.frente, luzes.porta, luzes.lado);
-    // a plataforma: o caça gira em cima dela, e ela espelha de leve o que está em cima (uma cópia do caça de cabeça para baixo)
-    giro = new THREE.Group();
-    reflexo = new THREE.Group();
-    reflexo.scale.y = -1;
-    giro.add(reflexo);
-    cena.add(giro);
-    const metal = new THREE.MeshStandardMaterial({ map: desenhoDoChao(), metalness: 0.55, roughness: 0.3, transparent: true, opacity: 0.6, envMapIntensity: 0.05 });
-    // a luz da porta, rente ao chão, estourava num clarão branco: aqui ela quase não brilha
-    metal.onBeforeCompile = (x) => { x.fragmentShader = x.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular *= 0.05; reflectedLight.directDiffuse *= vec3(0.5, 0.62, 0.75);'); };
-    metal.customProgramCacheKey = () => 'chao-do-hangar';
-    chao = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.9, 0.36, LEVE ? 48 : 96), metal);
-    chao.position.y = 0.18;
-    chao.renderOrder = 1;
-    anel = new THREE.Mesh(new THREE.TorusGeometry(6.72, 0.055, 6, LEVE ? 64 : 128).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 1.75, 2.3) }));
-    anel.position.y = 0.34;
-    palco = new THREE.Group();
-    // embaixo do metal, preto: é nele que aparece o reflexo
-    const poco = new THREE.Mesh(new THREE.CircleGeometry(6.58, LEVE ? 48 : 96).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x05080b, depthTest: false, depthWrite: false }));
-    poco.position.y = 0.355;
-    poco.renderOrder = -2;
-    palco.add(sombraRedonda(19, 40, 0.85, 0.02, -3), poco, chao, anel);
-    cena.add(palco);
-    sombra = sombraRedonda(1, 6, 0.62, 0.368, 2);
-    giro.add(sombra);
-    // o suporte: uma coluna inclinada que segura o caça, com as rodas recolhidas, como nos aviões em exposição
-    const aco = new THREE.MeshStandardMaterial({ color: 0x232c35, metalness: 0.85, roughness: 0.36 });
-    suporte = new THREE.Group();
-    const col = new THREE.CylinderGeometry(0.34, 0.62, 1, 4, 1).rotateY(Math.PI / 4);
-    col.translate(0, 0.5, 0);
-    const coluna = new THREE.Mesh(col, aco), pe = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.4, 0.22, 24), aco), fio = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.04).translate(0, 0.5, 0.42), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 1.5, 2) }));
-    pe.position.y = 0.44;
-    suporte.add(coluna, pe, fio);
-    suporte.userData = { coluna, fio };
-    giro.add(suporte);
-  }
-  // a luz do hangar que bate no metal: as lâmpadas do teto, a porta aberta para o pôr do sol e as paredes escuras
-  function ambiente() {
-    const pmrem = new THREE.PMREMGenerator(renderer), s = new THREE.Scene(), cor = (r, g, b) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), side: THREE.DoubleSide });
-    const caixa = (m, w, h, d, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); s.add(o); };
-    caixa(cor(0.035, 0.045, 0.058), 60, 24, 70, 0, 11, 0);
-    const lampada = cor(7.5, 8, 8.6);
-    for (const x of [-21, -8, 8, 21]) caixa(lampada, 0.9, 0.25, 58, x, Math.abs(x) > 10 ? 13 : 20, 0);
-    caixa(cor(5.2, 2.5, 0.8), 22, 11, 0.4, 0, 5.4, -34);
-    caixa(cor(0.05, 0.055, 0.062), 60, 0.2, 70, 0, -0.9, 0);
-    caixa(cor(0.9, 0.42, 0.12), 14, 0.1, 40, 0, -0.75, -14);
-    const rt = pmrem.fromScene(s, 0.02);
-    pmrem.dispose();
-    s.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
-    return rt.texture;
-  }
-  // uma mancha escura e macia: a sombra em volta da plataforma e a do caça em cima dela. meio: até onde ela é cheia (de 0 a 63)
+  // A sala, a luz e a câmera vêm de hangar3d.js; o trem de pouso e o que fica em volta do caça, de trem.js. Aqui: o caça em exposição, as
+  // vistas de cada tela e a caixa. O caça fica parado, apoiado nas rodas, de nariz para +Z; quem anda em volta dele é a câmera.
+  let S = null, cena = null, cam = null, exposto = null, pedido = null, bau = null, salaPronta = false, quentes = 0;      // quentes: quadros já feitos com tudo no lugar
+  // az: de que lado a câmera olha (0 = de frente para o nariz); alto: a altura do olho (m); x, y: o meio do lugar livre da tela (-1 a 1);
+  // lx, ly: metade do tamanho dele; luz: a força das lâmpadas
+  const VISTAS = {
+    casa: { az: 0.6, alto: 1.7, fov: 41, x: 0.07, y: 0.09, lx: 0.68, ly: 0.62, luz: 1 },
+    hangar: { az: 0.68, alto: 1.75, fov: 42, x: -0.34, y: -0.03, lx: 0.6, ly: 0.58, luz: 1 },
+    caixas: { az: -0.5, alto: 1.35, fov: 40, x: -0.02, y: 0.06, lx: 0.24, ly: 0.36, luz: 0.8 },
+    fundo: { az: 0.5, alto: 2.1, fov: 42, x: 0.0, y: -0.05, lx: 0.7, ly: 0.66, luz: 0.4 },
+    // a história: o comandante fica à esquerda; na última cena, a luz sobe e o primeiro caça aparece inteiro
+    historia: { az: 0.98, alto: 1.5, fov: 40, x: 0.42, y: 0.12, lx: 0.62, ly: 0.6, luz: 0.42 },
+    apresenta: { az: 0.46, alto: 1.25, fov: 40, x: 0.42, y: 0.16, lx: 0.56, ly: 0.56, luz: 1.05 },
+  };
+  const LUGAR_CAIXA = [-4.6, 14.4], ESCALA_CAIXA = 0.36, CANTOS_CAIXA = [];
+  for (const x of [-1, 1]) for (const z of [-1, 1]) for (const y of [0, 1.5]) CANTOS_CAIXA.push([LUGAR_CAIXA[0] + x * 1.45, y, LUGAR_CAIXA[1] + z * 1.0]);
+  // a caixa fica no chão, na frente do nariz do caça, numa escala de caixote de verdade
+  const lugarCaixa = new THREE.Group(), giroCaixa = new THREE.Group(), sombraCaixa = sombraRedonda(1, 24, 0.9, 0.012, 2);
+  lugarCaixa.position.set(LUGAR_CAIXA[0], 0, LUGAR_CAIXA[1]);
+  lugarCaixa.scale.setScalar(ESCALA_CAIXA);
+  lugarCaixa.add(sombraCaixa, giroCaixa);
+  giroCaixa.rotation.y = -0.5 - 0.42;
+  // uma mancha escura e macia no chão. meio: até onde ela é cheia (de 0 a 63)
   function sombraRedonda(lado, meio, forca, y, ordem) {
     const c = document.createElement('canvas');
     c.width = c.height = 128;
@@ -529,42 +659,31 @@ globalThis.VOO_HANGAR = (jogo) => {
     m.renderOrder = ordem;
     return m;
   }
-  // o desenho do chão da plataforma: chapas de metal, riscos de marcação e uma faixa de segurança
-  function desenhoDoChao() {
-    const L = LEVE ? 512 : 1024, c = document.createElement('canvas');
-    c.width = c.height = L;
-    const g = c.getContext('2d'), volta = Math.PI * 2;
-    g.scale(L / 512, L / 512);
-    g.fillStyle = '#1a232c';
-    g.fillRect(0, 0, 512, 512);
-    g.translate(256, 256);
-    const anelDe = (r, largura, cor) => { g.strokeStyle = cor; g.lineWidth = largura; g.beginPath(); g.arc(0, 0, r, 0, volta); g.stroke(); };
-    // as chapas, cada uma num tom
-    for (let k = 0; k < 24; k++) for (const [a, b, d] of [[0, 92, 6], [92, 168, 2], [168, 226, 1]]) {
-      if (k % d) continue;
-      g.fillStyle = 'rgba(' + (k * 37 + a) % 3 * 90 + ',' + (120 + (k * 53 + b) % 90) + ',170,' + (0.03 + (k * 29 + a) % 5 * 0.012) + ')';
-      const x = volta / 24;
-      g.beginPath(); g.arc(0, 0, b, k * x, (k + d) * x); g.arc(0, 0, a, (k + d) * x, k * x, true); g.fill();
-      g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 1.6; g.stroke();
-    }
-    // a faixa de segurança e os riscos em volta
-    for (let k = 0; k < 72; k++) {
-      const a = k / 72 * volta;
-      g.fillStyle = k % 2 ? '#0c1116' : '#7d5a1c';
-      g.beginPath(); g.moveTo(Math.cos(a) * 229, Math.sin(a) * 229); g.arc(0, 0, 229, a, a + volta / 72); g.arc(0, 0, 238, a + volta / 72 + 0.03, a + 0.03, true); g.fill();
-    }
-    g.fillStyle = '#5fb7d6';
-    for (let k = 0; k < 72; k++) { g.save(); g.rotate(k / 72 * volta); g.globalAlpha = k % 6 ? 0.3 : 0.85; g.fillRect(k % 6 ? 208 : 200, -0.8, k % 6 ? 8 : 16, k % 6 ? 1.4 : 2.2); g.restore(); }
-    anelDe(196, 1.6, 'rgba(95,183,214,0.55)');
-    anelDe(250, 9, '#0a0f14');
-    const t = new THREE.CanvasTexture(c);
-    t.encoding = THREE.sRGBEncoding;
-    t.anisotropy = 8;
-    return t;
+  const olho = { az: 0.6, alto: 1.7, fov: 41, ax: 0, az0: 0, D: 0, sx: 0, sy: 0 }, distancias = {};      // onde a câmera está agora
+  let giro = 0, solto = 0, puxando = null, alturaExtra = 0, brilhoExtra = 0, luz = 0, acendendo = 9;
+  function fazerCena() {
+    S = VOO_SALA.montar(renderer, { LEVE, BAIXO: jogo.BAIXO });
+    cena = S.cena;
+    cam = S.camera;
+    cena.add(lugarCaixa);
+    const pronta = () => { if (salaPronta) return; salaPronta = true; acendendo = 0; if (exposto) porLuzes(); };
+    S.pronto.then(pronta);
+    setTimeout(pronta, 6000);              // sem internet, a sala entra mesmo sem a luz calculada
+  }
+  // a sombra do caça no chão, a luz da sala que bate nele e o sol que entra pela porta: feitos uma vez a cada troca
+  let temAmbiente = false;
+  function porLuzes() {
+    if (!salaPronta || !exposto) return;
+    if (!temAmbiente) { S.ambiente(); temAmbiente = true; }
+    S.assarSombra(exposto.vulto);
+    S.u.sombra.value = 1;
+    S.u.faixaZ.value = exposto.comprimento * 0.36;
+    S.sol.shadow.needsUpdate = true;
+    renderer.shadowMap.needsUpdate = true;
   }
 
   // ----- o caça em exposição
-  // Pede o modelo e o põe na plataforma quando chegar (o que estava lá fica até o novo entrar).
+  // Pede o modelo e o põe no hangar quando chegar (o que estava lá fica até o novo entrar).
   function mostrarCaca(id) {
     if (!existe(id)) return;
     if (exposto && exposto.id === id) { pedido = null; $('hg-espera').hidden = true; pintarExposto(pinturaDe(id)); return; }
@@ -586,41 +705,101 @@ globalThis.VOO_HANGAR = (jogo) => {
     });
   }
   const pinturaDe = (id) => (perfil.cacas[id] ? perfil.cacas[id].pintura : 'original');
+  // uma cópia do caça com tintas só dela (as do jogo não mudam), que recebe e faz sombra
+  function copiar(base) {
+    const m = base.clone();
+    m.traverse((o) => {
+      if (!o.isMesh) return;
+      const vidro = o.material.name === 'glass' || /canopi|viseira/.test(o.material.name);
+      o.material = o.material.clone();
+      o.material.envMapIntensity = vidro ? 1.5 : 0.95;
+      if (o.material.map) o.material.map.anisotropy = 8;
+      o.material.userData.hangar = true;
+      if (!vidro) { o.material.onBeforeCompile = semClarao; o.material.customProgramCacheKey = () => 'hangar'; }
+      o.castShadow = o.receiveShadow = !vidro;
+      o.userData = {};
+    });
+    return m;
+  }
+  // o sol rasante da porta estourava num clarão branco nas caudas: aqui o brilho dele tem limite
+  // os mísseis são brancos e estouravam na luz do pôr do sol: aqui recebem só uma parte dela
+  function armasDoHangar() {
+    const m = VOO_ARMAS.material(), antes = m.onBeforeCompile;
+    m.onBeforeCompile = (s) => { antes(s); s.fragmentShader = s.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directDiffuse *= 0.42; reflectedLight.directSpecular = min(reflectedLight.directSpecular * 0.4, vec3(0.2));'); };
+    m.customProgramCacheKey = () => 'armas no hangar';
+    return m;
+  }
+  const semClarao = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(0.42));'); };
+  function soltarCopia(m) { soltarPintura(m); m.traverse((o) => { if (o.isMesh) (o.userData.tintaDe || o.material).dispose(); }); }
+  let tintaArmas = null;
   function expor(c) {
     if (!cena) fazerCena();
-    if (exposto) { giro.remove(exposto.grupo); reflexo.remove(exposto.espelho); soltarPintura(exposto.modelo); exposto.copia.traverse((o) => { if (o.isMesh) o.material.dispose(); }); }
-    const grupo = new THREE.Group(), modelo = c.base.clone(), espelho = new THREE.Group(), copia = c.base.clone();
+    const troca = !!exposto;
+    if (exposto) { cena.remove(exposto.grupo); soltarCopia(exposto.modelo); for (const g of exposto.nossos) g.dispose(); }
+    const grupo = new THREE.Group(), vulto = new THREE.Group(), modelo = copiar(c.base), trem = VOO_TREM.montar(c.id), enfeites = VOO_TREM.enfeites(c.id), nossos = [];
+    for (const g of [grupo, vulto]) { g.rotation.y = Math.PI; g.position.y = trem ? trem.altura : 3; }
     grupo.add(modelo);
-    espelho.add(copia);
-    // a altura: a barriga fica a uns 2 m do chão; o suporte vai até ela
-    const barriga = alturaDaBarriga(c), alto = 2.35 - barriga;
-    for (const g of [grupo, espelho]) { g.position.y = alto; g.rotation.set(0.06, 0, -0.1); }
-    giro.add(grupo);
-    reflexo.add(espelho);
-    suporte.userData.coluna.scale.y = suporte.userData.fio.scale.y = 2.35 - 0.4;
-    suporte.userData.coluna.position.y = suporte.userData.fio.position.y = 0.45;
-    exposto = { id: c.id, caca: c, grupo, modelo, espelho, copia, entrada: reduzir ? 0 : 1, comprimento: Math.max(c.config.comprimento, c.envergadura * 1.05) };
-    sombra.scale.set(c.envergadura * 0.95, 1, c.config.comprimento * 0.95);
+    // o vulto é o que faz a sombra no chão: a versão simples do caça, com o trem de pouso e os cones
+    vulto.add(c.longe.clone());
+    if (trem) {
+      grupo.add(trem.grupo, enfeites);
+      vulto.add(trem.grupo.clone(), enfeites.clone());
+      for (const g of [trem.grupo, enfeites]) g.traverse((o) => { if (o.isMesh) nossos.push(o.geometry); });
+    }
+    // os mísseis que ele leva, pendurados embaixo da asa (a forma é a mesma do voo: não pode ser apagada junto com o resto)
+    const leva = jogo.base().missilQtd + E.forcaDe(perfil, c.id, P).misseis;
+    for (const g of [grupo, vulto]) { const a = VOO_ARMAS.pendurar(c.id, leva, tintaArmas || (tintaArmas = armasDoHangar())); a.castShadow = a.receiveShadow = true; a.userData.mostrar(leva); g.add(a); }
+    cena.add(grupo);
+    grupo.updateMatrixWorld(true);
+    exposto = { id: c.id, caca: c, grupo, vulto, modelo, trem, nossos, comprimento: c.config.comprimento, pontos: extremos(c, grupo.position.y), detalhado: false };
+    if (troca && !reduzir) acendendo = 0;
     pintarExposto(pinturaDe(c.id));
+    porLuzes();
+    detalhar(c.id);
   }
-  // o ponto mais baixo do corpo perto do meio do avião, onde o suporte encosta
-  function alturaDaBarriga(c) {
-    if (c.barriga !== undefined) return c.barriga;
-    const v = new THREE.Vector3();
-    let y = 1e9;
-    c.base.updateMatrixWorld(true);
-    c.base.traverse((o) => {
-      if (!o.isMesh) return;
-      const p = o.geometry.attributes.position;
-      for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k).applyMatrix4(o.matrixWorld); if (Math.abs(v.x) < 0.45 && Math.abs(v.z - 0.4) < 0.9 && v.y < y) y = v.y; }
+  // os pontos mais de fora do caça já parado no hangar: com eles a câmera sabe de que distância ele cabe na tela
+  function extremos(c, altura) {
+    if (!c.extremos) {
+      const v = new THREE.Vector3(), m = {};
+      c.longe.updateMatrixWorld(true);
+      c.longe.traverse((o) => {
+        if (!o.isMesh) return;
+        const p = o.geometry.attributes.position;
+        for (let k = 0; k < p.count; k++) {
+          v.fromBufferAttribute(p, k).applyMatrix4(o.matrixWorld);
+          for (const [n, f] of [['a', v.z], ['b', -v.z], ['c', v.x], ['d', -v.x], ['e', v.y]]) if (!m[n] || f > m[n][3]) m[n] = [v.x, v.y, v.z, f];
+        }
+      });
+      c.extremos = Object.values(m);
+    }
+    return c.extremos.map(([x, y, z]) => [-x, y + altura, -z]).concat([[1.2, 0, 4], [-1.2, 0, -2]]);
+  }
+  // No hangar o caça é visto de perto: a versão com mais detalhes chega logo depois da que voa e entra no lugar dela
+  const detalhes = {}, vistosDetalhes = [];
+  function detalhar(id) {
+    if (jogo.BAIXO || !jogo.carregarDetalhe) return;
+    (detalhes[id] || (detalhes[id] = jogo.carregarDetalhe(id).catch(() => { delete detalhes[id]; return null; }))).then((base) => {
+      if (!base || !exposto || exposto.id !== id || exposto.detalhado) return;
+      const novo = copiar(base);
+      exposto.grupo.remove(exposto.modelo);
+      soltarCopia(exposto.modelo);
+      exposto.modelo = novo;
+      exposto.detalhado = true;
+      exposto.grupo.add(novo);
+      pintarExposto(provando && tela === 'hangar' ? provando : pinturaDe(id));
+      S.sol.shadow.needsUpdate = true;
+      renderer.shadowMap.needsUpdate = true;
+      // só os últimos vistos ficam na memória
+      if (vistosDetalhes.includes(id)) vistosDetalhes.splice(vistosDetalhes.indexOf(id), 1);
+      vistosDetalhes.push(id);
+      while (vistosDetalhes.length > (LEVE ? 2 : 4)) {
+        const sai = vistosDetalhes.shift();
+        detalhes[sai].then((b) => b && b.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const k in o.material) if (o.material[k] && o.material[k].isTexture) o.material[k].dispose(); o.material.dispose(); }));
+        delete detalhes[sai];
+      }
     });
-    return c.barriga = y < 1e8 ? y : -1;
   }
-  function pintarExposto(id) {
-    if (!exposto) return;
-    pintar(exposto.modelo, id, exposto.caca);
-    espelhar(exposto.copia, id, exposto.caca);
-  }
+  function pintarExposto(id) { if (exposto) pintar(exposto.modelo, id, exposto.caca); }
   function brilhar(quanto) { brilhoExtra = Math.max(brilhoExtra, quanto); }
 
   // ---------- as pinturas ----------
@@ -687,43 +866,6 @@ globalThis.VOO_HANGAR = (jogo) => {
       }
       return mix(pntC[0], pntC[1], smoothstep(0.42, 0.62, pntM(p * pntQ.x + 11.0)));
     }`;
-  // O caça refletido na plataforma: um programa simples para todas as partes, com a tinta em cima da cor do modelo. O que cairia fora da
-  // plataforma (o ponto dela para onde o olho está mirando) não é desenhado.
-  function espelhar(raiz, id, c) {
-    const t = TINTAS[id];
-    raiz.updateMatrixWorld(true);
-    matriz.copy(raiz.matrixWorld).invert().premultiply(raiz.matrix);
-    raiz.traverse((o) => {
-      if (!o.isMesh) return;
-      const u = o.userData, original = u.tintaDe || o.material, m = original.map;
-      if (o.material !== original) o.material.dispose();
-      u.tintaDe = original;
-      o.visible = !original.transparent;
-      if (m) m.updateMatrix();
-      o.material = new THREE.ShaderMaterial({
-        uniforms: {
-          mapa: { value: m || null }, mapaT: { value: m ? m.matrix : new THREE.Matrix3() }, cor: { value: new THREE.Vector4(original.color.r, original.color.g, original.color.b, m ? 1 : 0) }, tinta: { value: t && !NAO_PINTA.test(original.name) ? 1 : 0 },
-          pntC: { value: (t || TINTAS.areia).cores.map((x) => new THREE.Color(x).convertSRGBToLinear()) }, pntQ: { value: t ? new THREE.Vector4(t.tamanho, t.modo, t.metal, t.aspero) : new THREE.Vector4() },
-          pntOnde: { value: new THREE.Vector4(...c.config.cabine, luzMedia(original)) }, pntMeio: { value: new THREE.Vector2(c.envergadura / 2, c.config.comprimento / 2) }, pntT: { value: matriz.clone().multiply(o.matrixWorld) },
-        },
-        vertexShader: 'uniform mat4 pntT; uniform mat3 mapaT; varying vec3 vPnt; varying float vPntN; varying vec3 vMundo; varying vec3 vN; varying vec2 vUv; void main() { vUv = (mapaT * vec3(uv, 1.0)).xy; vPnt = (pntT * vec4(position, 1.0)).xyz; vPntN = normalize((pntT * vec4(normal, 0.0)).xyz).y; vN = (modelMatrix * vec4(normal, 0.0)).xyz; vec4 p = modelMatrix * vec4(position, 1.0); vMundo = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
-        fragmentShader: GLSL_TINTA + `
-          uniform sampler2D mapa; uniform vec4 cor; uniform float tinta; varying vec3 vMundo; varying vec3 vN; varying vec2 vUv;
-          void main() {
-            vec2 q = cameraPosition.xz + (vMundo.xz - cameraPosition.xz) * (cameraPosition.y - 0.36) / (cameraPosition.y - vMundo.y);
-            if (dot(q, q) > 40.0) discard;
-            vec3 c = cor.rgb;
-            if (cor.w > 0.5) c *= texture2D(mapa, vUv).rgb;
-            if (tinta > 0.5) { float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(c, pntCor(vPnt) * clamp(l / pntOnde.w, 0.55, 1.3) * 0.7, smoothstep(0.012, 0.05, l)); }
-            vec3 n = normalize(vN);
-            // a barriga recebe a luz do chão; os lados, a da porta (laranja) e a do teto (azulada)
-            c *= vec3(0.34, 0.4, 0.46) + vec3(1.5, 0.75, 0.3) * max(0.0, -n.z) * 0.8 + vec3(0.7, 0.8, 0.9) * max(0.0, dot(n, vec3(-0.4, -0.65, 0.6)));
-            gl_FragColor = vec4(c * 1.5 * exp(vMundo.y * 0.12), 1.0);
-            #include <encodings_fragment>
-          }`,
-      });
-    });
-  }
   const NAO_PINTA = /glass|vidro|canopi|viseira|piloto|paineis|screen|interior/i;
   const mediaDaTinta = new WeakMap(), matriz = new THREE.Matrix4();
   // a luz média da tinta original: a cor nova é clareada ou escurecida em volta dela
@@ -764,12 +906,20 @@ globalThis.VOO_HANGAR = (jogo) => {
         pntC: { value: t.cores.map((x) => new THREE.Color(x).convertSRGBToLinear()) }, pntQ: { value: new THREE.Vector4(t.tamanho, t.modo, t.metal, t.aspero) },
         pntOnde: { value: new THREE.Vector4(...c.config.cabine, luzMedia(original)) }, pntMeio: { value: new THREE.Vector2(c.envergadura / 2, c.config.comprimento / 2) }, pntT: { value: matriz.clone().multiply(o.matrixWorld) },
       };
+      // nos caças da 12.0 a transparência da imagem diz o que é tinta (0,25 ou mais) e quanto ela é clara ou escura ali; o resto fica como é
+      const marcado = original.name === 'pintura12';
       m.userData = Object.assign({}, original.userData);
+      const noHangar = original.userData.hangar;
       m.onBeforeCompile = (s) => {
+        if (noHangar) semClarao(s);
         Object.assign(s.uniforms, uni);
         s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 pntT;\nvarying vec3 vPnt;\nvarying float vPntN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPnt = (pntT * vec4(position, 1.0)).xyz;\nvPntN = normalize((pntT * vec4(objectNormal, 0.0)).xyz).y;');
         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + GLSL_TINTA)
-          .replace('#include <color_fragment>', `#include <color_fragment>
+          .replace('#include <color_fragment>', marcado ? `#include <color_fragment>
+            {
+              pntK = smoothstep(0.12, 0.2, diffuseColor.a);
+              diffuseColor.rgb = mix(diffuseColor.rgb, pntCor(vPnt) * clamp((diffuseColor.a - 0.25) / 0.6, 0.0, 1.25) * mix(0.72, 1.0, pntQ.z), pntK);
+            }` : `#include <color_fragment>
             {
               float l = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
               pntK = smoothstep(0.012, 0.05, l) * smoothstep(0.85, 1.1, length((vPnt - pntOnde.xyz) / vec3(0.6, 0.95, 2.2)));
@@ -778,7 +928,7 @@ globalThis.VOO_HANGAR = (jogo) => {
           .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, pntQ.w, pntK * 0.85);')
           .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, pntQ.z, pntK);');
       };
-      m.customProgramCacheKey = () => 'voo-tinta';
+      m.customProgramCacheKey = () => (marcado ? 'voo-tinta-12' : 'voo-tinta') + (noHangar ? '-h' : '');
       o.material = m;
     });
     for (const m of velhos) m.dispose();
@@ -872,37 +1022,28 @@ globalThis.VOO_HANGAR = (jogo) => {
     grupo.add(raio);
     return { tipo, grupo, tampa, boca, raio, corBoca: brilho.color.clone() };
   }
-  // O paraquedas que traz a caixa: gomos na cor dela e brancos, e as cordas até as quinas. Ao tocar no chão ele murcha para trás e some.
-  let paraquedas = null;
-  const ALTO_PANO = 6.6;
-  function fazerParaquedas() {
-    const g = new THREE.SphereGeometry(4.7, 48, 7, 0, Math.PI * 2, 0, Math.PI * 0.42).toNonIndexed(), p = g.attributes.position;
-    // a barra de cada gomo sobe entre uma corda e outra
-    for (let k = 0; k < p.count; k++) { const a = Math.atan2(p.getZ(k), p.getX(k)), beira = 1 - clamp((p.getY(k) - 1.17) / 3.5, 0, 1); p.setY(k, p.getY(k) + 0.42 * beira ** 3 * Math.abs(Math.sin(a * 6))); }
-    g.computeVertexNormals();
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(p.count * 3), 3));
-    const pano = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.8, metalness: 0, transparent: true, envMapIntensity: 1.2 }));
+  // O guincho do teto que traz a caixa: o gancho amarelo, o cabo e as quatro correntes até as quinas. Quando ela encosta no chão, ele solta e sobe.
+  let guincho = null;
+  const ALTO_GANCHO = 7.4;
+  function fazerGuincho() {
+    guincho = new THREE.Group();
+    const amarelo = new THREE.MeshStandardMaterial({ color: 0xc98a12, metalness: 0.2, roughness: 0.5 }), aco = new THREE.MeshStandardMaterial({ color: 0x39424b, metalness: 0.9, roughness: 0.4 });
+    const peca = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); guincho.add(o); return o; };
+    peca(new THREE.BoxGeometry(1.7, 1.5, 1.0), amarelo, 0, 1.2, 0);
+    peca(new THREE.CylinderGeometry(0.55, 0.55, 1.16, 18).rotateX(Math.PI / 2), aco, 0, 1.45, 0);
+    peca(new THREE.TorusGeometry(0.46, 0.15, 8, 18, Math.PI * 1.5).rotateZ(Math.PI * 0.75), aco, 0, 0.05, 0);
+    for (const x of [-0.45, 0.45]) peca(new THREE.CylinderGeometry(0.05, 0.05, 40, 6).translate(0, 20, 0), aco, x, 1.9, 0);
     const l = [];
-    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6, x = Math.cos(a) * 4.55, z = Math.sin(a) * 4.55; l.push(x, 1.17, z, Math.sign(x || 1) * 3, 3.7 - ALTO_PANO, Math.sign(z || 1) * 1.8); }
-    const cordas = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(l, 3)), new THREE.LineBasicMaterial({ color: 0xc9d4dc, transparent: true }));
-    paraquedas = new THREE.Group();
-    paraquedas.add(pano, cordas);
-    paraquedas.userData = { pano, cordas };
-    paraquedas.visible = false;
-    giroCaixa.add(paraquedas);
-  }
-  function abrirParaquedas(tipo) {
-    if (!paraquedas) fazerParaquedas();
-    const { pano } = paraquedas.userData, p = pano.geometry.attributes.position, c = pano.geometry.attributes.color, cor = new THREE.Color(COR_CAIXA[tipo][1]).convertSRGBToLinear();
-    for (let k = 0; k < p.count; k += 3) {
-      const a = Math.atan2(p.getZ(k) + p.getZ(k + 1) + p.getZ(k + 2), p.getX(k) + p.getX(k + 1) + p.getX(k + 2)), claro = Math.floor((a + Math.PI) / (Math.PI / 6)) % 2;
-      for (let q = 0; q < 3; q++) if (claro) c.setXYZ(k + q, 0.8, 0.84, 0.87); else c.setXYZ(k + q, cor.r, cor.g, cor.b);
-    }
-    c.needsUpdate = true;
+    for (const x of [-1, 1]) for (const z of [-1, 1]) l.push(0, -0.2, 0, x * 3.1, 3.7 - ALTO_GANCHO, z * 1.9);
+    const correntes = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(l, 3)), new THREE.LineBasicMaterial({ color: 0x9aa6b0, transparent: true }));
+    guincho.add(correntes);
+    guincho.userData.correntes = correntes;
+    guincho.visible = false;
+    giroCaixa.add(guincho);
   }
   function chegarCaixa(b) {
     b.entrada = b.pouso = reduzir ? 0 : 1;
-    if (!reduzir) abrirParaquedas(b.tipo); else if (paraquedas) paraquedas.visible = false;
+    if (!guincho) fazerGuincho();
   }
   const baus = {};
   let abertura = null, faiscas = null;
@@ -914,9 +1055,6 @@ globalThis.VOO_HANGAR = (jogo) => {
     chegarCaixa(bau);
     giroCaixa.add(bau.grupo);
   }
-  const giroCaixa = new THREE.Group(), sombraCaixa = sombraRedonda(1, 24, 0.9, 0.01, 2);
-  giroCaixa.position.y = 0.36;
-  giroCaixa.add(sombraCaixa);
   function abrirBau(pronto) {
     abertura = { t: 0, pronto };
     if (reduzir) { abertura.t = 1.05; }
@@ -948,22 +1086,19 @@ globalThis.VOO_HANGAR = (jogo) => {
   function moverBau(dt, tempo) {
     if (!bau) return;
     const b = bau, antesDoChao = b.entrada;
-    b.entrada = Math.max(0, b.entrada - dt * 1.15);
-    b.grupo.position.y = b.entrada * 7.5;
+    b.entrada = Math.max(0, b.entrada - dt * 0.95);
+    b.grupo.position.y = b.entrada ** 1.5 * 15;
     sombraCaixa.scale.set(10.5 + b.entrada * 4, 1, 7.6 + b.entrada * 4);
     sombraCaixa.material.opacity = 1 - 0.75 * b.entrada;
-    b.grupo.rotation.z = Math.sin(tempo * 2.3) * 0.06 * b.entrada;
+    b.grupo.rotation.z = Math.sin(tempo * 2.3) * 0.04 * b.entrada;
     if (antesDoChao > 0 && !b.entrada) { jogo.bipe(74, 0.13, 0.12); jogo.bipe(52, 0.16, 0.1, 0.03); jogo.vibrar(25, 0.3); }
-    if (paraquedas) {
-      const q = paraquedas, { pano, cordas } = q.userData;
-      if (!b.entrada) b.pouso = Math.max(0, b.pouso - dt * 1.7);
-      q.visible = b.pouso > 0;
-      const m = 1 - b.pouso, cai = m * m;                  // murchando: 0 inteiro, 1 no chão
-      q.position.set(0, b.grupo.position.y + ALTO_PANO - cai * 5.4, -cai * 7);
-      q.rotation.set(-cai * 0.7, 0, b.grupo.rotation.z);
-      q.scale.set(1 + m * 0.12, 1 - m * 0.72, 1 + m * 0.12);
-      pano.material.opacity = Math.min(1, b.pouso * 1.6);
-      cordas.material.opacity = Math.max(0, 1 - m * 3);
+    if (guincho) {                                         // desce com a caixa; quando ela encosta, solta as correntes e sobe
+      if (!b.entrada) b.pouso = Math.max(0, b.pouso - dt * 1.3);
+      const m = 1 - b.pouso, sobe = m * m;
+      guincho.visible = b.pouso > 0;
+      guincho.position.set(0, b.grupo.position.y + ALTO_GANCHO + sobe * 24, 0);
+      guincho.rotation.z = b.grupo.rotation.z;
+      guincho.userData.correntes.material.opacity = Math.max(0, 1 - m * 5);
     }
     if (abertura && b.entrada > 0) return;                 // só abre depois de chegar ao chão
     if (!abertura) { b.boca.material.color.copy(b.corBoca).multiplyScalar(0.75 + 0.25 * Math.sin(tempo * 2.4)); return; }
@@ -990,51 +1125,54 @@ globalThis.VOO_HANGAR = (jogo) => {
   }
 
   // ---------- cada quadro ----------
-  function quadro(dt, tempo) {
-    if (!cena) { fazerCena(); if (!pedido && !exposto) mostrarCaca(emUso()); }
-    if (!giroCaixa.parent) cena.add(giroCaixa);
-    const comCaixa = vista === 'caixas', V = VISTAS[vista], k = reduzir ? 1 : 1 - Math.exp(-dt * 6);
-    const comp = comCaixa ? 13 : exposto ? 6.5 + exposto.comprimento * 0.62 : 15;
-    for (const q of ['x', 'y', 'd', 'a']) agora[q] += (V[q] - agora[q]) * k;
-    agora.comp += (comp - agora.comp) * k;
-    agora.luz += ((vista === 'fundo' ? 0.5 : 1) - agora.luz) * k;
-    brilhoExtra = Math.max(0, brilhoExtra - dt * 1.8);
-    // o giro: solto, balança devagar para os dois lados; com o dedo, vai com ele e ainda corre um pouco depois
-    if (!puxando) { rumo += (solto + (reduzir ? 0 : 0.15 * Math.cos(tempo * 0.42))) * dt; solto -= solto * Math.min(1, dt * 1.7); }
-    const mostra = vista !== 'fundo';
-    giro.visible = mostra && !comCaixa && !!exposto;
-    palco.visible = mostra;
-    giroCaixa.visible = comCaixa;
-    if (exposto) {
-      exposto.entrada = Math.max(0, exposto.entrada - dt * 1.9);
-      const e = exposto.entrada ** 3;
-      giro.rotation.y = rumo - e * 1.1;
-      giro.position.y = e * 0.9;
-    }
-    giroCaixa.rotation.y = comCaixa ? -0.42 + Math.sin(tempo * 0.5) * 0.12 + (rumo + 0.62) * 0 : 0;
-    if (comCaixa) moverBau(dt, tempo);
-    // a câmera olha reto; quem se move é o quadro dela, para o ponto de fuga cair no lugar certo da tela
-    const W = window.innerWidth, H = window.innerHeight, forma = W / H, dist = agora.comp * agora.d * Math.max(1, 1.45 / forma);
-    cam.aspect = forma;
-    cam.position.set(0, agora.a + alturaExtra, dist);
-    cam.updateProjectionMatrix();
-    cam.projectionMatrix.elements[8] = -agora.x;
-    cam.projectionMatrix.elements[9] = -agora.y;
-    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    // a foto cobre a tela inteira, com o ponto de fuga dela no mesmo lugar
-    const a = forma > FORMA_FOTO ? 0.5 : 0.5 * forma / FORMA_FOTO, b = forma > FORMA_FOTO ? 0.5 * FORMA_FOTO / forma : 0.5, [u, v] = FOCO_FOTO;
-    const zoom = Math.max(a * (1 + agora.x) / u, a * (1 - agora.x) / (1 - u), b * (1 + agora.y) / v, b * (1 - agora.y) / (1 - v), 1) * 1.004;
-    fundo.foco.value.set(agora.x, agora.y, u, v);
-    fundo.passo.value.set(a / zoom, b / zoom);
-    if (fundo.mapa.value) fundo.luz.value = agora.luz * (1 + brilhoExtra * 0.25);
-    const luz = agora.luz * (1 + brilhoExtra * 0.5);
-    luzes.frente.intensity = 1.55 * luz;
-    luzes.porta.intensity = 2.4 * luz;
-    luzes.lado.intensity = 0.7 * luz;
-    anel.material.color.setRGB(0.55, 1.75, 2.3).multiplyScalar((0.8 + 0.2 * Math.sin(tempo * 1.7)) * (1 + brilhoExtra));
-    if (exposto && fundo.mapa.value) quentes++;
+  // as lâmpadas acendem com o caça que acabou de entrar: piscam uma vez e firmam
+  const ACENDE = [[0, 0.04], [0.16, 0.05], [0.2, 0.55], [0.27, 0.12], [0.36, 0.7], [0.42, 0.45], [0.7, 1]];
+  function forcaDaLuz() {
+    if (!salaPronta || !exposto) return 0.03;
+    if (acendendo > 0.7 || reduzir) return 1;
+    let k = 1;
+    while (k < ACENDE.length - 1 && ACENDE[k][0] < acendendo) k++;
+    const [t0, a] = ACENDE[k - 1], [t1, b] = ACENDE[k];
+    return a + (b - a) * clamp((acendendo - t0) / (t1 - t0), 0, 1);
   }
-  // o dedo (ou o mouse) no espaço vazio da tela gira o caça
+  let luzPosta = -1;
+  function quadro(dt, tempo) {
+    if (!S) fazerCena();
+    if (!pedido && !exposto) mostrarCaca(emUso());
+    const comCaixa = vista === 'caixas', V = VISTAS[vista], k = reduzir ? 1 : 1 - Math.exp(-dt * 6), W = window.innerWidth, H = window.innerHeight, forma = W / H;
+    acendendo += dt;
+    brilhoExtra = Math.max(0, brilhoExtra - dt * 1.8);
+    luz += (V.luz - luz) * k;
+    const quer = luz * forcaDaLuz() * (1 + brilhoExtra * 0.3);
+    if (Math.abs(quer - luzPosta) > 0.002) S.acender(luzPosta = quer);
+    // a câmera anda sozinha, bem devagar, para um lado e para o outro; com o dedo vai com ele e ainda corre um pouco depois
+    if (!puxando) { giro += solto * dt; solto -= solto * Math.min(1, dt * 2.2); }
+    const balanca = reduzir ? 0 : Math.sin(tempo * 0.21) * (comCaixa ? 0.05 : 0.09);
+    const pontos = comCaixa ? CANTOS_CAIXA : exposto ? exposto.pontos : [[0, 0, 7], [0, 4, -7], [5, 2, 0], [-5, 2, 0]], alvo = comCaixa ? LUGAR_CAIXA : [0, 0];
+    // a distância é sempre a da vista de frente, para o caça não crescer e encolher quando a câmera dá a volta
+    const nome = vista + '|' + (comCaixa ? '' : exposto ? exposto.id : '') + '|' + forma.toFixed(3), base = { fov: V.fov, forma, alvo, x: V.x, y: V.y, lx: V.lx, ly: V.ly, pontos, perto: comCaixa ? 3 : 7, longe: 26 };
+    const D = distancias[nome] || (distancias[nome] = S.medir({ ...base, az: V.az, alto: V.alto }).D);
+    const az = V.az + (comCaixa ? 0 : giro) + balanca, alto = clamp(V.alto + (comCaixa ? 0 : alturaExtra), 0.7, 7), m = S.medir({ ...base, az, alto, D }), pula = !olho.D ? 1 : k;
+    // (a volta mais curta até o lado certo, quando a tela muda)
+    const falta = az - olho.az, volta = falta - Math.round(falta / (2 * Math.PI)) * 2 * Math.PI;
+    olho.az += puxando || Math.abs(solto) > 0.02 ? falta : volta * pula;
+    olho.alto += (alto - olho.alto) * pula;
+    olho.fov += (V.fov - olho.fov) * pula;
+    olho.ax += (alvo[0] - olho.ax) * pula;
+    olho.az0 += (alvo[1] - olho.az0) * pula;
+    olho.D += (m.D - olho.D) * pula;
+    olho.sx += (m.sx - olho.sx) * pula;
+    olho.sy += (m.sy - olho.sy) * pula;
+    lugarCaixa.visible = comCaixa;
+    if (comCaixa) moverBau(dt, tempo);
+    S.por({ az: olho.az, alto: olho.alto, fov: olho.fov, forma, alvo: [olho.ax, olho.az0], D: olho.D, sx: olho.sx, sy: olho.sy });
+    const p = jogo.pontos();
+    S.tamanho.set(Math.floor(W * p), Math.floor(H * p));
+    S.u.tempo.value = tempo % 1000;
+    S.refletir();
+    if (exposto && salaPronta) quentes++;
+  }
+  // o dedo no espaço vazio da tela dá a volta no caça
   for (const id of ['menu', 'hangar']) {
     const t = $(id);
     t.addEventListener('pointerdown', (e) => {
@@ -1046,10 +1184,10 @@ globalThis.VOO_HANGAR = (jogo) => {
     t.addEventListener('pointermove', (e) => {
       if (!puxando || puxando.id !== e.pointerId) return;
       const dx = e.clientX - puxando.x, dy = e.clientY - puxando.y, agoraMs = performance.now(), dt = Math.max(8, agoraMs - puxando.t);
-      const g = dx / Math.max(320, window.innerWidth) * 5.2;
-      rumo += g;
-      solto = clamp(solto * 0.6 + g / dt * 1000 * 0.4, -5, 5);
-      alturaExtra = clamp(alturaExtra + dy * 0.012, -1.5, 3.6);
+      const g = -dx / Math.max(320, window.innerWidth) * 4.2;
+      giro += g;
+      solto = clamp(solto * 0.6 + g / dt * 1000 * 0.4, -4, 4);
+      alturaExtra = clamp(alturaExtra + dy * 0.014, -1.0, 4.6);
       Object.assign(puxando, { x: e.clientX, y: e.clientY, t: agoraMs });
     });
     const larga = (e) => { if (puxando && puxando.id === e.pointerId) puxando = null; };
@@ -1065,8 +1203,8 @@ globalThis.VOO_HANGAR = (jogo) => {
 
   // ---------- os caças que são dele, nas outras telas (Preparar voo, Jogar online e a sala) ----------
   function meusCacas(comHangar) {
-    return LISTA.filter((id) => perfil.cacas[id]).map((id) => '<button class="caca" type="button" data-caca="' + id + '" aria-pressed="' + (id === jogo.cacaEscolhido()) + '"><img src="' + fotoCaca(id) + '" alt=""><span>' + E.FICHAS[id].curto + '</span></button>').join('')
-      + (comHangar ? '<button class="caca ir-hangar" type="button" data-tela="hangar">' + ic('hangar') + '<span>Hangar</span><small>' + (LISTA.length > LISTA.filter((id) => perfil.cacas[id]).length ? 'conquiste os outros' : 'todos são seus') + '</small></button>' : '');
+    return LISTA.filter((id) => perfil.cacas[id]).map((id) => '<button class="caca" type="button" data-caca="' + id + '" aria-pressed="' + (id === jogo.cacaEscolhido()) + '"><img src="' + fotoCaca(id) + '" alt=""><span>' + E.FICHAS[id].curto + '</span>' + (comHangar ? '<small>Poder <b>' + fmt(E.poderDe(perfil, id, P)) + '</b><br>Míssil trava a <b>' + km(E.forcaDe(perfil, id, P).trava) + '</b></small>' : '') + '</button>').join('')
+      + (comHangar ? '<button class="caca ir-hangar" type="button" data-tela="hangar">' + ic('hangar') + '<span>Hangar</span><small>' + (LISTA.length > LISTA.filter((id) => perfil.cacas[id]).length ? 'Conquiste os outros' : 'Todos são seus') + '</small></button>' : '');
   }
   const minhasEtiquetas = () => LISTA.filter((id) => perfil.cacas[id]).map((id) => '<button type="button" data-valor="' + id + '" aria-pressed="' + (id === jogo.cacaEscolhido()) + '">' + E.FICHAS[id].curto + '</button>').join('');
 
@@ -1080,12 +1218,14 @@ globalThis.VOO_HANGAR = (jogo) => {
     // atrás da capa o hangar é desenhado só uns poucos quadros, para já entrar pronto na tela inicial
     aquecendo: () => quentes < 4,
     // alguma coisa se mexe depressa na tela (o dedo girando o caça, o caça chegando, a caixa caindo ou abrindo): pede quadros em dobro
-    mexendo: () => !!puxando || Math.abs(solto) > 0.25 || (vista === 'caixas' ? !!bau && (bau.pouso > 0 || !!abertura) : !!exposto && exposto.entrada > 0),
-    espera(texto) { const e = $('hg-espera'); e.className = 'hg-espera'; e.textContent = texto || ''; e.hidden = !texto; },
-    abriu, quadro, mudou, pintar, exposto: () => (exposto ? exposto.id : null), pagar, mostrarPremio, comecouPartida, anotarPartida, sobrou, meusCacas, minhasEtiquetas, verCaca, trocarNome,
+    mexendo: () => !!puxando || Math.abs(solto) > 0.15 || acendendo < 0.8 || (vista === 'caixas' && !!bau && (bau.pouso > 0 || !!abertura)),
+    // outra vista do caça, sem trocar de tela (as cenas da história)
+    olhar(nome) { if (VISTAS[nome] && vista !== nome) { vista = nome; giro = solto = alturaExtra = 0; } },
+    presentear, estiloFoto, divisa,
+    abriu, quadro, mudou, pintar, exposto: () => (exposto ? exposto.id : null), pagar, mostrarPremio, pularPremio, comecouPartida, anotarPartida, sobrou, meusCacas, minhasEtiquetas, verCaca, irPara, trocarNome,
     tem: (id) => !!perfil.cacas[id],
     pinturaDe,
-    // a força do caça que vai voar. online: só a parte da vantagem que a tabela manda; emprestado: um caça em teste, sem melhorias
+    // a força do caça que vai voar. online: só a parte da vantagem que a tabela manda; emprestado: o F-16D do treino, sem melhorias
     forca(id, online, emprestado) {
       if (!E.ORDEM.includes(id)) return E.IGUAL;
       const f = E.forcaDe(perfil, id, P, emprestado);
@@ -1093,6 +1233,6 @@ globalThis.VOO_HANGAR = (jogo) => {
     },
     nivel: () => nivel().nivel, patente: () => patente().nome,
     // para os testes
-    teste: { E, get rumo() { return rumo; }, get P() { return P; }, get exposto() { return exposto; }, get pedido() { return pedido; }, get paraquedas() { return paraquedas; }, get agora() { return agora; }, virar: (r) => { rumo = r; solto = 0; }, get bau() { return bau; }, VISTAS, TINTAS, provar: (id) => pintarExposto(id), giro: () => giro, tudo: () => ({ suporte, chao, anel, luzes }) },
+teste: { E, get P() { return P; }, get exposto() { return exposto; }, get pedido() { return pedido; }, get guincho() { return guincho; }, get olho() { return olho; }, get sala() { return S; }, get pronta() { return salaPronta; }, virar: (r, a) => { giro = r; solto = 0; alturaExtra = a || 0; }, get bau() { return bau; }, VISTAS, TINTAS, provar: (id) => pintarExposto(id) },
   };
 };

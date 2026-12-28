@@ -8,7 +8,7 @@
 // Quem abre a pausa continua movendo o próprio caça, que segue reto. Quem sai do jogo (outro aplicativo, a tela apagada) não consegue: o
 // aparelho para tudo. Ele avisa ("fora", com ar: 1), e o caça continua no ar com o mestre ("auto") até a pessoa voltar ou ser derrubada.
 
-export const PROTOCOLO = 1;                // muda quando a conversa entre o jogo e o servidor muda: quem está com outro número precisa atualizar
+export const PROTOCOLO = 2;                // muda quando a conversa entre o jogo e o servidor muda: quem está com outro número precisa atualizar
 export const REGRAS = {
   maximo: 16,                              // pessoas por sala; deu isso, a sala aberta seguinte é outra
   esperaSozinho: 60,                       // s: na sala aberta, sem ninguém para jogar junto, a partida começa contra o computador
@@ -32,7 +32,7 @@ export const REGRAS = {
 export const ritmoDe = (n) => (n <= 4 ? 100 : n <= 8 ? 120 : n <= 12 ? 140 : 160);
 
 export const TAM_ESTADO = 28;              // bytes de cada caça num pacote (ver "pacotes", no código do jogo)
-const MODOS = ['todos', 'juntos'], CACAS = ['f16', 'f14', 'f18', 'viper'], CENARIOS = ['floresta', 'cidade', 'acores', 'litoral'];
+const MODOS = ['todos', 'juntos'], CACAS = ['f16', 'f5', 'f4', 'viper', 'gripen', 'f18', 'f14', 'rafale', 'typhoon', 'f15', 'su35', 'f22', 'su57'], CENARIOS = ['floresta', 'cidade', 'acores', 'litoral'];
 const CEUS = ['dia', 'amanhecer', 'entardecer', 'noite', 'nublado', 'neblina', 'tempestade'];
 const ARMAS = ['tiro', 'guiado', 'foguete', 'trombada', 'chao', 'agua'];
 const NOMES = ['Falcão', 'Tigre', 'Lobo', 'Raio', 'Cobra', 'Águia', 'Trovão', 'Fantasma', 'Vulcão', 'Tufão', 'Corisco', 'Gavião', 'Pantera', 'Sombra'];

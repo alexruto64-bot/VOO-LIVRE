@@ -3,12 +3,13 @@ MELHOR JOGO DE AVIAO
 
 **Jogar agora:** https://alexruto64-bot.github.io/VOO-LIVRE/
 
-Jogo de avião em 3D para o navegador, no computador (teclado, mouse ou controle de videogame) ou no celular deitado
-(controles na tela). Quatro caças,
-quatro cenários (floresta com serra e rio, uma cidade grande, os Açores com ilhas de verdade e um mar com ilhotas), sete
-céus (do amanhecer à tempestade) e quatro modos: voo livre, sobrevivência (você contra ondas de caças), mata-mata 5 × 5 em equipe
-e seis missões contra alvos no chão e no mar. E dá para jogar online, em salas de até 16 pessoas. Os caças se compram, se melhoram e se pintam com as moedas que cada partida paga. Abre numa capa, como um jogo de console, com um hangar em 3D, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
-sem internet.
+Jogo de avião em 3D para o celular deitado (controles na tela). Treze caças, quatro cenários (floresta com serra e rio, uma cidade
+grande, os Açores com ilhas de verdade e um mar com ilhotas), sete céus (do amanhecer à tempestade) e quatro modos: voo livre,
+sobrevivência (você contra ondas de caças), mata-mata 5 × 5 em equipe e seis missões contra alvos no chão e no mar. E dá para jogar
+online, em salas de até 16 pessoas. Quem entra pela primeira vez conhece o comandante Duarte, a base e o esquadrão, e aprende a voar
+num treino de verdade. Os caças se compram, se melhoram e se pintam com as moedas que cada partida paga. Abre numa capa, como um jogo
+de console, com um hangar em 3D, configurações de gráficos e de som e música de fundo. Dá para instalar como aplicativo e jogar sem
+internet.
 
 ## Menu e configurações
 
@@ -18,7 +19,7 @@ em `texturas/capa_cidade.jpg` (`capa_cidade_peq.jpg` em telas pequenas). Foi ger
 o céu foi esquentado depois. Um toque ou uma tecla leva à tela inicial, o hangar (veja a parte dele, abaixo). Na tela Jogar
 aparecem o caça e o cenário escolhidos, com a câmera passeando em volta dele:
 
-- **Jogar:** modo, caça, cenário (com miniaturas, `cenarios/*_mini9.jpg`) e céu, e o botão Decolar. As escolhas ficam
+- **Jogar:** modo, caça, cenário (com miniaturas, `cenarios/*_12.webp`) e céu, e o botão Decolar. As escolhas ficam
   guardadas no navegador.
 - **Configurações:** gráficos em baixo, médio ou alto (o jogo recarrega para trocar); brilho de luz, sombras do sol e
   resolução automática (ligam e desligam na hora); o que aparece na tela do voo (mais avisos e os quadros por segundo); volume geral, da música, dos efeitos e do rádio dos pilotos; o jeito de
@@ -45,21 +46,36 @@ sobrevivência (pontos e nível) fica guardado neste navegador e aparece no perf
 
 ## Hangar, moedas e prêmios
 
-Na versão 11.0. A tela inicial é um hangar em 3D, com o caça da pessoa no meio (arraste para girar). Dali se chega a:
+A tela inicial é um hangar em 3D de tamanho de verdade, com o caça da pessoa parado no chão, sobre o trem de pouso, com os mísseis dele
+pendurados nas asas (arraste para girar). O trem de pouso só existe no hangar. Dali se chega a:
 
 - **Hangar:** todos os caças. Cada um tem cinco forças (velocidade, curva, casco, tiro e radar, que é a rapidez da trava do míssil),
   mostradas em relação ao F-16D, o primeiro, que é de graça. Os outros se compram com moedas a partir de um nível, e cada peça que
-  sai nas caixas baixa o preço; com todas as peças, o caça sai de graça em qualquer nível. **Testar** voa com um caça travado no voo
-  livre. Nos caças que a pessoa já tem dá para melhorar cada força (cinco vezes cada uma) e trocar a pintura.
-- **Caixas:** Comum, Rara e Lendária. Descem de paraquedas e trazem moedas, peças de um caça que falta e, às vezes, uma pintura
+  sai nas caixas baixa o preço; com todas as peças, o caça sai de graça em qualquer nível. Os que faltam dá para olhar de perto, mas
+  voar, só depois de comprar (versão 12.0). Nos caças que a pessoa já tem dá para melhorar cada força (cinco vezes cada uma) e trocar a
+  pintura.
+- **Caixas:** Comum, Rara e Lendária. Descem do teto por um guincho e trazem moedas, peças de um caça que falta e, às vezes, uma pintura
   ou uma foto de perfil. As chances aparecem na tela, e a pessoa escolhe de que caça quer mais peças. Caixa só se ganha jogando:
   não é vendida.
 - **Prêmios:** um prêmio por dia (sete dias, e recomeça; faltar um dia não faz perder a conta) e três desafios que mudam todo dia.
 - **Perfil:** nome, foto escolhida entre as do jogo, nível, patente e números da carreira.
 
-Cada partida paga moedas e experiência pelos pontos, e mais pela vitória, pelos níveis da sobrevivência ou pelas estrelas das
-missões; a primeira vitória do dia paga em dobro. Quem sai no meio recebe pelo que fez, sem o bônus nem a caixa. O voo livre não
-paga. **No jogo online as forças dos caças e as melhorias não valem:** todos voam iguais, e lá o que muda é só a aparência.
+As moedas de cada partida vêm do resultado:
+
+| Modo | Moedas |
+|---|---|
+| Mata-mata e online, equipe que venceu | 500 para o 1º lugar, 400 para o 2º, 300 para o 3º e 200 do 4º em diante |
+| Mata-mata e online, equipe que perdeu | 50 para todos |
+| Mata-mata e online, empate | 200 para todos |
+| Online, cada um por si | 500, 400 e 300 para os três primeiros; 50 para os outros |
+| Sobrevivência | 15 por nível passado |
+| Missões | 20, 25, 30, 35, 40 e 50, da mais fácil à mais difícil |
+
+No mata-mata e no online, a primeira vitória do dia paga em dobro, e cada vitória seguida, um pouco mais. Os pontos e as medalhas do
+combate (dois abates seguidos, abate de longe, vingança…) não pagam moedas: fazem o piloto subir de nível. Há também caixas, uma da base
+que fica pronta a cada 4 horas, e conquistas de carreira. Tudo sai de jogar: não há prêmio por tempo de tela, faltar um dia não tira
+nada, e caixa não é vendida (Lei 15.211/2025). Quem sai no meio fica só com os pontos do que fez e com os níveis que já passou. O voo
+livre não paga. **No jogo online as forças dos caças e as melhorias não valem:** todos voam iguais, e lá o que muda é só a aparência.
 
 Quem já jogava começa no nível da patente que tinha, com moedas pelo que fez, e fica com o caça que estava usando.
 
@@ -68,8 +84,23 @@ As regras ficam em `economia.js` (sem tela e sem 3D, dá para testar no Node), a
 `ajustes.html#progresso` (a aba só aparece por esse endereço). O que a pessoa tem fica guardado no navegador (`localStorage`
 `voo-perfil`).
 
-Os capacetes das fotos de perfil (`texturas/fotos.webp`) foram desenhados para o jogo; o fundo do hangar (`texturas/hangar.webp`) e os
-emblemas foram gerados com o FLUX.1 schnell (licença Apache 2.0).
+O hangar é todo do jogo: a sala, a pista lá fora e as luzes ficam em `hangar3d.js` e `modelos/hangar_12.bin`, o trem de pouso de cada
+caça em `trem.js` e as texturas em `texturas/hangar_*_12.webp`. Os capacetes das fotos de perfil (`texturas/fotos_12.webp`) foram
+desenhados para o jogo; os emblemas e os céus das artes dos modos (`modos/*_12.webp`) foram gerados com o FLUX.1 schnell (licença
+Apache 2.0), e a cena do navio das Missões, com o
+[HiDream-O1-Image](https://huggingface.co/HiDream-ai/HiDream-O1-Image-Dev-2604) (licença MIT). Os caças dessas artes são os modelos do
+jogo, em 3D, por cima do fundo.
+
+## História e treino
+
+Na primeira vez, o comandante Duarte (a foto é `texturas/comandante_12.webp`, gerada com o HiDream-O1-Image, licença MIT; não é uma pessoa
+de verdade) recebe o piloto na Base Cabo Alto: quem é você (aspirante do Esquadrão Tormenta), quem são os Corvos, os pilotos que tomaram
+as outras bases, e qual é o seu primeiro caça. São quatro cenas curtas, com voz e texto. Depois vem o treino, no ar, em catorze lições:
+virar no controle básico, virar no profissional, escolher entre os dois, inverter ou não o manche, acelerar, metralhadora, foguete, míssil
+teleguiado (e de que distância ele trava) e flares contra um míssil de verdade. O alvo voa reto e não atira. No fim, um passeio pelas
+telas da base. **Já sei jogar** pula o treino, cada lição pode ser pulada, e em Como jogar dá para treinar de novo.
+
+As falas ficam em `radio/vozes_treino_12.bin` e `radio/falas_treino_12.json` (a mesma voz do rádio) e a lógica em `tour.js` e `tour.css`.
 
 ## Tabela de ajustes
 
@@ -88,17 +119,30 @@ mais forte para você e para eles.
 
 ## Os caças
 
-Na tela Jogar você escolhe com qual dos seus caças voar; os outros se compram no hangar. Os três primeiros são modelos 3D de artistas do Sketchfab, com
-licença CC BY 4.0 (uso livre com crédito ao autor):
+Na tela Jogar você escolhe com qual dos seus caças voar; os outros se compram no hangar. São modelos 3D de artistas do Sketchfab, com
+licença CC BY 4.0 (uso livre com crédito ao autor), menos onde está escrito outra coisa. **Só a forma é deles:** nos dez marcados com ★ a
+pintura foi refeita para o jogo, porque a original usava fotos e desenhos de outras pessoas.
 
-- **F-16D Fighting Falcon** — [General Dynamics F-16D Block 60](https://sketchfab.com/3d-models/general-dynamics-f-16d-block-60-ea8edb08d79e4eafa9c794c581f88cf3), por Muhamad Mirza Arrafi.
-- **F-14 Tomcat** — [F-14 Tomcat Top Gun (Gear Up)](https://sketchfab.com/3d-models/f-14-tomcat-top-gun-gear-up-downloadable-9d2d0c87539046aa8c2198fcc47cdcf8), por dwsd.
-- **F/A-18F Super Hornet** — [Boeing F/A-18E/F "Super Hornet"](https://sketchfab.com/3d-models/boeing-fa-18ef-super-hornet-f71e9fea01e24fea9b1b380161d21d38), por andertan.
-- **F-16C Viper** — tirado do arquivo `Jet and flame fire with material.blend` (origem e licença a confirmar), sem o trem
-  de pouso, que vinha baixado.
+- **F-16D** — [General Dynamics F-16D Block 60](https://sketchfab.com/3d-models/general-dynamics-f-16d-block-60-ea8edb08d79e4eafa9c794c581f88cf3), por Muhamad Mirza Arrafi.
+- **F-5E** ★ — [Northrop F-5E Tiger II](https://sketchfab.com/3d-models/northrop-f-5e-tiger-ii-cdf665a536b34879b3b56026ce4ae962), por mgg8 (CC0).
+- **F-4** ★ — [McDonnell Douglas F-4 Phantom II](https://sketchfab.com/3d-models/mcdonnell-douglas-f-4-phantom-ii-1ea38a66a59048529d27b24a570c5e07), por andertan.
+- **F-16C Viper** — tirado do arquivo `Jet and flame fire with material.blend` (origem e licença a confirmar).
+- **Gripen** ★ — [JAS 39 Gripen](https://sketchfab.com/3d-models/jas39-gripen-a2b70c2f92af45d18d95f02b60621dbf), por helijah.
+- **F/A-18F** ★ — [Boeing F/A-18E/F "Super Hornet"](https://sketchfab.com/3d-models/boeing-fa-18ef-super-hornet-f71e9fea01e24fea9b1b380161d21d38), por andertan.
+- **F-14** — [F-14 Tomcat Top Gun (Gear Up)](https://sketchfab.com/3d-models/f-14-tomcat-top-gun-gear-up-downloadable-9d2d0c87539046aa8c2198fcc47cdcf8), por dwsd.
+- **Rafale** ★ — [Dassault Rafale](https://sketchfab.com/3d-models/dassault-rafale-fabb8472bc2e413282c80406b13ff1a7), por andertan.
+- **Typhoon** ★ — [Eurofighter Typhoon EF-2000](https://sketchfab.com/3d-models/eurofighter-typhoon-ef-2000-84c33660f1824d14babc9267967af865), por andertan.
+- **F-15** ★ — [F-15 model](https://sketchfab.com/3d-models/f-15-model-f945dc1fc12e4fd9a3c88a9676ff60a0), por AConnorB.
+- **Su-35** ★ — [Sukhoi Su-35 Flanker-E](https://sketchfab.com/3d-models/sukhoi-su-35-flanker-e-35-c98cf9b3b3e04017a04732798a31888a), por andertan.
+- **F-22** ★ — [Lockheed Martin F-22 Raptor](https://sketchfab.com/3d-models/lockheed-martin-f-22-raptor-7e7b3c372e374dda98e70208d09cfdcf), por andertan.
+- **Su-57** ★ — [Sukhoi Su-57 Felon](https://sketchfab.com/3d-models/sukhoi-su-57-felon-09d546b4355c4fa6882ca46e05069bee), por andertan.
 
-Os arquivos ficam em `modelos/` (formato glTF binário) e são carregados só quando o caça é escolhido: `<caça>_9.glb` no
-gráfico alto e `<caça>_91_peq.glb` (mais leve, versão 9.1) no médio e no baixo. Foram refeitos na versão 9.0 a partir dos mesmos modelos: já na
+**Mísseis de cada caça:** cada um leva o seu, com nome, forma, velocidade e distância de trava próprios (`armas3d.js` e a tabela). Eles
+ficam pendurados nas asas, soltam, caem um pouco, acendem e vão; o que foi lançado some da asa. A distância da trava cresce com a
+melhoria Míssil, no hangar. No jogo online todos travam da mesma distância.
+
+Os arquivos ficam em `modelos/` (formato glTF binário) e são carregados só quando o caça é escolhido: `<caça>_12.glb` no
+gráfico alto e `<caça>_12_peq.glb` (mais leve) no médio e no baixo, com a miniatura em `<caça>_12.webp`. Foram refeitos a partir dos modelos: já na
 posição do jogo (nariz em -Z, centro na origem, em metros), texturas em WebP, vidro da cabine que reflete o céu e dois nós,
 "perto" (o caça completo) e "longe" (simples, para quem está distante). O F-16D perdeu o trem de pouso baixado e ganhou os
 dois pilotos.
@@ -320,6 +364,9 @@ caça e onde jogar:
   sempre; se cair, só volta à base quando a pessoa tocar em Continuar. Com o jogo escondido (outro aplicativo, a tela apagada), quem leva
   o caça é o aparelho de outro jogador, e a pessoa o pega de volta onde ele estiver. Sozinho na sala, tudo para.
 - **Conexão perdida:** o jogo tenta voltar sozinho. O lugar e os pontos ficam guardados por 2 minutos e meio.
+- **Versão antiga** (versão 12.0): quem ainda está com o jogo de antes não entra na sala, para ninguém voar com regras diferentes das dos
+  outros. Ele lê que saiu uma versão nova e toca em **Atualizar versão**. O número que decide é o `PROTOCOLO`, igual no `index.html` e no
+  `servidor/salas.js`: suba os dois juntos quando mudar uma regra do online, e publique o servidor junto com o jogo.
 - **Jogo esquecido aberto:** 3 minutos voando sem mexer em nada, ou com o jogo escondido, e a pessoa sai da sala; na tela da sala, 10
   minutos.
 
@@ -343,7 +390,8 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
 - **Dano em você** (versão 9.1): o que os inimigos acertam tira só parte da vida: 40% do dano no nível 1 da sobrevivência,
   subindo até 60% no nível 10, e 50% no mata-mata.
 - **Caças do computador:** são iguais ao seu: mesma velocidade, gasolina, curva, travas, armas e munição. Um caça do
-  computador que deixa você 1,2 s dentro do círculo dele, a até 5,5 km, lança um míssil guiado. Toca um bipe e aparece o
+  computador que deixa você 1,2 s dentro do círculo dele, a até 2 km no nível 1 da sobrevivência (3 km no 10, 2,5 km nos outros
+  jogos), lança um míssil guiado. Toca um bipe e aparece o
   aviso MÍSSIL, com a distância. Uma curva bem fechada no último segundo faz o míssil passar direto, e os flares enganam,
   com as regras abaixo. Os caças do computador também lançam foguetes e, atrás de você, travam a mira como você trava.
   Em qualquer nível, eles evitam bater em outro caça, seja o seu ou o de qualquer equipe: olham 1,2 s à frente e, se alguém
@@ -360,8 +408,10 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
   segue o inimigo sozinho. Com um inimigo a até 5° da cruz, o tiro já sai para o ponto onde ele vai estar, e na conta do seu
   tiro o inimigo é 50% maior do que parece (versão 9.1).
 - **Míssil guiado** (Espaço): 4 por vez. Só lança com alvo travado: o inimigo precisa ficar 1,2 segundo dentro do círculo
-  tracejado (uns 14° em volta da cruz), a até 5,5 km. Com alguém dentro, o círculo cresce. Depois do tempo, o círculo e a
-  caixa dele ficam vermelhos. Se ele sair do círculo, a trava cai. Voa a 5.000 km/h e curva 120° por segundo; se o alvo sai da frente dele, perde a trava e segue reto. Um míssil
+  tracejado (uns 14° em volta da cruz), na distância do míssil do caça que você usa (versão 12.0): de 2 km no F-16D a 3,5 km no
+  Su-57, e até 5 km com a melhoria Míssil no máximo. No online, 3,5 km para todos. Com alguém dentro, o círculo cresce. Depois do tempo, o círculo e a
+  caixa dele ficam vermelhos. Se ele sair do círculo, a trava cai. Voa a 5.000 km/h e curva 120° por segundo (o
+  dos caças melhores é até 30% mais rápido, e a curva cresce junto); se o alvo sai da frente dele, perde a trava e segue reto. Um míssil
   novo volta a cada 20 s. Nas missões, só trava em caças.
 - **Foguete** (X): 12 por vez, voa reto, a 5.000 km/h, por 8 s. Um foguete novo volta a cada 6 s. Nas missões, um
   anel de 5° em volta da cruz fica vermelho com um alvo do chão ou do mar dentro dele, a até 2.500 m, e aí o foguete já sai
@@ -399,7 +449,7 @@ e as explicações liga **Mostrar mais avisos** em Configurações.
 **Radar:** no canto de cima, à esquerda, nos combates. Você é o triângulo branco no centro, com a frente do caça para
 cima; vermelho é inimigo, verde é companheiro, laranja é um ás, amarelo é a caixa de suprimento, e cada triângulo aponta para onde aquele caça voa. Nas missões,
 losango amarelo é alvo e losango vermelho é defesa. O círculo de dentro
-marca 5,5 km, o alcance do míssil; quem está a mais de 10 km fica na borda, mais apagado.
+marca a distância em que o míssil do seu caça trava; quem está a mais de 10 km fica na borda, mais apagado.
 
 ## Explosões
 
@@ -543,7 +593,7 @@ simples do mesmo tamanho, para não pesar.
 
 Em **Configurações**, na parte **Jogar sem internet**:
 
-- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 44 MB no computador e 27 MB no celular, com as versões
+- **Baixar tudo** guarda neste aparelho os arquivos que o jogo usa (uns 47 MB no celular, com as versões
   menores das texturas). Depois disso o jogo abre e roda sem internet. Se a internet cair no meio, é só tocar de novo para continuar.
 - **Instalar o app** (Chrome e Edge, no Android e no computador) põe o jogo com ícone próprio, em tela cheia e deitado.
   No iPhone e no iPad: Compartilhar → Adicionar à Tela de Início.
@@ -581,18 +631,53 @@ O mundo não tem fim: na floresta, a mata e a serra se repetem em todas as dire�
 depois a mata; nas ilhas, o mar continua em volta. As árvores e as nuvens são reposicionadas em volta do avião
 enquanto ele voa.
 
+## Testes
+
+Cada erro que aparece no jogo vira um teste, para nunca mais voltar. Eles ficam em `testes/telas/`: cada arquivo abre o jogo num navegador
+sem janela e sem som, num celular de mentira, joga e confere. Nenhum usa a conta nem os dados de alguém. Precisa do
+[Bun](https://bun.sh/) e do Edge ou do Chrome.
+
+- **Com um clique:** o atalho **Testes Voo Livre** abre uma janela com o botão **Rodar todos os testes**, o resultado de cada um, o que cada
+  um confere e o histórico das rodadas. Para pôr o atalho na área de trabalho: `bun testes/programa/programa.js --atalho`.
+- **No terminal:** `bun testes/rodar.js` roda todos, um por vez; `bun testes/rodar.js flares`, só os que têm "flares" no nome; com
+  `--juntos=3` anda mais depressa e pesa mais no computador. Um só: `bun testes/telas/teste-flares-voltam.ts`.
+- **Antes de subir, sempre:** a trava do `git push` separa a versão exata que vai subir e roda todos os testes nela. Se um falhar, ou se
+  não der para rodar, a subida para. Num computador novo, instale a trava com `bun testes/programa/programa.js --instalar`.
+
+A janela, o terminal e a trava usam o mesmo motor (`testes/programa/rodadas.js`) e o mesmo histórico (`testes/historico/`, que não vai para
+o repositório). O programa roda sempre pelo código: montar um `.exe` dele fez o antivírus isolar o programa e travou o computador.
+
+Erro novo: primeiro o teste que falha mostrando o erro, depois o conserto. As três primeiras linhas de cada teste dizem o nome, o que ele
+confere e de onde veio; o DE ONDE VEM começa com a área em que o teste aparece na janela. O que todos usam fica em
+`testes/telas/apoio/jogo.js`.
+
 ## Como publicar uma versão nova
 
 O site é publicado pelo GitHub Pages a partir da pasta raiz do branch `main`. Qualquer alteração enviada ao `main`
-aparece no endereço acima em cerca de um minuto. O jogo é o `index.html` mais a lista de valores `valores.js`, que a tabela
-de ajustes (`ajustes.html`) também usa, e o hangar: `economia.js`, `hangar.js` e `hangar.css`; a biblioteca 3D (three.js r147) vai junto, em `js/`, para o jogo rodar sem internet.
-Só as fontes vêm do Google (sem elas, o jogo usa as do aparelho).
+aparece no endereço acima em cerca de um minuto, e só depois de passar pela trava dos testes. O jogo é o `index.html` mais:
+
+| Arquivo | O que é |
+| --- | --- |
+| `valores.js` | A lista de valores. A tabela de ajustes (`ajustes.html`) também usa |
+| `economia.js` | As regras de moedas, peças, caixas, níveis, medalhas e melhorias |
+| `hangar.js`, `hangar.css` | As telas do hangar, das caixas, dos prêmios, do perfil e do fim da partida |
+| `hangar3d.js`, `trem.js` | O hangar em 3D e o trem de pouso dos caças |
+| `armas3d.js` | Os mísseis de cada caça, pendurados nas asas e no ar |
+| `tour.js`, `tour.css` | A história, o treino com o comandante e o passeio pelos menus |
+
+A biblioteca 3D (three.js r147) vai junto, em `js/`, para o jogo rodar sem internet. Só as letras ([Teko](https://fonts.google.com/specimen/Teko), da Indian
+Type Foundry, e [B612](https://fonts.google.com/specimen/B612), da PolarSys, licença OFL 1.1, que permite vender) vêm do Google: a abertura do jogo não
+espera por elas e, sem elas, ele usa as do aparelho.
 
 Se um arquivo do jogo mudar mantendo o mesmo nome (um modelo, uma textura, um som), aumente o número do cache em
 `sw.js` (`ARQUIVOS`) e em `index.html` (`CACHE_ARQUIVOS`): assim quem baixou o jogo recebe o arquivo novo. Arquivo novo,
 com nome novo, não precisa disso; só precisa entrar na lista de `arquivosDoJogo()` no `index.html`, para o "Baixar
-tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares) e no `ajustes.html`; ao mudar o
-`economia.js`, o `hangar.js` ou o `hangar.css`, o deles no `index.html` (nos dois lugares).
+tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares) e no `ajustes.html`; ao mudar qualquer outro
+da tabela acima, o dele no `index.html` (nos dois lugares). Se alguém esquecer, o teste "Versão nova: o arquivo que mudou chega a quem já tem o jogo" acusa.
+
+**Arquivos sem uso desde a versão 12.0:** `modelos/*_9.glb`, `modelos/*_91_peq.glb` e `modelos/*_11.webp` (agora são `*_12.glb`,
+`*_12_peq.glb` e `*_12.webp`), `texturas/fotos.webp`, `texturas/hangar.webp`, `texturas/hangar_peq.webp` e as miniaturas
+`cenarios/*_mini9.jpg` (agora são `*_12.webp`). Quem já tem o jogo no aparelho perde essas cópias sozinho.
 
 **Arquivos sem uso desde a versão 11.0:** as fotos `modelos/*_9.jpg`; agora são `modelos/*_11.webp`.
 

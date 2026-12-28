@@ -29,6 +29,7 @@ globalThis.VOO_ECONOMIA = (() => {
     { id: 'casco', nome: 'Casco', forca: 'casco', efeito: 'casco' },
     { id: 'canhao', nome: 'Canhão', forca: 'tiro', efeito: 'tiro' },
     { id: 'radar', nome: 'Radar', forca: 'radar', efeito: 'radar' },
+    { id: 'missil', nome: 'Míssil', forca: 'trava', efeito: 'distância' },      // (esta soma quilômetros, não por cento)
   ];
   const MAXIMO_MELHORIA = 5;
   const FORCAS = [['vel', 'Velocidade'], ['curva', 'Curva'], ['casco', 'Casco'], ['tiro', 'Tiro'], ['radar', 'Radar']];
@@ -53,14 +54,16 @@ globalThis.VOO_ECONOMIA = (() => {
   }
 
   // ---------- o perfil ----------
-  const cacaNovo = () => ({ motor: 0, asas: 0, casco: 0, canhao: 0, radar: 0, pintura: 'original' });
+  const cacaNovo = () => ({ motor: 0, asas: 0, casco: 0, canhao: 0, radar: 0, missil: 0, pintura: 'original' });
   function novoPerfil(agora) {
     const t = agora === undefined ? Date.now() : agora;
     return {
       v: VERSAO, id: null, nome: '', foto: FOTOS.length ? FOTOS[0].id : '', moedas: 0, xp: 0,
       cacas: { [ORDEM[0]]: cacaNovo() }, meta: null, pecas: {}, caixas: { comum: 0, rara: 0, lendaria: 0 }, semExtra: { comum: 0, rara: 0, lendaria: 0 },
       pinturas: ['original'], fotos: [], dia: { data: '', caixas: 0, vitoria: false }, bonus: { data: '', passo: 0 }, desafios: { data: '', lista: [], extra: false },
-      numeros: { partidas: 0, vitorias: 0, abates: 0, ases: 0, missoes: 0, melhorNivel: 0, melhorPontos: 0, tempo: 0 }, criado: t, mudado: t,
+      numeros: { partidas: 0, vitorias: 0, abates: 0, ases: 0, missoes: 0, melhorNivel: 0, melhorPontos: 0, tempo: 0, tiros: 0, misseis: 0, foguetes: 0, medalhas: 0, melhorSerie: 0, caixas: 0 }, criado: t, mudado: t,
+      // vitórias seguidas; quando pegou a última caixa da base; até que grau pegou de cada conquista; o que já fez da história e do treino
+      serie: 0, base: { hora: 0 }, conquistas: {}, historia: 0, treino: 0,
     };
   }
   // confere um perfil lido do aparelho ou do servidor: completa o que falta e tira o que não existe
@@ -92,6 +95,13 @@ globalThis.VOO_ECONOMIA = (() => {
     r.desafios = Object.assign({}, novo.desafios, p.desafios);
     if (!Array.isArray(r.desafios.lista)) r.desafios.lista = [];
     r.numeros = Object.assign({}, novoPerfil(0).numeros, p.numeros);
+    for (const k in r.numeros) r.numeros[k] = inteiro(r.numeros[k]);
+    r.serie = inteiro(p.serie);
+    r.base = { hora: inteiro(p.base && p.base.hora) };
+    r.conquistas = {};
+    for (const c of CONQUISTAS) r.conquistas[c.id] = Math.min(3, inteiro(p.conquistas && p.conquistas[c.id]));
+    r.historia = inteiro(p.historia);
+    r.treino = inteiro(p.treino);
     if (!temFoto(r, r.foto)) r.foto = FOTOS.length ? FOTOS[0].id : '';
     return r;
   }
@@ -152,22 +162,33 @@ globalThis.VOO_ECONOMIA = (() => {
     p.cacas[id][item]++;
     return { ok: true, pagou: preco, nivel: p.cacas[id][item] };
   }
-  // a força de um caça: 1 = a do F-16D sem melhorias. semMelhorias: só a de fábrica. A soma é em pontos: 104% com +6% dá 110%
+  // a força de um caça: 1 = a do F-16D sem melhorias. semMelhorias: só a de fábrica. A soma é em pontos: 104% com +6% dá 110%.
+  // trava: a que distância o míssil dele trava, em km; mvel: a velocidade do míssil, 1 = a da tabela de voo
   function forcaDe(p, id, P, semMelhorias) {
     const c = !semMelhorias && p.cacas[id], r = {};
     for (const [f] of FORCAS) r[f] = P[id + '_' + f] / 100;
-    if (c) for (const m of MELHORIAS) r[m.forca] += c[m.id] * P.melhoraGanho / 100;
+    r.trava = P[id + '_trava'];
+    r.mvel = P[id + '_mvel'] / 100;
+    if (c) for (const m of MELHORIAS) r[m.forca] += c[m.id] * (m.id === 'missil' ? P[id + '_travaMais'] : P.melhoraGanho / 100);
     r.misseis = Math.round(P[id + '_misseis']);
     r.flares = Math.round(P[id + '_flares']);
     return r;
   }
-  const IGUAL = { vel: 1, curva: 1, casco: 1, tiro: 1, radar: 1, misseis: 0, flares: 0 };
-  // no online, só vale a parte da vantagem que a tabela manda (0 = todos iguais)
+  // o poder: um número só para comparar caças e ver a melhoria valer. O F-16D sem melhorias tem 500
+  function poderDe(p, id, P, semMelhorias) {
+    const f = forcaDe(p, id, P, semMelhorias);
+    // (a curva pesa o dobro: é o que mais decide uma briga)
+    return Math.round(500 + (f.vel + f.curva * 2 + f.casco + f.tiro + f.radar * 0.7 - 5.7) * 250 + (f.trava - 2) * 20 + (f.mvel - 1) * 50 + f.misseis * 7.5 + f.flares * 5);
+  }
+  const IGUAL = { vel: 1, curva: 1, casco: 1, tiro: 1, radar: 1, misseis: 0, flares: 0, trava: 2, mvel: 1 };
+  // no online, só vale a parte da vantagem que a tabela manda (0 = todos iguais). A distância da trava é a da sala, igual para todos
   function forcaNoOnline(f, P) {
     const k = P.onlineForca / 100, r = {};
     for (const [x] of FORCAS) r[x] = 1 + (f[x] - 1) * k;
     r.misseis = Math.round(f.misseis * k);
     r.flares = Math.round(f.flares * k);
+    r.trava = 0;
+    r.mvel = 1 + (f.mvel - 1) * k;
     return r;
   }
 
@@ -239,6 +260,7 @@ globalThis.VOO_ECONOMIA = (() => {
     p.moedas += moedas;
     const q = darPecas(p, entre(P[k + 'PecasMin'], P[k + 'PecasMax'], s), P, disponiveis, s);
     p.semExtra[tipo]++;
+    p.numeros.caixas++;
     let extra = null;
     if (s() * 100 < P[k + 'Extra'] || p.semExtra[tipo] >= P[k + 'Garante']) { extra = darExtra(p, tipo, P, s); p.semExtra[tipo] = 0; }
     return { tipo, moedas, pecas: q.pecas, montou: q.montou, sobra: q.moedas, extra };
@@ -268,6 +290,85 @@ globalThis.VOO_ECONOMIA = (() => {
     else p.caixas[que] += n;
     p.bonus = { data: hoje, passo: (q.passo + 1) % PASSOS.length };
     return r;
+  }
+
+  // ---------- entrega da base ----------
+  // Uma caixa comum de graça de tantas em tantas horas. Só uma espera: a contagem recomeça quando a pessoa pega. Ninguém perde nada por
+  // não voltar, e quem mexe no relógio do aparelho não ganha a mais (com a hora guardada no futuro, a contagem recomeça).
+  function caixaDaBase(p, P, agora) {
+    const t = P.baseHoras * 3600e3;
+    if (p.base.hora > agora) p.base.hora = agora;
+    const falta = Math.max(0, p.base.hora + t - agora);
+    return { pode: falta <= 0, falta, parte: 1 - falta / t };
+  }
+  function pegarDaBase(p, P, agora) {
+    if (!caixaDaBase(p, P, agora).pode) return null;
+    p.base.hora = agora;
+    p.caixas.comum++;
+    return 'comum';
+  }
+
+  // ---------- treino com o comandante ----------
+  // O presente de quem termina o treino, uma vez só. Devolve o que a pessoa ganhou, ou null se já tinha ganhado
+  function pagarTreino(p, P) {
+    if (p.treino) return null;
+    p.treino = 1;
+    const moedas = inteiro(P.treinoMoedas), rara = inteiro(P.treinoCaixas);
+    p.moedas += moedas;
+    p.caixas.rara += rara;
+    return { moedas, rara };
+  }
+
+  // ---------- medalhas da batalha ----------
+  const MEDALHAS = {
+    primeiro: { nome: 'Primeiro abate', chave: 'medPrimeiro' }, duplo: { nome: 'Abate duplo', chave: 'medDuplo' }, triplo: { nome: 'Abate triplo', chave: 'medTriplo' }, multiplo: { nome: 'Abate múltiplo', chave: 'medMultiplo' },
+    seq3: { nome: 'Em chamas', chave: 'medSeq3' }, seq5: { nome: 'Imparável', chave: 'medSeq5' }, seq8: { nome: 'Lenda do céu', chave: 'medSeq8' },
+    foguete: { nome: 'Na mosca', chave: 'medFoguete' }, longe: { nome: 'Longo alcance', chave: 'medLonge' }, vinganca: { nome: 'Vingança', chave: 'medVinganca' }, fio: { nome: 'Por um fio', chave: 'medFio' },
+    limpo: { nome: 'Intocável', chave: 'medLimpo' }, melhor: { nome: 'Melhor da partida', chave: 'medMelhor' },
+  };
+
+  // ---------- conquistas da carreira ----------
+  // Três graus cada uma. conta: de onde sai o número; metas: bronze, prata e ouro
+  const melhoriasDe = (p) => Object.values(p.cacas).reduce((s, c) => s + MELHORIAS.reduce((q, m) => q + (c[m.id] || 0), 0), 0);
+  const CONQUISTAS = [
+    { id: 'cacador', nome: 'Caçador', metas: [25, 250, 1500], conta: (p) => p.numeros.abates, texto: (n) => 'Derrube ' + n + ' caças' },
+    { id: 'vencedor', nome: 'Vencedor', metas: [5, 50, 250], conta: (p) => p.numeros.vitorias, texto: (n) => 'Vença ' + n + ' mata-matas' },
+    { id: 'invencivel', nome: 'Invencível', metas: [3, 5, 10], conta: (p) => p.numeros.melhorSerie, texto: (n) => 'Vença ' + n + ' vezes seguidas' },
+    { id: 'teleguiado', nome: 'Olho no alvo', metas: [10, 100, 600], conta: (p) => p.numeros.misseis, texto: (n) => 'Derrube ' + n + ' com teleguiados' },
+    { id: 'atirador', nome: 'Atirador', metas: [10, 100, 500], conta: (p) => p.numeros.tiros, texto: (n) => 'Derrube ' + n + ' com tiros' },
+    { id: 'foguete', nome: 'Sem guia', metas: [3, 25, 150], conta: (p) => p.numeros.foguetes, texto: (n) => 'Derrube ' + n + ' com foguetes' },
+    { id: 'ases', nome: 'Caça-ases', metas: [1, 10, 50], conta: (p) => p.numeros.ases, texto: (n) => (n === 1 ? 'Derrube um ás' : 'Derrube ' + n + ' ases') },
+    { id: 'sobrevivente', nome: 'Sobrevivente', metas: [4, 8, 15], conta: (p) => p.numeros.melhorNivel, texto: (n) => 'Chegue ao nível ' + n + ' da sobrevivência' },
+    { id: 'dever', nome: 'Dever cumprido', metas: [3, 20, 100], conta: (p) => p.numeros.missoes, texto: (n) => 'Cumpra ' + n + ' missões' },
+    { id: 'condecorado', nome: 'Condecorado', metas: [10, 150, 1000], conta: (p) => p.numeros.medalhas, texto: (n) => 'Ganhe ' + n + ' medalhas' },
+    { id: 'colecao', nome: 'Colecionador', metas: [2, 6, ORDEM.length], conta: (p) => Object.keys(p.cacas).length, texto: (n) => 'Tenha ' + n + ' caças' },
+    { id: 'oficina', nome: 'Oficina', metas: [3, 30, 150], conta: (p) => melhoriasDe(p), texto: (n) => 'Compre ' + n + ' melhorias' },
+  ];
+  // o grau que está em jogo em cada uma: nivel (quantos já pegou), meta, feito, pode (já dá para pegar)
+  function conquistas(p, P) {
+    return CONQUISTAS.map((c) => {
+      const nivel = p.conquistas[c.id] || 0, k = Math.min(nivel, 2), meta = c.metas[k], tem = inteiro(c.conta(p));
+      return { id: c.id, nome: c.nome, nivel, tudo: nivel >= 3, grau: k + 1, meta, feito: Math.min(tem, meta), texto: c.texto(meta), pode: nivel < 3 && tem >= meta, moedas: inteiro(P['conquista' + (k + 1)]) };
+    });
+  }
+  function pegarConquista(p, id, P) {
+    const c = conquistas(p, P).find((x) => x.id === id);
+    if (!c || !c.pode) return null;
+    p.conquistas[id] = c.nivel + 1;
+    p.moedas += c.moedas;
+    return { id, nome: c.nome, grau: c.grau, moedas: c.moedas };
+  }
+
+  // ---------- a carreira ----------
+  // o que cada nível dá, para mostrar o que vem pela frente
+  const caixaDoNivel = (n, P) => (n % P.cxNivelLendaria === 0 ? 'lendaria' : n % P.cxNivelRara === 0 ? 'rara' : 'comum');
+  function trilha(P, de, ate) {
+    const l = [];
+    for (let n = Math.max(2, de); n <= ate; n++) {
+      const k = PATENTES.findIndex((x, i) => i > 0 && nivelDaPatente(i, P) === n), f = FOTOS.find((x) => x.de === 'nivel' && x.n === n);
+      l.push({ nivel: n, caixa: caixaDoNivel(n, P), moedas: inteiro(P.ecoSubir * n), cacas: ORDEM.filter((id) => P[id + '_nivel'] === n && n > 1), patente: k > 0 ? PATENTES[k] : null, foto: f ? f.id : null });
+    }
+    return l;
   }
 
   // ---------- desafios do dia ----------
@@ -300,20 +401,25 @@ globalThis.VOO_ECONOMIA = (() => {
 
   // ---------- o prêmio de uma partida ----------
   // partida: { modo: 'equipe' | 'sobrevivencia' | 'missoes', rede, pontos, abates, ases, tiros, misseis, sequencia, tempo, saiu,
-  //   resultado: 1 venceu, 0 empate, -1 perdeu (mata-mata), niveis: níveis passados (sobrevivência),
-  //   cumpriu, novas, repetidas, tres (missões: cumprida, estrelas novas e repetidas, três pela primeira vez) }
-  // Quem sai no meio recebe os pontos e as moedas do que fez, sem o prêmio da vitória nem caixa.
+  //   resultado: 1 venceu, 0 empate, -1 perdeu (mata-mata), lugar: 1 = o melhor da equipe, todos: true = cada um por si (online),
+  //   niveis: níveis passados (sobrevivência),
+  //   missao, cumpriu, novas, repetidas, tres (missões: qual, se cumpriu, estrelas novas e repetidas, três pela primeira vez) }
+  //   medalhas: { duplo: 2, triplo: 1… } quantas de cada (MEDALHAS)
+  // As moedas vêm do lugar na equipe, dos níveis passados e da missão; os pontos e as medalhas fazem subir de nível. Quem sai no meio
+  // recebe os pontos do que fez (e os níveis que já passou), sem o prêmio do resultado nem caixa.
   function pagarPartida(p, partida, P, hoje) {
-    const g = Object.assign({ pontos: 0, abates: 0, ases: 0, tiros: 0, misseis: 0, sequencia: 0, tempo: 0, resultado: 0, niveis: 0, novas: 0, repetidas: 0 }, partida);
+    const g = Object.assign({ pontos: 0, abates: 0, ases: 0, tiros: 0, misseis: 0, sequencia: 0, tempo: 0, resultado: 0, lugar: 1, niveis: 0, missao: 1, novas: 0, repetidas: 0, foguetes: 0, medalhas: {} }, partida);
     if (outroDia(p.dia.data, hoje)) p.dia = { data: hoje, caixas: 0, vitoria: false };
     desafiosDoDia(p, P, hoje);
     const pontos = inteiro(g.pontos), linhas = [], soma = (texto, n) => { n = inteiro(n); if (n > 0) linhas.push([texto, n]); };
     const antes = nivelDe(p.xp, P), patAntes = patenteDe(antes.nivel, P);
-    soma('Pontos da partida', pontos * P.ecoPorPonto);
     let venceu = false, caixa = null;
     if (g.modo === 'equipe' && !g.saiu) {
+      const lugar = Math.max(1, inteiro(g.lugar)), doLugar = P[lugar > 1 ? 'ecoVitoria' + Math.min(4, lugar) : 'ecoVitoria'];
       venceu = g.resultado > 0;
-      soma(venceu ? 'Vitória' : g.resultado < 0 ? 'Derrota' : 'Empate', venceu ? P.ecoVitoria : g.resultado < 0 ? P.ecoDerrota : P.ecoEmpate);
+      if (g.todos) soma(lugar + 'º lugar', lugar < 4 ? doLugar : P.ecoDerrota);
+      else if (venceu) soma('Vitória, ' + lugar + 'º lugar', doLugar);
+      else soma(g.resultado < 0 ? 'Derrota' : 'Empate', g.resultado < 0 ? P.ecoDerrota : P.ecoEmpate);
       if (venceu) caixa = 'comum';
     } else if (g.modo === 'sobrevivencia') {
       soma(g.niveis === 1 ? '1 nível passado' : g.niveis + ' níveis passados', g.niveis * P.ecoNivelSobrev);
@@ -321,21 +427,34 @@ globalThis.VOO_ECONOMIA = (() => {
       if (venceu) caixa = g.niveis >= P.cxSobrevRara ? 'rara' : 'comum';
     } else if (g.modo === 'missoes' && g.cumpriu) {
       venceu = true;
-      soma('Missão cumprida', P.ecoMissao);
-      soma(g.novas === 1 ? '1 estrela nova' : g.novas + ' estrelas novas', g.novas * P.ecoEstrela);
-      soma(g.repetidas === 1 ? '1 estrela repetida' : g.repetidas + ' estrelas repetidas', g.repetidas * P.ecoEstrelaRep);
+      soma('Missão ' + inteiro(g.missao) + ' cumprida', P['ecoMissao' + inteiro(g.missao)]);
       caixa = g.tres ? 'rara' : 'comum';
     }
     let moedas = linhas.reduce((s, l) => s + l[1], 0);
-    const primeira = venceu && !p.dia.vitoria && P.ecoPrimeira > 1;
+    // vitórias seguidas e a primeira do dia são só do mata-mata: uma derrota ou sair no meio zera a sequência; empate não mexe
+    const mataMata = g.modo === 'equipe', vitoria = mataMata && venceu, serieAntes = p.serie;
+    if (vitoria) p.serie++; else if (mataMata && (g.saiu || g.resultado < 0)) p.serie = 0;
+    const bonusSerie = vitoria ? Math.min(P.serieTeto, (p.serie - 1) * P.serieBonus) : 0;
+    if (bonusSerie > 0) { const mais = inteiro(moedas * bonusSerie / 100); if (mais) { linhas.push([p.serie + ' vitórias seguidas', mais]); moedas += mais; } }
+    const primeira = vitoria && !p.dia.vitoria && P.ecoPrimeira > 1;
     if (primeira) { const mais = inteiro(moedas * (P.ecoPrimeira - 1)); linhas.push(['Primeira vitória do dia', mais]); moedas += mais; }
-    if (venceu) p.dia.vitoria = true;
-    if (moedas > P.ecoTeto) { linhas.push(['Máximo por partida', inteiro(P.ecoTeto) - moedas]); moedas = inteiro(P.ecoTeto); }
+    if (vitoria) p.dia.vitoria = true;
+    // as medalhas da batalha: pontos a mais
+    const medalhas = [];
+    let quantas = 0, valem = 0;
+    for (const id in MEDALHAS) {
+      const q = inteiro((g.medalhas || {})[id]);
+      if (!q) continue;
+      quantas += q;
+      valem += q * inteiro(P[MEDALHAS[id].chave]);
+      medalhas.push({ id, nome: MEDALHAS[id].nome, n: q, pontos: q * inteiro(P[MEDALHAS[id].chave]) });
+    }
+    valem = Math.min(valem, inteiro(P.medTeto));
     const caixas = { comum: 0, rara: 0, lendaria: 0 };
     let limite = false;
     if (caixa) { if (p.dia.caixas < P.cxPorDia) { p.dia.caixas++; caixas[caixa]++; } else limite = true; }
     // os desafios do dia
-    const feitos = { abates: g.abates, tiros: g.tiros, misseis: g.misseis, partidas: g.saiu ? 0 : 1, vitorias: g.modo === 'equipe' && venceu ? 1 : 0, niveis: g.niveis, missoes: g.modo === 'missoes' && g.cumpriu ? 1 : 0, estrelas: g.novas + g.repetidas, pontos, sequencia: g.sequencia };
+    const feitos = { abates: g.abates, tiros: g.tiros, misseis: g.misseis, partidas: g.saiu ? 0 : 1, vitorias: vitoria ? 1 : 0, niveis: g.niveis, missoes: g.modo === 'missoes' && g.cumpriu ? 1 : 0, estrelas: g.novas + g.repetidas, pontos, sequencia: g.sequencia };
     const desafios = [];
     for (const d of p.desafios.lista) {
       const D = DESAFIOS[d.t];
@@ -348,10 +467,10 @@ globalThis.VOO_ECONOMIA = (() => {
     let todos = false;
     if (!p.desafios.extra && p.desafios.lista.length && p.desafios.lista.every((d) => d.pago)) { p.desafios.extra = todos = true; caixas.rara++; }
     // nível
-    p.xp += pontos;
+    p.xp += pontos + valem;
     const depois = nivelDe(p.xp, P), subiu = [];
     for (let n = antes.nivel + 1; n <= depois.nivel; n++) {
-      const q = n % P.cxNivelLendaria === 0 ? 'lendaria' : n % P.cxNivelRara === 0 ? 'rara' : 'comum', m = inteiro(P.ecoSubir * n);
+      const q = caixaDoNivel(n, P), m = inteiro(P.ecoSubir * n);
       subiu.push({ nivel: n, moedas: m, caixa: q });
       caixas[q]++;
       for (const f of FOTOS) if (f.de === 'nivel' && n >= f.n && !p.fotos.includes(f.id)) p.fotos.push(f.id);
@@ -362,14 +481,42 @@ globalThis.VOO_ECONOMIA = (() => {
     // os números da carreira
     const N = p.numeros;
     if (!g.saiu) N.partidas++;
-    if (g.modo === 'equipe' && venceu) N.vitorias++;
+    if (vitoria) N.vitorias++;
     if (g.modo === 'missoes' && g.cumpriu) N.missoes++;
     N.abates += inteiro(g.abates);
     N.ases += inteiro(g.ases);
     N.tempo += inteiro(g.tempo);
+    N.tiros += inteiro(g.tiros);
+    N.misseis += inteiro(g.misseis);
+    N.foguetes += inteiro(g.foguetes);
+    N.medalhas += quantas;
+    N.melhorSerie = Math.max(N.melhorSerie, p.serie);
     if (g.modo === 'sobrevivencia') { N.melhorNivel = Math.max(N.melhorNivel, inteiro(g.niveis) + 1); N.melhorPontos = Math.max(N.melhorPontos, pontos); }
     const pat = patenteDe(depois.nivel, P);
-    return { linhas, moedas, desafios, moedasDesafios, todos, subiu, moedasNivel, total: moedas + moedasDesafios + moedasNivel, pontos, caixas, limite, primeira, antes, depois, patente: pat.k > patAntes.k ? pat.nome : null };
+    return { linhas, moedas, desafios, moedasDesafios, todos, subiu, moedasNivel, total: moedas + moedasDesafios + moedasNivel, pontos: pontos + valem, dasMedalhas: valem, caixas, limite, primeira, medalhas, serie: p.serie, serieAntes, venceu, vitoria, antes, depois, patente: pat.k > patAntes.k ? pat.nome : null };
+  }
+
+  // ---------- quase lá ----------
+  // O que a pessoa está mais perto de ganhar, para a tela inicial e para o fim da partida: primeiro o que já dá para pegar, depois o que
+  // falta menos. onde: a tela que resolve; parte: de 0 a 1; pronto: já é só pegar
+  function quaseLa(p, P, hoje, agora, disponiveis) {
+    const l = [], por = (tipo, onde, parte, pronto, mais) => l.push(Object.assign({ tipo, onde, parte: Math.max(0, Math.min(1, parte)), pronto: !!pronto }, mais));
+    const id = disponiveis.includes(p.meta) && !temCaca(p, p.meta) ? p.meta : ORDEM.find((x) => disponiveis.includes(x) && !temCaca(p, x)), n = nivelDe(p.xp, P);
+    if (id) {
+      const c = precoDe(p, id, P), falta = Math.max(0, c.preco - p.moedas);
+      por('caca', 'hangar', c.noNivel || c.preco === 0 ? (c.preco ? p.moedas / c.preco : 1) : Math.min(p.moedas / c.preco, (n.nivel - 1 + n.parte) / (c.nivel - 1)), !falta && (c.noNivel || c.preco === 0), { id, falta, preco: c.preco, nivel: c.nivel, noNivel: c.noNivel });
+    }
+    if (!p.treino && (P.treinoMoedas > 0 || P.treinoCaixas > 0)) por('treino', 'treino', 1, true, { moedas: inteiro(P.treinoMoedas), rara: inteiro(P.treinoCaixas) });
+    if (premioDoDia(p, P, hoje).pode) por('dia', 'premios', 1, true);
+    const b = caixaDaBase(p, P, agora);
+    por('base', 'caixas', b.parte, b.pode, { falta: b.falta });
+    // cada conquista e cada desafio contam uma vez só: o mais perto de cada tipo
+    const perto = (q) => q.sort((x, y) => y.parte - x.parte)[0], cs = conquistas(p, P).filter((c) => !c.tudo).map((c) => ({ id: c.id, nome: c.nome, texto: c.texto, feito: c.feito, meta: c.meta, moedas: c.moedas, parte: c.feito / c.meta, pode: c.pode }));
+    const c = perto(cs), d = perto(desafiosDoDia(p, P, hoje).filter((x) => !x.pago).map((x) => ({ texto: x.texto, feito: x.feito, meta: x.meta, moedas: x.moedas, parte: x.feito / x.meta })));
+    if (c) por('conquista', 'perfil', c.parte, c.pode, { id: c.id, nome: c.nome, texto: c.texto, feito: c.feito, meta: c.meta, moedas: c.moedas });
+    if (d) por('desafio', 'premios', d.parte, false, { texto: d.texto, feito: d.feito, meta: d.meta, moedas: d.moedas });
+    por('nivel', 'perfil', n.parte, false, { nivel: n.nivel + 1, falta: n.falta, caixa: caixaDoNivel(n.nivel + 1, P), moedas: inteiro(P.ecoSubir * (n.nivel + 1)) });
+    return l.sort((x, y) => y.pronto - x.pronto || y.parte - x.parte);
   }
 
   // ---------- quem já jogava antes do dinheiro ----------
@@ -410,5 +557,6 @@ globalThis.VOO_ECONOMIA = (() => {
     VERSAO, ORDEM, FICHAS, MELHORIAS, MAXIMO_MELHORIA, FORCAS, PINTURAS, CAIXAS, FOTOS, PATENTES, IGUAL, DESAFIOS,
     valores, diaDe, sorteioDe, novoPerfil, arrumar, pontosDoNivel, nivelDe, patenteDe, temCaca, precoDe, comprarCaca, ganharCaca, precoMelhoria, melhorar, forcaDe, forcaNoOnline,
     precoPintura, temPintura, comprarPintura, usarPintura, temFoto, abrirCaixa, dentroDaCaixa, premioDoDia, pegarPremio, desafiosDoDia, pagarPartida, chegada,
+    MEDALHAS, CONQUISTAS, conquistas, pegarConquista, caixaDaBase, pegarDaBase, pagarTreino, trilha, caixaDoNivel, melhoriasDe, poderDe, quaseLa,
   };
 })();

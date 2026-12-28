@@ -23,22 +23,23 @@ globalThis.VOO_TABELA = (() => {
   // na sobrevivência o piloto melhora do nível 1 ao 10; do 11 em diante fica como o do 10
   const porNivel = (inicio, fim, casas = 0) => (n) => +(inicio + (fim - inicio) * Math.min(1, (n - 1) / 9)).toFixed(casas);
   // --- Progresso: os caças na ordem em que aparecem no hangar. preço em moedas, peças para montar, nível para comprar; força em % da do
-  // F-16D (velocidade, curva, casco, tiro, radar) e quantos mísseis e flares ele leva a mais
+  // F-16D (velocidade, curva, casco, tiro, radar), quantos mísseis e flares ele leva a mais e o míssil teleguiado dele: a que distância
+  // trava (km), quantos km cada nível da melhoria Míssil soma e a velocidade (% da velocidade da tabela de voo)
   const PROGRESSO = ['progresso'];
   const CACAS_PROGRESSO = [
-    ['f16', 'F-16D', 0, 0, 1, 100, 100, 100, 100, 100, 0, 0],
-    ['f5', 'F-5M', 8000, 30, 2, 98, 106, 95, 102, 100, 0, 0],
-    ['f4', 'F-4', 15000, 45, 4, 106, 94, 115, 102, 100, 1, 0],
-    ['viper', 'F-16C', 24000, 65, 6, 103, 106, 100, 104, 104, 0, 0],
-    ['gripen', 'Gripen', 36000, 90, 9, 102, 110, 98, 104, 108, 0, 1],
-    ['f18', 'F/A-18F', 50000, 120, 12, 101, 105, 112, 106, 106, 1, 0],
-    ['f14', 'F-14', 68000, 150, 15, 110, 100, 112, 104, 112, 2, 0],
-    ['rafale', 'Rafale', 90000, 180, 18, 105, 112, 105, 108, 110, 1, 1],
-    ['typhoon', 'Typhoon', 115000, 210, 22, 110, 112, 105, 108, 110, 1, 1],
-    ['f15', 'F-15E', 145000, 250, 26, 114, 104, 118, 110, 112, 2, 0],
-    ['su35', 'Su-35', 180000, 300, 30, 110, 117, 112, 110, 110, 2, 1],
-    ['f22', 'F-22', 230000, 360, 35, 116, 116, 110, 112, 120, 2, 1],
-    ['su57', 'Su-57', 290000, 430, 40, 117, 118, 114, 114, 116, 2, 2],
+    ['f16', 'F-16D', 0, 0, 1, 100, 100, 100, 100, 100, 0, 0, 2, 0.2, 100],
+    ['f5', 'F-5M', 12000, 60, 2, 98, 106, 95, 102, 100, 0, 0, 2.1, 0.2, 101],
+    ['f4', 'F-4', 24000, 85, 4, 106, 94, 115, 102, 100, 1, 0, 2.4, 0.2, 102],
+    ['viper', 'F-16C', 38000, 115, 6, 103, 106, 100, 104, 104, 0, 0, 2.3, 0.22, 104],
+    ['gripen', 'Gripen', 54000, 150, 9, 102, 110, 98, 104, 108, 0, 1, 2.5, 0.22, 106],
+    ['f18', 'F/A-18F', 72000, 190, 12, 101, 105, 112, 106, 106, 1, 0, 2.6, 0.22, 108],
+    ['f14', 'F-14', 92000, 230, 15, 110, 100, 112, 104, 112, 2, 0, 3.2, 0.24, 112],
+    ['rafale', 'Rafale', 115000, 275, 18, 105, 112, 105, 108, 110, 1, 1, 2.8, 0.24, 114],
+    ['typhoon', 'Typhoon', 140000, 320, 22, 110, 112, 105, 108, 110, 1, 1, 2.9, 0.26, 117],
+    ['f15', 'F-15E', 170000, 370, 26, 114, 104, 118, 110, 112, 2, 0, 3, 0.26, 118],
+    ['su35', 'Su-35', 205000, 420, 30, 110, 117, 112, 110, 110, 2, 1, 3.1, 0.28, 121],
+    ['f22', 'F-22', 250000, 480, 35, 116, 116, 110, 112, 120, 2, 1, 3.3, 0.3, 125],
+    ['su57', 'Su-57', 300000, 550, 40, 117, 118, 114, 114, 116, 2, 2, 3.5, 0.3, 130],
   ];
   const PATENTES_NIVEL = [['Aspirante', 1], ['Tenente', 3], ['Capitão', 6], ['Major', 10], ['Tenente-coronel', 15], ['Coronel', 20], ['Brigadeiro', 26], ['Major-brigadeiro', 33], ['Tenente-brigadeiro', 41], ['Marechal do ar', 50]];
   const PINTURAS_PRECO = [['areia', 'Deserto', 3000], ['mata', 'Mata', 3000], ['marinha', 'Marinha', 4000], ['neve', 'Neve', 5000], ['noite', 'Noturna', 6000], ['vermelho', 'Vermelha', 8000], ['brasil', 'Brasil', 10000], ['tigre', 'Tigre', 14000], ['digital', 'Digital', 18000], ['ouro', 'Ouro', 40000]];
@@ -77,6 +78,7 @@ globalThis.VOO_TABELA = (() => {
       'Assistência de mira',
       v('assistSuave', 'Assistência suave: força máxima', '°/s', 25, 0, 180),
       v('assistSuaveRapidez', 'Assistência suave: rapidez', 'por s', 2, 0.1, 20),
+      v('assistDistancia', 'Assistência suave: até', 'm', 5500, 500, 15000),
       v('assistForte', 'Assistência forte: força máxima', '°/s', 90, 0, 360),
       v('assistForteRapidez', 'Assistência forte: rapidez', 'por s', 8, 0.1, 30),
       v('travaForca', 'Força da sua trava', '%', { sobrevivencia: porNivel(100, 40), equipe: 40, missoes: porMissao(100, 100, 100, 40, 100, 40), livre: 100 }, 0, 200),
@@ -98,7 +100,8 @@ globalThis.VOO_TABELA = (() => {
     ] },
     { id: 'missil', titulo: 'Míssil teleguiado', notas: { missoes: 'Nas missões, o seu só trava em caças: contra o que está no chão e no mar, use o míssil normal. Sem caça inimigo no ar, o botão dele fica apagado. Os mísseis dos lançadores do chão usam a velocidade, a curva, o tempo no ar e o dano daqui.' }, itens: [
       soCombate(v('missilTempo', 'Tempo para travar', 's', 1.2, 0.1, 10)),
-      soCombate(v('missilDistancia', 'Distância para travar', 'm', 5500, 500, 15000)),
+      soCombate(v('missilAlcance', 'Distância para travar: parte da distância do caça', '%', 100, 10, 500)),
+      Object.assign(v('missilOnline', 'Distância para travar no jogo online, igual para todos', 'km', 3.5, 0.5, 15), { modos: ['equipe'] }),
       v('missilVel', 'Velocidade', 'km/h', 5000, 1000, 12000),
       v('missilTempoVel', 'Tempo até a velocidade máxima', 's', 2.4, 0.2, 10),
       v('missilCurva', 'Curva do míssil', '°/s', 120, 10, 360),
@@ -142,6 +145,7 @@ globalThis.VOO_TABELA = (() => {
       v('pilotoPausa', 'Pausa entre rajadas', 's', { sobrevivencia: porNivel(4, 2, 1), equipe: 2.2, missoes: 3.6 }, 0.1, 20),
       v('pilotoPontaria', 'Pontaria: quanto antecipa o alvo', '%', { sobrevivencia: porNivel(30, 85), equipe: 75, missoes: 40 }, 0, 100),
       v('pilotoAntecipa', 'Pontaria: quanto conta com a curva do alvo', '%', { sobrevivencia: porNivel(0, 40), equipe: 40, missoes: 5 }, 0, 100),
+      v('pilotoTrava', 'Distância para travar o míssil', 'km', { sobrevivencia: porNivel(2, 3, 1), equipe: 2.5, missoes: 2.5 }, 0.3, 15),
       v('pilotoEspera', 'Espera entre lançamentos', 's', { sobrevivencia: porNivel(40, 22), equipe: 18, missoes: 38 }, 1, 120),
       v('pilotoMisseis', 'Mísseis no ar contra o mesmo alvo', '', { sobrevivencia: (n) => (n < 7 ? 1 : 2), equipe: 1, missoes: 1 }, 1, 10),
       'Defesa',
@@ -210,43 +214,68 @@ globalThis.VOO_TABELA = (() => {
       v('radarAlcance', 'Alcance do radar', 'km', 10, 2, 50),
     ] },
     // --- Progresso
-    { id: 'ganhos', titulo: 'Ganhos', modos: PROGRESSO, nota: 'As moedas que cada partida paga. No voo livre não há prêmio.', itens: [
-      'Em qualquer modo',
-      v('ecoPorPonto', 'Moedas por ponto', '', 1, 0, 20),
-      v('ecoTeto', 'Máximo por partida', 'moedas', 8000, 0, 1000000),
+    { id: 'ganhos', titulo: 'Ganhos', modos: PROGRESSO, nota: 'As moedas que cada partida paga. Os pontos e as medalhas não pagam moedas: fazem o piloto subir de nível. No voo livre não há prêmio.', itens: [
+      'Mata-mata 5 × 5 e online: a equipe que venceu',
+      v('ecoVitoria', '1º lugar na equipe', 'moedas', 500, 0, 100000),
+      v('ecoVitoria2', '2º lugar na equipe', 'moedas', 400, 0, 100000),
+      v('ecoVitoria3', '3º lugar na equipe', 'moedas', 300, 0, 100000),
+      v('ecoVitoria4', '4º lugar em diante', 'moedas', 200, 0, 100000),
+      'Mata-mata 5 × 5 e online: quem não venceu',
+      v('ecoDerrota', 'Equipe que perdeu, para todos', 'moedas', 50, 0, 100000),
+      v('ecoEmpate', 'Empate, para todos', 'moedas', 200, 0, 100000),
+      'Mata-mata 5 × 5 e online: a mais',
       v('ecoPrimeira', 'Primeira vitória do dia', 'vezes', 2, 1, 10),
-      'Mata-mata 5 × 5 e online',
-      v('ecoVitoria', 'Vitória', 'moedas', 400, 0, 100000),
-      v('ecoEmpate', 'Empate', 'moedas', 200, 0, 100000),
-      v('ecoDerrota', 'Derrota', 'moedas', 100, 0, 100000),
+      v('serieBonus', 'Cada vitória seguida, da segunda em diante, soma', '%', 10, 0, 200),
+      v('serieTeto', 'Vitórias seguidas: soma no máximo', '%', 50, 0, 1000),
       'Sobrevivência',
-      v('ecoNivelSobrev', 'Cada nível passado', 'moedas', 100, 0, 100000),
-      'Missões',
-      v('ecoMissao', 'Missão cumprida', 'moedas', 300, 0, 100000),
-      v('ecoEstrela', 'Cada estrela nova', 'moedas', 500, 0, 100000),
-      v('ecoEstrelaRep', 'Cada estrela repetida', 'moedas', 100, 0, 100000),
+      v('ecoNivelSobrev', 'Cada nível passado', 'moedas', 15, 0, 100000),
+      'Missões, da mais fácil à mais difícil',
+      ...MODOS.find((m) => m.id === 'missoes').nomes.map((nome, k) => v('ecoMissao' + (k + 1), 'Missão ' + (k + 1) + ': ' + nome, 'moedas', [20, 25, 30, 35, 40, 50][k], 0, 100000)),
+    ] },
+    { id: 'medalhas', titulo: 'Medalhas da batalha', modos: PROGRESSO, nota: 'Os pontos a mais que aparecem na hora, durante a partida, por uma jogada especial. Contam para o nível do piloto, não para o placar. Valem no mata-mata, no online, na sobrevivência e nas missões.', itens: [
+      'Abates seguidos',
+      v('medJanela', 'Tempo entre dois abates para valer como seguidos', 's', 12, 1, 60),
+      v('medDuplo', 'Abate duplo', 'pontos', 15, 0, 10000),
+      v('medTriplo', 'Abate triplo', 'pontos', 30, 0, 10000),
+      v('medMultiplo', 'Abate múltiplo: quatro ou mais', 'pontos', 50, 0, 10000),
+      'Abates sem cair',
+      v('medSeq3', 'Em chamas: 3 sem cair', 'pontos', 20, 0, 10000),
+      v('medSeq5', 'Imparável: 5 sem cair', 'pontos', 40, 0, 10000),
+      v('medSeq8', 'Lenda do céu: 8 sem cair', 'pontos', 80, 0, 10000),
+      'Jogadas',
+      v('medPrimeiro', 'Primeiro abate da partida', 'pontos', 10, 0, 10000),
+      v('medFoguete', 'Na mosca: abate com foguete', 'pontos', 15, 0, 10000),
+      v('medLonge', 'Longo alcance: míssil lançado de longe', 'pontos', 15, 0, 10000),
+      v('medLongeKm', 'Longo alcance: lançado a mais de', 'km', 1.8, 0.1, 20),
+      v('medVinganca', 'Vingança: derrubar quem derrubou você', 'pontos', 15, 0, 10000),
+      v('medFio', 'Por um fio: abate com o casco no fim', 'pontos', 20, 0, 10000),
+      v('medFioCasco', 'Por um fio: casco abaixo de', '%', 25, 1, 100),
+      'No fim da partida',
+      v('medLimpo', 'Intocável: vencer sem cair', 'pontos', 50, 0, 10000),
+      v('medMelhor', 'Melhor da partida', 'pontos', 50, 0, 10000),
+      v('medTeto', 'Máximo em medalhas por partida', 'pontos', 300, 0, 100000),
     ] },
     { id: 'niveis', titulo: 'Níveis', modos: PROGRESSO, nota: 'Os pontos das partidas somam e fazem o piloto subir de nível. O nível libera caças e dá a patente.', itens: [
       v('nivelPrimeiro', 'Pontos para chegar ao nível 2', 'pontos', 1000, 10, 100000),
       v('nivelAumento', 'Pontos a mais em cada nível seguinte', 'pontos', 500, 0, 100000),
-      v('ecoSubir', 'Moedas ao subir de nível, vezes o nível', 'moedas', 200, 0, 100000),
+      v('ecoSubir', 'Moedas ao subir de nível, vezes o nível', 'moedas', 100, 0, 100000),
       'Nível de cada patente',
       ...PATENTES_NIVEL.map(([nome, nivel], k) => v('patente' + k, nome, '', nivel, 1, 500)).slice(1),
     ] },
     { id: 'caixas', titulo: 'Caixas', modos: PROGRESSO, nota: 'As caixas só se ganham jogando: nunca são vendidas. O extra é uma pintura ou uma foto de perfil.', itens: [
       v('cxPorDia', 'Caixas ganhas em partidas por dia, no máximo', '', 6, 0, 100),
-      v('cxPecaSobra', 'Cada peça que sobra vira', 'moedas', 100, 0, 100000),
+      v('cxPecaSobra', 'Cada peça que sobra vira', 'moedas', 50, 0, 100000),
       'Caixa comum',
-      v('cxComumMoedasMin', 'Moedas, de', '', 200, 0, 1000000), v('cxComumMoedasMax', 'Moedas, até', '', 400, 0, 1000000),
-      v('cxComumPecasMin', 'Peças de avião, de', '', 2, 0, 1000), v('cxComumPecasMax', 'Peças de avião, até', '', 4, 0, 1000),
+      v('cxComumMoedasMin', 'Moedas, de', '', 100, 0, 1000000), v('cxComumMoedasMax', 'Moedas, até', '', 200, 0, 1000000),
+      v('cxComumPecasMin', 'Peças de avião, de', '', 1, 0, 1000), v('cxComumPecasMax', 'Peças de avião, até', '', 2, 0, 1000),
       v('cxComumExtra', 'Chance de vir um extra', '%', 5, 0, 100), v('cxComumGarante', 'Extra garantido a cada', 'caixas', 20, 1, 1000),
       'Caixa rara',
-      v('cxRaraMoedasMin', 'Moedas, de', '', 600, 0, 1000000), v('cxRaraMoedasMax', 'Moedas, até', '', 1000, 0, 1000000),
-      v('cxRaraPecasMin', 'Peças de avião, de', '', 6, 0, 1000), v('cxRaraPecasMax', 'Peças de avião, até', '', 10, 0, 1000),
+      v('cxRaraMoedasMin', 'Moedas, de', '', 300, 0, 1000000), v('cxRaraMoedasMax', 'Moedas, até', '', 500, 0, 1000000),
+      v('cxRaraPecasMin', 'Peças de avião, de', '', 3, 0, 1000), v('cxRaraPecasMax', 'Peças de avião, até', '', 5, 0, 1000),
       v('cxRaraExtra', 'Chance de vir um extra', '%', 20, 0, 100), v('cxRaraGarante', 'Extra garantido a cada', 'caixas', 5, 1, 1000),
       'Caixa lendária',
-      v('cxLendariaMoedasMin', 'Moedas, de', '', 2000, 0, 1000000), v('cxLendariaMoedasMax', 'Moedas, até', '', 3000, 0, 1000000),
-      v('cxLendariaPecasMin', 'Peças de avião, de', '', 20, 0, 1000), v('cxLendariaPecasMax', 'Peças de avião, até', '', 30, 0, 1000),
+      v('cxLendariaMoedasMin', 'Moedas, de', '', 1000, 0, 1000000), v('cxLendariaMoedasMax', 'Moedas, até', '', 1500, 0, 1000000),
+      v('cxLendariaPecasMin', 'Peças de avião, de', '', 8, 0, 1000), v('cxLendariaPecasMax', 'Peças de avião, até', '', 12, 0, 1000),
       v('cxLendariaExtra', 'Chance de vir um extra', '%', 100, 0, 100), v('cxLendariaGarante', 'Extra garantido a cada', 'caixas', 1, 1, 1000),
       'Quem ganha caixa',
       v('cxSobrevComum', 'Sobrevivência: níveis passados para a comum', '', 3, 1, 100),
@@ -254,27 +283,36 @@ globalThis.VOO_TABELA = (() => {
       v('cxNivelRara', 'Ao subir de nível: rara a cada', 'níveis', 5, 1, 100),
       v('cxNivelLendaria', 'Ao subir de nível: lendária a cada', 'níveis', 10, 1, 100),
     ] },
-    { id: 'premios', titulo: 'Prêmio do dia', modos: PROGRESSO, nota: 'Um prêmio por dia, em sete passos. Faltar um dia não volta ao começo. Depois do sétimo, começa de novo.', itens: [
+    { id: 'premios', titulo: 'Prêmios', modos: PROGRESSO, nota: 'Prêmio do dia: um por dia, em sete passos. Faltar um dia não volta ao começo. Depois do sétimo, começa de novo.', itens: [
       'Os sete passos',
-      v('dia1', 'Passo 1: moedas', '', 500, 0, 1000000),
+      v('dia1', 'Passo 1: moedas', '', 300, 0, 1000000),
       v('dia2', 'Passo 2: caixas comuns', '', 1, 0, 50),
-      v('dia3', 'Passo 3: moedas', '', 800, 0, 1000000),
-      v('dia4', 'Passo 4: peças de avião', '', 5, 0, 1000),
-      v('dia5', 'Passo 5: moedas', '', 1200, 0, 1000000),
+      v('dia3', 'Passo 3: moedas', '', 400, 0, 1000000),
+      v('dia4', 'Passo 4: peças de avião', '', 4, 0, 1000),
+      v('dia5', 'Passo 5: moedas', '', 600, 0, 1000000),
       v('dia6', 'Passo 6: caixas raras', '', 1, 0, 50),
       v('dia7', 'Passo 7: caixas lendárias', '', 1, 0, 50),
+      'Entrega da base',
+      v('baseHoras', 'Uma caixa comum de graça a cada', 'horas', 4, 0.1, 72),
+      'Treino',
+      v('treinoMoedas', 'Terminar o treino com o comandante', 'moedas', 500, 0, 100000),
+      v('treinoCaixas', 'Terminar o treino: caixas raras', '', 1, 0, 50),
       'Desafios do dia',
-      v('desafio1', 'Desafio fácil', 'moedas', 400, 0, 1000000),
-      v('desafio2', 'Desafio médio', 'moedas', 600, 0, 1000000),
-      v('desafio3', 'Desafio difícil', 'moedas', 800, 0, 1000000),
+      v('desafio1', 'Desafio fácil', 'moedas', 150, 0, 1000000),
+      v('desafio2', 'Desafio médio', 'moedas', 250, 0, 1000000),
+      v('desafio3', 'Desafio difícil', 'moedas', 400, 0, 1000000),
+      'Conquistas da carreira',
+      v('conquista1', 'Cada conquista de bronze', 'moedas', 150, 0, 1000000),
+      v('conquista2', 'Cada conquista de prata', 'moedas', 600, 0, 1000000),
+      v('conquista3', 'Cada conquista de ouro', 'moedas', 2000, 0, 1000000),
     ] },
-    { id: 'melhorias', titulo: 'Melhorias', modos: PROGRESSO, nota: 'Motor, Asas, Casco, Canhão e Radar: cada um sobe até o nível 5, só com moedas.', itens: [
+    { id: 'melhorias', titulo: 'Melhorias', modos: PROGRESSO, nota: 'Motor, Asas, Casco, Canhão, Radar e Míssil: cada um sobe até o nível 5, só com moedas. O Míssil não soma por cento: soma quilômetros à trava, e quanto ele soma está na página de cada caça.', itens: [
       v('melhoraGanho', 'Ganho por nível', '%', 2, 0, 50),
-      v('melhora1', 'Preço do nível 1', 'moedas', 1000, 0, 1000000),
-      v('melhora2', 'Preço do nível 2', 'moedas', 2000, 0, 1000000),
+      v('melhora1', 'Preço do nível 1', 'moedas', 500, 0, 1000000),
+      v('melhora2', 'Preço do nível 2', 'moedas', 1500, 0, 1000000),
       v('melhora3', 'Preço do nível 3', 'moedas', 3500, 0, 1000000),
-      v('melhora4', 'Preço do nível 4', 'moedas', 5500, 0, 1000000),
-      v('melhora5', 'Preço do nível 5', 'moedas', 8000, 0, 1000000),
+      v('melhora4', 'Preço do nível 4', 'moedas', 6000, 0, 1000000),
+      v('melhora5', 'Preço do nível 5', 'moedas', 9000, 0, 1000000),
       v('melhoraDegrau', 'Quanto o preço sobe de um caça para o seguinte', '%', 10, 0, 200),
       'Jogar online',
       v('onlineForca', 'Quanto da força a mais vale no online', '%', 0, 0, 100),
@@ -286,7 +324,7 @@ globalThis.VOO_TABELA = (() => {
       v('velhoTeto', 'Máximo', 'moedas', 20000, 0, 10000000),
       v('inicioCaixas', 'Caixas raras de boas-vindas, para todos', '', 1, 0, 50),
     ] },
-    ...CACAS_PROGRESSO.map(([id, nome, preco, pecas, nivel, vel, curva, casco, tiro, radar, misseis, flares], ordem) => ({ id: 'av_' + id, titulo: nome, modos: PROGRESSO, nota: ordem ? 'Força: 100% é a do F-16D, o caça de todos no começo.' : 'É o caça de todos no começo, de graça. A força dele é a medida dos outros: 100%.', itens: [
+    ...CACAS_PROGRESSO.map(([id, nome, preco, pecas, nivel, vel, curva, casco, tiro, radar, misseis, flares, trava, travaMais, mvel], ordem) => ({ id: 'av_' + id, titulo: nome, modos: PROGRESSO, nota: ordem ? 'Força: 100% é a do F-16D, o caça de todos no começo.' : 'É o caça de todos no começo, de graça. A força dele é a medida dos outros: 100%.', itens: [
       'Para ter o caça',
       v(id + '_preco', 'Preço cheio', 'moedas', preco, 0, 100000000),
       v(id + '_pecas', 'Peças para montar', '', pecas, 0, 10000),
@@ -299,6 +337,10 @@ globalThis.VOO_TABELA = (() => {
       v(id + '_radar', 'Radar: trava do míssil', '%', radar, 50, 300),
       v(id + '_misseis', 'Mísseis teleguiados a mais', '', misseis, 0, 20),
       v(id + '_flares', 'Flares a mais', '', flares, 0, 20),
+      'Míssil teleguiado dele',
+      v(id + '_trava', 'Trava a até, sem melhoria', 'km', trava, 0.3, 20),
+      v(id + '_travaMais', 'Cada nível da melhoria Míssil soma', 'km', travaMais, 0, 5),
+      v(id + '_mvel', 'Velocidade do míssil', '%', mvel, 50, 300),
     ] })),
   ];
 
@@ -319,15 +361,23 @@ globalThis.VOO_TABELA = (() => {
   function ajudaDoProgresso() {
     const RICO = { tipo: 'bom', texto: '▲ Maior = o jogador ganha mais' }, CARO = { tipo: 'dificil', texto: '▲ Maior = demora mais para conseguir' };
     const r = {}, por = (ids, selo, como, mais, menos, exemplo) => { for (const id of ids) r[id] = [selo, como, mais, menos, exemplo]; };
-    const dePartida = (t) => t.ecoPorPonto * 900 + t.ecoVitoria;
-    por(['ecoPorPonto'], RICO, 'Cada ponto feito na partida vira tantas moedas. 1% de vida tirada de um inimigo é 1 ponto; derrubar sozinho dá mais 30.', 'Todas as partidas pagam mais.', 'Todas as partidas pagam menos.', (t) => 'Uma vitória no 5 × 5 com 900 pontos paga ' + n(dePartida(t)) + ' moedas.');
-    por(['ecoTeto'], RICO, 'O máximo de moedas que uma partida só pode pagar.', 'Partidas muito longas rendem mais.', 'Partidas muito longas param de render antes.');
-    por(['ecoPrimeira'], RICO, 'Na primeira vitória de cada dia, as moedas da partida são multiplicadas por este número.', 'Vale mais a pena voltar todo dia.', 'Voltar todo dia faz menos diferença. Com 1, não há bônus.');
-    por(['ecoVitoria', 'ecoEmpate', 'ecoDerrota'], RICO, 'Moedas a mais no fim do mata-mata, além das moedas dos pontos.', 'O resultado pesa mais.', 'O resultado pesa menos.');
-    por(['ecoNivelSobrev'], RICO, 'Na sobrevivência, moedas a mais por cada nível passado, além das moedas dos pontos.', 'Ir longe paga mais.', 'Ir longe paga menos.');
-    por(['ecoMissao'], RICO, 'Moedas por cumprir uma missão, além das moedas dos pontos.', 'As missões pagam mais.', 'As missões pagam menos.');
-    por(['ecoEstrela'], RICO, 'Moedas por cada estrela que o jogador ainda não tinha naquela missão.', 'Fazer as três estrelas paga mais.', 'Fazer as três estrelas paga menos.');
-    por(['ecoEstrelaRep'], RICO, 'Moedas por cada estrela feita de novo numa missão já vencida.', 'Repetir missão paga mais.', 'Repetir missão paga menos.');
+    por(['ecoPrimeira'], RICO, 'Na primeira vitória de cada dia no mata-mata (ou no online), as moedas da partida são multiplicadas por este número.', 'Vale mais a pena voltar todo dia.', 'Voltar todo dia faz menos diferença. Com 1, não há bônus.', (t) => 'O 1º lugar na primeira vitória do dia recebe ' + n(t.ecoVitoria * t.ecoPrimeira) + ' moedas.');
+    por(['serieBonus'], RICO, 'Quem vence um mata-mata atrás do outro ganha mais: a segunda vitória seguida paga esta parte a mais, a terceira o dobro dela, e assim por diante. Perder ou sair no meio zera a sequência; sobrevivência e missões não mexem nela.', 'Vencer em sequência vale mais.', 'Vencer em sequência vale menos. Com 0, não há bônus.', (t) => 'Na quarta vitória seguida, a partida paga ' + n(Math.min(t.serieTeto, 3 * t.serieBonus)) + '% a mais.');
+    por(['serieTeto'], RICO, 'Até quanto o bônus das vitórias seguidas pode chegar.', 'Sequências longas pagam mais.', 'O bônus para de crescer antes.');
+    por(['medJanela'], { tipo: 'bom', texto: '▲ Maior = mais medalhas' }, 'Derrubando outro caça dentro deste tempo, vale como abate duplo; mais um, triplo; e assim por diante.', 'Fica mais fácil fazer abates seguidos.', 'É preciso derrubar mais depressa.');
+    por(['medDuplo', 'medTriplo', 'medMultiplo', 'medSeq3', 'medSeq5', 'medSeq8', 'medPrimeiro', 'medFoguete', 'medLonge', 'medVinganca', 'medFio', 'medLimpo', 'medMelhor'], RICO, 'Os pontos desta medalha. Ela aparece na hora, embaixo do placar, e o total entra no fim da partida, na conta do nível.', 'A jogada vale mais.', 'A jogada vale menos.');
+    por(['medLongeKm'], CARO, 'De quantos quilômetros o míssil precisa sair para o abate valer como de longo alcance.', 'É preciso lançar de mais longe.', 'Vale também de mais perto.');
+    por(['medFioCasco'], RICO, 'Com menos casco que isto, um abate vale como por um fio.', 'Fica mais fácil de ganhar.', 'Fica mais difícil de ganhar.');
+    por(['medTeto'], RICO, 'O máximo de pontos que as medalhas podem somar numa partida só.', 'Partidas longas rendem mais pontos.', 'As medalhas param de contar antes.');
+    por(['baseHoras'], CARO, 'De quantas em quantas horas chega uma caixa comum de graça. Só uma fica esperando: a contagem recomeça quando o jogador pega.', 'As caixas de graça demoram mais.', 'As caixas de graça chegam mais vezes.', (t) => 'Até ' + n(Math.floor(24 / t.baseHoras)) + ' por dia, para quem volta toda hora.');
+    por(['treinoMoedas'], RICO, 'Quem termina o treino com o comandante recebe estas moedas, uma vez só.', 'O piloto novo começa com mais dinheiro.', 'Começa com menos dinheiro.');
+    por(['treinoCaixas'], RICO, 'Quem termina o treino com o comandante recebe estas caixas raras, uma vez só.', 'O piloto novo começa com mais prêmios.', 'Começa com menos prêmios.');
+    por(['conquista1', 'conquista2', 'conquista3'], RICO, 'Cada conquista da carreira tem três graus. Ao chegar em cada um, o jogador pega estas moedas.', 'A carreira rende mais.', 'A carreira rende menos.');
+    por(['ecoVitoria', 'ecoVitoria2', 'ecoVitoria3', 'ecoVitoria4'], RICO, 'O que recebe quem ficou neste lugar na equipe que venceu. O lugar é pelos pontos, o mesmo do placar do fim, contando os pilotos do computador. No online em que cada um joga por si, os três primeiros recebem como os três primeiros lugares.', 'Este lugar paga mais.', 'Este lugar paga menos.');
+    por(['ecoDerrota'], RICO, 'O que cada piloto da equipe que perdeu recebe, em qualquer lugar. No online em que cada um joga por si, é o que recebem do 4º lugar em diante.', 'Perder dói menos.', 'Perder dói mais.');
+    por(['ecoEmpate'], RICO, 'O que cada piloto recebe quando as duas equipes terminam com os mesmos pontos.', 'O empate paga mais.', 'O empate paga menos.');
+    por(['ecoNivelSobrev'], RICO, 'Na sobrevivência, as moedas de cada nível passado.', 'Ir longe paga mais.', 'Ir longe paga menos.', (t) => 'Passar 10 níveis paga ' + n(t.ecoNivelSobrev * 10) + ' moedas.');
+    por([1, 2, 3, 4, 5, 6].map((k) => 'ecoMissao' + k), RICO, 'As moedas de cumprir esta missão, toda vez que ela for cumprida.', 'A missão paga mais.', 'A missão paga menos.');
     const total = (t, k) => { let s = 0; for (let i = 1; i < k; i++) s += t.nivelPrimeiro + t.nivelAumento * (i - 1); return s; };
     por(['nivelPrimeiro'], CARO, 'Quantos pontos o piloto precisa somar para sair do nível 1.', 'Demora mais para passar do primeiro nível.', 'Passa do primeiro nível mais depressa.', (t) => 'Chegar ao nível 10 pede ' + n(total(t, 10)) + ' pontos somados.');
     por(['nivelAumento'], CARO, 'Cada nível pede tantos pontos a mais que o anterior.', 'Os níveis altos ficam bem mais demorados.', 'Os níveis altos chegam mais depressa.', (t) => 'Do nível 9 para o 10 são ' + n(t.nivelPrimeiro + t.nivelAumento * 8) + ' pontos.');
@@ -346,7 +396,7 @@ globalThis.VOO_TABELA = (() => {
     por(['dia1', 'dia2', 'dia3', 'dia4', 'dia5', 'dia6', 'dia7'], RICO, 'O que o jogador recebe neste passo do prêmio do dia.', 'Voltar todo dia rende mais.', 'Voltar todo dia rende menos.');
     por(['desafio1', 'desafio2', 'desafio3'], RICO, 'As moedas de cada um dos três desafios do dia. Quem faz os três ganha também uma caixa rara.', 'O desafio paga mais.', 'O desafio paga menos.');
     por(['melhoraGanho'], RICO, 'Quanto cada nível de melhoria deixa o caça mais forte naquilo.', 'Melhorar o caça faz mais diferença.', 'Melhorar o caça faz menos diferença.', (t) => 'Com o motor no nível 5, o caça fica ' + n(t.melhoraGanho * 5, 1) + '% mais rápido.');
-    por(['melhora1', 'melhora2', 'melhora3', 'melhora4', 'melhora5'], CARO, 'O preço deste nível no F-16D. Nos outros caças ele sobe aos poucos.', 'Melhorar custa mais.', 'Melhorar custa menos.', (t) => 'Um caça inteiro, com tudo no 5, custa ' + n(5 * (t.melhora1 + t.melhora2 + t.melhora3 + t.melhora4 + t.melhora5)) + ' moedas no F-16D.');
+    por(['melhora1', 'melhora2', 'melhora3', 'melhora4', 'melhora5'], CARO, 'O preço deste nível no F-16D. Nos outros caças ele sobe aos poucos.', 'Melhorar custa mais.', 'Melhorar custa menos.', (t) => 'Um caça inteiro, com tudo no 5, custa ' + n(6 * (t.melhora1 + t.melhora2 + t.melhora3 + t.melhora4 + t.melhora5)) + ' moedas no F-16D.');
     por(['melhoraDegrau'], CARO, 'Quanto a melhoria encarece de um caça para o seguinte da lista.', 'Os caças do fim da lista ficam caros de melhorar.', 'Todos ficam com preços parecidos.');
     por(['onlineForca'], { tipo: 'neutro', texto: '◆ Com 0, todos os caças são iguais no online' }, 'No jogo online contra outras pessoas, quanto da vantagem dos caças melhores vale. 100% é a força inteira.', 'Quem tem caça melhor leva vantagem sobre os outros.', 'A partida fica mais justa. Com 0, só a pontaria decide.');
     por(PINTURAS_PRECO.map((x) => 'tinta_' + x[0]), CARO, 'O preço da pintura no hangar. Ela também pode sair de uma caixa.', 'Fica mais difícil de comprar.', 'Fica mais fácil de comprar.');
@@ -362,6 +412,9 @@ globalThis.VOO_TABELA = (() => {
       por([id + '_tiro'], MAIOR, 'A força do tiro da metralhadora deste caça.', 'Derruba com menos tiros.', 'Precisa de mais tiros.', (t) => 'Cada tiro tira ' + n(t.danoTiro * t[id + '_tiro'] / 100, 2) + '%.');
       por([id + '_radar'], MAIOR, 'A rapidez para travar o míssil teleguiado.', 'O míssil trava mais depressa.', 'O míssil demora mais para travar.', (t) => 'Trava em ' + n(t.missilTempo * 100 / t[id + '_radar'], 2) + ' s.');
       por([id + '_misseis'], MAIOR, 'Quantos mísseis teleguiados ele leva além da quantidade normal.', 'Mais mísseis.', 'Menos mísseis.', (t) => 'Leva ' + n(t.missilQtd + t[id + '_misseis']) + ' ao todo.');
+      por([id + '_trava'], MAIOR, 'A que distância o míssil dele trava num inimigo, sem nenhuma melhoria.', 'Lança de mais longe.', 'Precisa chegar mais perto.', (t) => 'Com a melhoria Míssil no 5, trava a ' + n(t[id + '_trava'] + 5 * t[id + '_travaMais'], 2) + ' km.');
+      por([id + '_travaMais'], MAIOR, 'Quantos quilômetros cada nível da melhoria Míssil soma à trava.', 'Melhorar o míssil faz mais diferença.', 'Melhorar o míssil faz menos diferença.');
+      por([id + '_mvel'], MAIOR, 'A velocidade do míssil dele: 100% é a da tabela de voo. A curva do míssil cresce junto, para ele não passar direto.', 'Chega mais rápido, e o inimigo tem menos tempo para fugir.', 'O inimigo tem mais tempo para fugir.', (t) => 'Voa a ' + n(t.missilVel * t[id + '_mvel'] / 100) + ' km/h.');
       por([id + '_flares'], MAIOR, 'Quantas salvas de flares ele leva além da quantidade normal.', 'Escapa de mais mísseis.', 'Escapa de menos mísseis.', (t) => 'Leva ' + n(t.flaresQtd + t[id + '_flares']) + ' ao todo.');
     }
     return r;
@@ -432,6 +485,8 @@ globalThis.VOO_TABELA = (() => {
     assistSuaveRapidez: [MAIS_AJUDA, 'O quanto do desvio a assistência suave corrige em 1 segundo. Quanto mais perto do centro, mais suave ela fica.',
       'Chega ao centro mais depressa.', 'Vai ao centro bem devagar.',
       (t) => `Com o inimigo a 10° do nariz, ela gira ${n(Math.min(10 * t.assistSuaveRapidez, t.assistSuave), 1)}°/s; a 2°, gira ${n(Math.min(2 * t.assistSuaveRapidez, t.assistSuave), 1)}°/s.`],
+    assistDistancia: [MAIS_AJUDA, 'Até que distância a assistência suave puxa o nariz do seu caça para o inimigo que está no círculo. Não depende do míssil.',
+      'Ajuda a mirar de mais longe.', 'Só ajuda a mirar de perto.'],
     assistForte: [MAIS_AJUDA, 'Com a metralhadora travada, o nariz segue sozinho o ponto onde os tiros vão encontrar o inimigo. Este número é o limite dessa força. Os caças do computador também têm.',
       'A mira fica mais grudada no alvo, a sua e a deles.', 'Fica mais fácil o alvo escapar da mira travada. Com 0, ela desliga.',
       (t) => `É ${n(t.assistForte / t.curvaNormal * 100)}% da curva normal do caça.`],
@@ -476,9 +531,11 @@ globalThis.VOO_TABELA = (() => {
 
     missilTempo: [MENOR, 'Quantos segundos o inimigo precisa ficar dentro do círculo para o míssil travar. Vale também para eles contra você.',
       'Demora mais para travar, e fica mais fácil fugir do círculo.', 'Trava quase na hora, para todos.'],
-    missilDistancia: [MAIOR, 'A maior distância em que o míssil trava. É também o círculo de dentro do radar.',
-      'Trava de mais longe, para você e para eles.', 'É preciso chegar mais perto para lançar.'],
-    missilVel: [DEPENDE, 'A velocidade máxima do míssil.',
+    missilAlcance: [MAIOR, 'Cada caça trava o míssil a uma distância diferente, que está na página Progresso e cresce com a melhoria Míssil. Este número aumenta ou diminui a de todos os seus caças neste jogo. É também o círculo de dentro do radar.',
+      'Trava de mais longe.', 'É preciso chegar mais perto para lançar.', (t) => `Um caça que trava a 2 km passa a travar a ${n(2 * t.missilAlcance / 100, 2)} km.`],
+    missilOnline: [MAIOR, 'Jogando online, o míssil de todo mundo trava a esta distância, qualquer que seja o caça.',
+      'Todos travam de mais longe.', 'Todos precisam chegar mais perto para lançar.'],
+    missilVel: [DEPENDE, 'A velocidade máxima do míssil do F-16D, dos caças do computador e dos lançadores do chão. O dos outros caças é mais rápido, conforme a página Progresso, e a curva dele cresce junto.',
       'Chega mais rápido e sobra menos tempo para reagir, mas a curva fica mais aberta e ele passa direto com mais facilidade.', 'Dá mais tempo para fugir, mas a curva dele fica mais fechada.',
       (t) => `Anda ${n(t.missilVel / 3.6)} m a cada segundo.`],
     missilTempoVel: [MENOR, 'Quantos segundos o míssil leva para sair da velocidade do caça até a velocidade máxima dele.',
@@ -548,6 +605,8 @@ globalThis.VOO_TABELA = (() => {
       'Ele acerta mais, mesmo com você em movimento.', 'Os tiros dele passam mais atrás de você.'],
     pilotoAntecipa: [PILOTO_MAIOR, 'O quanto o piloto conta com a curva que o alvo está fazendo. Com 0%, ele mira como se o alvo fosse seguir reto.',
       'Ele continua acertando mesmo com você em curva.', 'Fazer uma curva já basta para sair dos tiros dele.'],
+    pilotoTrava: [PILOTO_MAIOR, 'A que distância o míssil dos pilotos do computador trava, os inimigos e os da sua equipe.',
+      'Eles lançam de mais longe.', 'Eles precisam chegar mais perto para lançar.'],
     pilotoEspera: [PILOTO_MENOR, 'Quantos segundos, em média, o piloto espera entre um lançamento e outro, de míssil e de foguete.',
       'Ele lança menos.', 'Ele lança mais seguido.'],
     pilotoMisseis: [PILOTO_MAIOR, 'Quantos mísseis dos pilotos podem estar no ar ao mesmo tempo contra o mesmo alvo.',

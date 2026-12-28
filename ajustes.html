@@ -9,8 +9,12 @@
 <link rel="icon" type="image/png" href="icones/voo9-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Teko:wght@500;600;700&display=swap">
+<!-- As letras vêm do site do Google SEM segurar a abertura (media="print" até chegarem): com internet ruim o jogo abre com as de reserva, do próprio aparelho, e troca depois. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Teko:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
+/* Letras de reserva (enquanto as do jogo não chegam, ou sem internet): as do aparelho, estreitadas para ocupar o lugar da Teko sem sair da tela */
+@font-face { font-family: "Reserva estreita"; src: local("Roboto Condensed"), local("RobotoCondensed-Regular"), local("Arial Narrow"), local("ArialNarrow"); size-adjust: 72%; ascent-override: 133%; descent-override: 66%; line-gap-override: 0%; }
+@font-face { font-family: "Reserva comum"; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"), local("Arial"), local("ArialMT"), local("Helvetica Neue"), local("Segoe UI"); size-adjust: 62%; ascent-override: 154.5%; descent-override: 76.6%; line-gap-override: 0%; }
 /* Tabela de ajustes: mesma cara da capa do jogo, feita para usar no celular */
 :root {
   --fundo: #0a0f17;
@@ -29,7 +33,7 @@
   --verde-fundo: rgba(124, 255, 138, 0.13);
   --fonte-rotulo: "B612", "Segoe UI", system-ui, sans-serif;
   --fonte-numero: "B612 Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --fonte-titulo: "Teko", "Arial Narrow", Impact, sans-serif;
+  --fonte-titulo: "Teko", "Reserva estreita", "Reserva comum", "Arial Narrow", sans-serif;
   --largura: 880px;
   --lado: max(14px, env(safe-area-inset-left, 0px));
   color-scheme: dark;
@@ -204,7 +208,7 @@ main { padding-top: 10px; }
   </div>
 </footer>
 
-<script src="valores.js?v=11.0"></script>
+<script src="valores.js?v=12.0"></script>
 <script>
 (() => {
   'use strict';

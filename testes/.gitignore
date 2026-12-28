@@ -1,0 +1,4 @@
+# o histórico das rodadas e o aviso de versão em montagem ficam só no computador. Programa .exe não tem mais (28/12/2026: um travou o computador)
+*.exe
+historico/
+onde.json

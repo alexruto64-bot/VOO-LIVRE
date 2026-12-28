@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes Voo Livre</title>
+<link rel="icon" href="/icone.png?s=__SENHA__">
+<style>
+:root {
+  --fundo: #070d15; --painel: #0f1926; --painel-claro: #142132; --borda: rgba(136, 194, 232, 0.16); --linha: rgba(136, 194, 232, 0.09);
+  --texto: #eaf3fa; --medio: #a9bfd1; --claro: #7690a5; --ciano: #74e0ff; --ambar: #ffb547; --verde: #4fe08f; --vermelho: #ff6a5c;
+  --titulo: "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; scrollbar-color: #2b4058 var(--fundo); }
+html, body { margin: 0; min-height: 100%; background: var(--fundo); color: var(--texto); font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, li:focus-visible, tr:focus-visible { outline: 2px solid var(--ciano); outline-offset: 2px; }
+h1, h2, h3, .botao, .aba { font-family: var(--titulo); font-stretch: 75%; }
+/* o alto: a cidade ao entardecer, que é a capa do jogo */
+.alto { position: relative; height: 232px; overflow: hidden; }
+.alto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
+.alto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 13, 21, 0.24) 0%, rgba(7, 13, 21, 0.3) 45%, var(--fundo) 100%), linear-gradient(90deg, rgba(7, 13, 21, 0.78), rgba(7, 13, 21, 0) 62%); }
+.marca { position: absolute; z-index: 1; left: 0; right: 0; top: 34px; max-width: 1100px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; gap: 18px; }
+.marca > img { width: 76px; height: 76px; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55)); }
+.marca p { margin: 0; }
+.olho { font: 600 15px/1 var(--titulo); font-stretch: 75%; letter-spacing: 0.34em; text-transform: uppercase; color: var(--ambar); }
+h1 { margin: 5px 0 6px; font-size: 50px; line-height: 0.92; letter-spacing: 0.015em; text-transform: uppercase; transform: skewX(-6deg); transform-origin: left bottom; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.6); }
+.frase { color: #d5e4ef; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+.marca .versao { margin-left: auto; align-self: flex-start; text-align: right; font: 600 21px/1.1 var(--titulo); font-stretch: 75%; letter-spacing: 0.05em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+.versao small { display: block; font: 400 12px/1.4 "Segoe UI", sans-serif; letter-spacing: 0; color: #d5e4ef; }
+main { position: relative; z-index: 2; max-width: 1100px; margin: -72px auto 0; padding: 0 28px 56px; }
+/* o placar */
+.placar { display: grid; grid-template-columns: 104px 1fr 270px; gap: 24px; align-items: center; padding: 20px 22px; background: linear-gradient(180deg, rgba(21, 35, 53, 0.97), rgba(13, 23, 36, 0.98)); border: 1px solid var(--borda); border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.anel { position: relative; width: 104px; height: 104px; display: grid; place-items: center; font: 600 34px/1 var(--titulo); font-stretch: 75%; color: var(--cor, var(--claro)); }
+.anel svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.anel circle { fill: none; stroke-width: 7; stroke: rgba(136, 194, 232, 0.14); }
+.anel circle + circle { stroke: var(--cor, transparent); stroke-linecap: round; transition: stroke-dashoffset 0.6s; }
+.anel small { display: block; margin-top: 4px; font: 400 11px/1 "Segoe UI", sans-serif; color: var(--claro); text-align: center; }
+.anel div { text-align: center; padding-top: 3px; }
+.certo { --cor: var(--verde); } .errado { --cor: var(--vermelho); } .rodando { --cor: var(--ciano); }
+.placar h2 { margin: 0; font-size: 31px; line-height: 1; letter-spacing: 0.02em; }
+.placar p { margin: 7px 0 0; color: var(--medio); }
+.agora { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.agora span { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 3px; background: rgba(116, 224, 255, 0.1); color: #c9f2ff; font-size: 12.5px; }
+.botao { width: 100%; min-height: 76px; padding: 8px 16px 6px; border: 0; background: linear-gradient(180deg, #ffd27d, #ff9f2e); color: #211200; font-size: 25px; font-weight: 600; letter-spacing: 0.045em; text-transform: uppercase; line-height: 1.05; text-wrap: balance; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); transition: filter 0.15s; }
+.botao:hover:not(:disabled) { filter: brightness(1.09); } .botao:active:not(:disabled) { filter: brightness(0.92); }
+.botao:disabled { background: #2a3a4c; color: var(--claro); cursor: default; }
+.botao.para { background: #34475c; color: #fff; }
+.recado { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--ambar); background: rgba(255, 181, 71, 0.1); color: #ffe0ae; }
+/* as abas */
+.abas { display: flex; gap: 4px; margin: 28px 0 16px; border-bottom: 1px solid var(--borda); }
+.aba { padding: 9px 16px 7px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--claro); font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; }
+.aba:hover { color: var(--texto); } .aba.ativa { color: var(--texto); border-bottom-color: var(--ambar); }
+/* a lista */
+.grupo { margin: 0 0 18px; border: 1px solid var(--borda); border-radius: 6px; background: var(--painel); overflow: hidden; }
+.grupo h3 { display: flex; justify-content: space-between; margin: 0; padding: 10px 18px 8px; background: var(--painel-claro); color: var(--ciano); font-size: 19px; line-height: 1.2; letter-spacing: 0.055em; text-transform: uppercase; }
+.grupo h3 span { color: var(--claro); font: 400 12.5px/1.8 "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; }
+.grupo.ruim { border-color: rgba(255, 106, 92, 0.5); } .grupo.ruim h3 { background: rgba(255, 106, 92, 0.13); color: #ffb0a7; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: 22px 1fr auto 34px; gap: 14px; align-items: start; padding: 11px 12px 11px 18px; border-top: 1px solid var(--linha); cursor: pointer; }
+li:hover { background: rgba(116, 224, 255, 0.035); }
+li b { font-weight: 600; }
+li p { margin: 2px 0 0; color: var(--claro); font-size: 12.8px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+li.aberto p { display: block; color: var(--medio); }
+li small { display: none; margin-top: 5px; color: var(--claro); font-size: 12px; } li.aberto small { display: block; } li small em { font-style: normal; color: var(--ambar); }
+li pre { margin: 8px 0 2px; padding: 9px 12px; border-left: 3px solid var(--vermelho); background: rgba(255, 106, 92, 0.1); color: #ffd3cd; font: 12.5px/1.5 "Segoe UI", sans-serif; white-space: pre-wrap; word-break: break-word; }
+.bola { width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 "Segoe UI", sans-serif; color: #06120b; background: rgba(136, 194, 232, 0.16); }
+.passou .bola { background: var(--verde); } .falhou .bola, .erro .bola { background: var(--vermelho); color: #2a0602; }
+.vai .bola { background: none; border: 3px solid rgba(116, 224, 255, 0.25); border-top-color: var(--ciano); animation: gira 0.9s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.lado { text-align: right; font-size: 12.5px; color: var(--claro); white-space: nowrap; }
+.lado strong { display: block; font-weight: 600; color: var(--medio); } .passou .lado strong { color: var(--verde); } .falhou .lado strong, .erro .lado strong { color: var(--vermelho); } .vai .lado strong { color: var(--ciano); }
+.so { width: 32px; height: 32px; padding: 0 0 0 2px; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--claro); opacity: 0.55; }
+.so svg { width: 12px; height: 12px; fill: currentColor; } li:hover .so { opacity: 1; border-color: var(--borda); } .so:hover { color: var(--ambar); } .so:disabled { visibility: hidden; }
+/* histórico e explicação */
+table { width: 100%; border-collapse: collapse; } th, td { padding: 10px 18px; text-align: left; border-top: 1px solid var(--linha); font-size: 13.5px; } thead th { border-top: 0; background: var(--painel-claro); color: var(--claro); font-weight: 600; font-size: 12.5px; }
+tbody tr { cursor: pointer; } tbody tr:hover td { background: rgba(116, 224, 255, 0.04); }
+.bom { color: var(--verde); font-weight: 600; } .mau { color: var(--vermelho); font-weight: 600; } .meio { color: var(--ambar); font-weight: 600; }
+.cinza { padding: 7px 16px; border: 1px solid var(--borda); border-radius: 4px; background: var(--painel-claro); } .cinza:hover { border-color: var(--ciano); }
+.vazio { padding: 30px; text-align: center; color: var(--claro); }
+.explica { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .explica .grupo { margin: 0; } .explica div div { padding: 14px 18px 18px; color: var(--medio); } .explica p { margin: 0 0 8px; } .explica p:last-child { margin: 0; } .explica .cinza { margin: 8px 8px 0 0; color: var(--texto); }
+.volta { margin-bottom: 14px; }
+#fechado { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgba(7, 13, 21, 0.94); text-align: center; font-size: 16px; color: var(--medio); }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { .placar { grid-template-columns: 84px 1fr; } .placar .botao { grid-column: 1 / -1; min-height: 58px; } .explica { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .vai .bola { animation-duration: 3s; } }
+</style>
+</head>
+<body>
+<header class="alto">
+  <img src="/capa.webp?s=__SENHA__" alt="">
+  <div class="marca">
+    <img src="/icone.png?s=__SENHA__" alt="">
+    <div><p class="olho">Voo Livre</p><h1>Testes do jogo</h1><p class="frase">Confere o jogo inteiro sozinho: voo, armas, telas, moedas, treino e online.</p></div>
+    <p class="versao" id="versao"></p>
+  </div>
+</header>
+<main>
+  <section class="placar" id="placar" aria-live="polite">
+    <div class="anel"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="47"/><circle id="arco" cx="52" cy="52" r="47" stroke-dasharray="295.3" stroke-dashoffset="295.3"/></svg><div id="miolo"></div></div>
+    <div id="dizer"></div>
+    <button class="botao" id="rodar">Rodar todos os testes</button>
+  </section>
+  <p class="recado" id="recado" hidden></p>
+  <nav class="abas"><button class="aba ativa" data-aba="testes">Testes</button><button class="aba" data-aba="historico">Histórico</button><button class="aba" data-aba="como">Como funciona</button></nav>
+  <section id="aba"></section>
+</main>
+<div id="fechado" hidden><div>O programa dos testes foi fechado.<br>Abra de novo pelo atalho <b>Testes Voo Livre</b> da área de trabalho.</div></div>
+<script>
+const $ = (id) => document.getElementById(id), S = '__SENHA__', ORIGEM = { botao: 'você, pelo botão', claude: 'Claude', subida: 'antes de subir' };
+const api = (caminho, corpo) => fetch(caminho + (caminho.includes('?') ? '&' : '?') + 's=' + S, corpo === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).then((r) => r.json());
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const pinta = (el, html) => { if (el.feito !== html) { el.feito = html; el.innerHTML = html; } };
+const dura = (ms) => { const s = Math.max(1, Math.round(ms / 1000)); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min' + (s % 60 ? ' ' + s % 60 + ' s' : ''); };
+const cerca = (s) => (s < 50 ? 'menos de 1 minuto' : 'uns ' + Math.max(1, Math.round(s / 60)) + (Math.round(s / 60) > 1 ? ' minutos' : ' minuto'));
+function quando(iso) {
+  const d = new Date(iso), h = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), dia = (k) => new Date(Date.now() - k * 864e5).toDateString();
+  return (d.toDateString() === dia(0) ? 'hoje' : d.toDateString() === dia(1) ? 'ontem' : d.toLocaleDateString('pt-BR')) + ', ' + h;
+}
+const vezes = (n, um, varios) => n.toLocaleString('pt-BR') + ' ' + (n === 1 ? um : varios);
+let est = null, aba = 'testes', aberta = null, historico = null;
+const abertos = new Set();
+
+// o resultado que vale agora para um teste: o desta rodada, se ele está nela; senão, o da última vez
+function situacao(t) {
+  const r = est.rodando;
+  if (r && r.lista.includes(t.id)) return r.parcial.find((x) => x.id === t.id) || { situacao: r.agora.includes(t.id) ? 'vai' : 'fila' };
+  return est.resultados[t.id] || { situacao: 'nunca' };
+}
+function placar() {
+  const r = est.rodando, total = est.testes.length, vale = est.testes.map(situacao), ruins = vale.filter((x) => x.situacao === 'falhou' || x.situacao === 'erro').length, nunca = vale.filter((x) => x.situacao === 'nunca').length, u = est.ultima;
+  let classe = '', arco = 0, miolo = '–', titulo, texto, agora = '';
+  if (r) {
+    classe = r.falhas ? 'errado' : 'rodando'; arco = r.feitos / r.total; miolo = r.feitos + '<small>de ' + r.total + '</small>';
+    titulo = r.origem === 'subida' ? 'Conferindo a versão que vai subir' : 'Conferindo o jogo...';
+    texto = (r.falhas ? vezes(r.falhas, 'com problema', 'com problema') + ' até agora. ' : '') + 'Falta' + (r.faltam < 90 ? ' ' : 'm ') + cerca(r.faltam) + (r.minha ? '' : ' (quem mandou rodar: ' + ORIGEM[r.origem] + ')') + '.';
+    agora = '<div class="agora">' + r.agora.map((id) => { const t = est.testes.find((x) => x.id === id); return '<span>' + esc(t ? t.nome.split(':')[0] : id) + '</span>'; }).join('') + '</div>';
+  } else if (ruins) { classe = 'errado'; arco = ruins / total; miolo = ruins; titulo = ruins + ' de ' + total + ' com problema'; texto = 'O que falhou está logo abaixo. Mostre para o Claude: nada sobe enquanto isso não estiver certo.'; }
+  else if (nunca === total) { titulo = 'Ainda não rodou'; texto = 'Clique no botão para conferir o jogo inteiro. Leva uns 10 minutos, sem som e sem abrir nada na tela.'; }
+  else if (nunca) { arco = (total - nunca) / total; classe = 'rodando'; miolo = total - nunca + '<small>de ' + total + '</small>'; titulo = 'Falta rodar ' + vezes(nunca, 'teste', 'testes'); texto = 'Os outros passaram. Clique no botão para conferir o jogo inteiro.'; }
+  else { classe = 'certo'; arco = 1; miolo = '✓'; titulo = 'Tudo certo'; texto = 'Os ' + total + ' testes passaram: ' + vezes(vale.reduce((s, x) => s + (x.ok || 0), 0), 'conferência', 'conferências') + '.'; }
+  if (!r && u) texto += '<br>Última rodada completa: ' + esc(quando(u.inicio)) + ', ' + esc(ORIGEM[u.origem]) + (u.versao ? ', versão ' + esc(u.versao) : '') + ', em ' + dura(Date.parse(u.fim) - Date.parse(u.inicio)) + '.';
+  $('placar').className = 'placar ' + classe; $('arco').style.strokeDashoffset = 295.3 * (1 - arco); pinta($('miolo'), miolo); pinta($('dizer'), '<h2>' + titulo + '</h2><p>' + texto + '</p>' + agora);
+  const b = $('rodar'); b.disabled = !!r && !r.minha; b.className = 'botao' + (r && r.minha ? ' para' : ''); b.textContent = r ? (r.minha ? 'Parar' : 'Rodando...') : 'Rodar todos os testes';
+  pinta($('versao'), est.versao ? 'Versão ' + esc(est.versao) + (est.emMontagem ? '<small>em montagem, ainda não publicada</small>' : '') : '');
+  $('recado').hidden = !est.recado; $('recado').textContent = est.recado || '';
+}
+const DIZ = { passou: 'passou', falhou: 'falhou', erro: 'parou no meio', vai: 'rodando...', fila: 'na fila', nunca: 'ainda não rodou' }, SINAL = { passou: '✓', falhou: '✕', erro: '!' };
+function linha(t, r, escolhe) {
+  const ruim = r.situacao === 'falhou' || r.situacao === 'erro';
+  return '<li class="' + r.situacao + (ruim || abertos.has(t.id) ? ' aberto' : '') + '" data-id="' + esc(t.id) + '" tabindex="0"><span class="bola">' + (SINAL[r.situacao] || '') + '</span><div><b>' + esc(t.nome) + '</b>' + (t.confere ? '<p>' + esc(t.confere) + '</p><small><em>De onde vem:</em> ' + esc(t.deOnde) + '</small>' : '') + (ruim && r.detalhe ? '<pre>' + esc(r.detalhe) + '</pre>' : '') + '</div><div class="lado"><strong>' + DIZ[r.situacao] + '</strong>' +
+    (r.situacao === 'passou' ? vezes(r.ok, 'conferência', 'conferências') + ' · ' + dura(r.ms) : ruim ? (r.falhas ? vezes(r.falhas, 'falha', 'falhas') + ' de ' + (r.ok + r.falhas) : '') : '') + '</div>' + (escolhe ? '<button class="so" data-so="' + esc(t.id) + '" title="Rodar só este"' + (est.rodando ? ' disabled' : '') + '><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0.6 11 6 2 11.4z"/></svg></button>' : '<i></i>') + '</li>';
+}
+const grupo = (nome, lista, escolhe, classe = '') => '<div class="grupo ' + classe + '"><h3>' + esc(nome) + '<span>' + vezes(lista.length, 'teste', 'testes') + '</span></h3><ul>' + lista.map(([t, r]) => linha(t, r, escolhe)).join('') + '</ul></div>';
+function telaTestes() {
+  const todos = est.testes.map((t) => [t, situacao(t)]), ruins = todos.filter(([, r]) => r.situacao === 'falhou' || r.situacao === 'erro'), areas = [...new Set(est.testes.map((t) => t.area))];
+  pinta($('aba'), (ruins.length ? grupo('Com problema', ruins, true, 'ruim') : '') + areas.map((a) => grupo(a, todos.filter(([t, r]) => t.area === a && !ruins.some(([x]) => x === t)), true)).filter((h) => !h.includes('>0 testes<')).join('') || '<p class="vazio">Nenhum teste na pasta.</p>');
+}
+const resultado = (r) => (r.naoRodou ? '<span class="meio">não rodou</span>' : r.falharam ? '<span class="mau">' + r.falharam + ' de ' + r.total + ' com problema</span>' : r.parada ? '<span class="meio">parada no meio (' + r.passaram + ' de ' + r.total + ' passaram)</span>' : '<span class="bom">' + (r.total === 1 ? 'o teste passou' : 'os ' + r.total + ' passaram') + '</span>');
+function telaHistorico() {
+  if (aberta) {
+    const r = aberta, ruins = r.testes.filter((t) => t.situacao !== 'passou'), bons = r.testes.filter((t) => t.situacao === 'passou');
+    pinta($('aba'), '<button class="cinza volta" data-volta>‹ Voltar ao histórico</button><div class="grupo"><h3>' + esc(quando(r.inicio)) + '<span>' + esc(ORIGEM[r.origem]) + (r.versao ? ' · versão ' + esc(r.versao) : '') + ' · ' + dura(Date.parse(r.fim) - Date.parse(r.inicio)) + '</span></h3></div>' + (ruins.length ? grupo('Com problema', ruins.map((t) => [t, t]), false, 'ruim') : '') + (bons.length ? grupo('Passaram', bons.map((t) => [t, t]), false) : ''));
+  } else if (!historico) pinta($('aba'), '<p class="vazio">Abrindo...</p>');
+  else pinta($('aba'), historico.length ? '<div class="grupo"><table><thead><tr><th>Quando</th><th>Versão</th><th>Quem rodou</th><th>Resultado</th><th>Tempo</th></tr></thead><tbody>' + historico.map((r) => '<tr data-rodada="' + esc(r.id) + '" tabindex="0"><td>' + esc(quando(r.inicio)) + '</td><td>' + esc(r.versao || '–') + '</td><td>' + esc(ORIGEM[r.origem]) + '</td><td>' + resultado(r) + '</td><td>' + dura(Date.parse(r.fim) - Date.parse(r.inicio)) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="vazio">Nenhuma rodada ainda.</p>');
+}
+function telaComo() {
+  pinta($('aba'), '<div class="explica">' +
+    '<div class="grupo"><h3>Antes de cada atualização</h3><div><p>Toda vez que uma versão nova vai para o ar, todos os testes rodam antes, na versão exata que vai subir. Se um falhar, nada sobe.</p><p>' + (est.trava ? '<span class="bom">✓ A trava está ligada.</span>' : '<span class="mau">✕ A trava não está ligada.</span> Peça para o Claude ligar.') + '</p></div></div>' +
+    '<div class="grupo"><h3>Cada erro vira um teste</h3><div><p>Apareceu um erro no jogo? O Claude escreve um teste que mostra o erro, conserta, e o teste fica aqui para sempre, para ele nunca mais voltar.</p><p>Clique em um teste para ver tudo o que ele confere e de onde ele veio.</p></div></div>' +
+    '<div class="grupo"><h3>Enquanto roda</h3><div><p>É um teste por vez, sem som e sem abrir nada na tela. O computador pode ficar um pouco mais lento nesses minutos.</p><p>Cada teste cria o jogador que usa. A sua conta, as suas moedas e o que você salvou não são tocados.</p></div></div>' +
+    '<div class="grupo"><h3>Onde ficam</h3><div><p>Os testes ficam na pasta do jogo, junto com o código. O resultado de cada rodada fica guardado no histórico.</p><button class="cinza" data-abrir="testes">Abrir a pasta dos testes</button><button class="cinza" data-abrir="historico">Abrir a pasta do histórico</button></div></div></div>');
+}
+function desenha() { placar(); if (aba === 'testes') telaTestes(); else if (aba === 'historico') telaHistorico(); else telaComo(); }
+let relogio = null, rodava = false;
+async function atualiza() {
+  clearTimeout(relogio);
+  try { est = await api('/api/estado'); $('fechado').hidden = true; if (rodava && !est.rodando) historico = null; rodava = !!est.rodando; if (aba === 'historico' && !historico) historico = await api('/api/historico'); desenha(); } catch (e) { if (est) $('fechado').hidden = false; }
+  relogio = setTimeout(atualiza, est && est.rodando ? 1000 : 3000);
+}
+$('rodar').onclick = async () => { const r = est && est.rodando; $('rodar').disabled = true; await api(r ? '/api/parar' : '/api/rodar', {}); aba = 'testes'; abas(); atualiza(); };
+const abas = () => document.querySelectorAll('.aba').forEach((b) => b.classList.toggle('ativa', b.dataset.aba === aba));
+document.querySelectorAll('.aba').forEach((b) => { b.onclick = () => { aba = b.dataset.aba; aberta = null; abas(); if (aba === 'historico') historico = null; if (est) desenha(); atualiza(); }; });
+$('aba').onclick = async (ev) => {
+  const acha = (s) => ev.target.closest(s); let e;
+  if ((e = acha('[data-so]'))) { await api('/api/rodar', { so: e.dataset.so }); return atualiza(); }
+  if (acha('[data-volta]')) { aberta = null; return desenha(); }
+  if ((e = acha('[data-abrir]'))) return api('/api/abrir', { qual: e.dataset.abrir });
+  if ((e = acha('[data-rodada]'))) { aberta = await api('/api/rodada?id=' + encodeURIComponent(e.dataset.rodada)); desenha(); return scrollTo(0, 0); }
+  if ((e = acha('li')) && !String(getSelection())) { const id = e.dataset.id; if (abertos.has(id)) abertos.delete(id); else abertos.add(id); desenha(); }
+};
+$('aba').onkeydown = (ev) => { if (ev.key === 'Enter' && ev.target.matches('li, tr')) ev.target.click(); };
+addEventListener('pagehide', () => navigator.sendBeacon('/api/fechar?s=' + S));
+atualiza();
+</script>
+</body>
+</html>
