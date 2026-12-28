@@ -907,7 +907,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 10.4</p>
+  <p class="capa-versao">Versão 10.5</p>
 </div>
 
 <div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
@@ -931,7 +931,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
       <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
       <div class="menu-versoes">
-        <p class="menu-versao">Versão 10.4</p>
+        <p class="menu-versao">Versão 10.5</p>
         <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
       </div>
     </div>
@@ -14193,6 +14193,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (d.t === 'hora') acertarHora(d);
     else if (d.t === 'oi') {
       const antes = online.sala;
+      escolha = null;
       Object.assign(online, { eu: d.eu, codigo: d.codigo, aberta: d.aberta, caminho: d.aberta ? '/aberta/' + d.codigo.split('-')[1] : '/sala/' + d.codigo, ligando: false, voltando: 0, convite: '', volta: false });
       if (!online.amostras.length) online.ajuste = d.s + 50 - performance.now();
       guardarEscolhas();
@@ -14217,8 +14218,13 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       if (rede && rede.n === d.n && !rede.acabou) fimNaRede(d);
     } else if (d.t === 'erro') online.motivo = d.c;
   }
+  // o que o dono acabou de escolher vale na hora: a resposta do servidor a um toque anterior, que chega atrasada, não muda a tela de volta
+  const ESPERA_ESCOLHA = 3000;      // ms
+  let escolha = null, escolhiEm = 0;
   function chegouSala(d) {
     const antes = online.sala;
+    if (escolha && d.cfg && d.dono === online.eu && d.estado === 'espera' && performance.now() - escolhiEm < ESPERA_ESCOLHA) Object.assign(d.cfg, escolha);
+    else escolha = null;
     online.sala = d;
     if (!d.aberta) guardar(daJanela, 'voo-sala', d.codigo + ' ' + Date.now());
     if (d.estado === 'espera') {
@@ -14401,7 +14407,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     });
   }
   function mandarCfg(s) {
-    mandar({ t: 'cfg', cfg: { modo: s.cfg.modo, cenario: s.cfg.cenario, ceu: s.cfg.ceu, pcs: s.cfg.pcs, ...meusAjustes() } });
+    escolha = { modo: s.cfg.modo, cenario: s.cfg.cenario, ceu: s.cfg.ceu, pcs: s.cfg.pcs };
+    escolhiEm = performance.now();
+    mandar({ t: 'cfg', cfg: { ...escolha, ...meusAjustes() } });
     desenharSala();
   }
   $('sala-pcs').addEventListener('click', (e) => {

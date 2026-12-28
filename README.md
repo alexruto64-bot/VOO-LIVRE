@@ -134,6 +134,8 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 10.5**, na sala do jogo online: tocando rápido no − e no + dos caças do computador, o número não volta mais atrás quando a
+  internet demora a responder.
 - **Versão 10.4**, a pausa do jogo online, com mais gente na sala: o caça não sai mais do ar. Ele segue reto, sem piloto, e pode ser atacado e
   derrubado, também quando a pessoa sai do jogo para atender o celular (ver Jogar online). Sozinho na sala, a pausa continua parando tudo.
   E, na sala com código, quem a criou escolhe quantos caças do computador entram, de 0 até completar 16 com as pessoas, e a
