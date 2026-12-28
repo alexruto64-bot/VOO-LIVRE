@@ -825,7 +825,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 9.4</p>
+  <p class="capa-versao">Versão 9.5</p>
 </div>
 
 <div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
@@ -848,7 +848,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
       <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
       <div class="menu-versoes">
-        <p class="menu-versao">Versão 9.4</p>
+        <p class="menu-versao">Versão 9.5</p>
         <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
       </div>
     </div>
@@ -1050,7 +1050,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       <section>
         <h3>Combate</h3>
         <ul class="regras icones">
-          <li><svg aria-hidden="true"><use href="#i-tiro"/></svg><span><b>Metralhadora:</b> 5 segundos de tiro certeiro derrubam um caça (no mata-mata, uns 6). Atirando, a câmera dá um zoom. Com o inimigo perto da cruz, o tiro já sai para onde ele vai estar: não precisa acertar em cheio. Fique atrás dele, a até 2,5 km, com a cruz em cima por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça segue o inimigo sozinho. Para sair da trava, puxe o manche para o outro lado.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tiro"/></svg><span><b>Metralhadora:</b> 5 segundos de tiro certeiro derrubam um caça (no mata-mata, uns 6). Atirando, a câmera dá um zoom. Com o inimigo perto da cruz, o tiro já sai para onde ele vai estar: não precisa acertar em cheio. Fique atrás dele, a até 2,5 km, com a cruz em cima por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça segue o inimigo sozinho. No mata-mata, quem leva tiro foge numa curva forte: ajude com o manche para não perder a mira. Para sair da trava, puxe o manche para o outro lado.</span></li>
           <li><svg aria-hidden="true"><use href="#i-missil"/></svg><span><b>Míssil guiado:</b> deixe o inimigo dentro do círculo, a até 5,5 km, por 1,2 segundo: o círculo e a marca dele ficam vermelhos e dá para lançar. Com alguém dentro, o círculo cresce. Se o inimigo sair dele, a trava cai. Tira 50% da vida. Nas missões, só trava em caças.</span></li>
           <li><svg aria-hidden="true"><use href="#i-foguete"/></svg><span><b>Foguete:</b> vai reto, sem guia. Tira 60%.</span></li>
           <li><svg aria-hidden="true"><use href="#i-flare"/></svg><span><b>Flares:</b> só funcionam com o míssil a menos de 2 km, e enganam bem mais se você estiver em curva fechada na hora de soltar. Entre duas salvas há 3 segundos de espera. São 3 salvas: acabando, só voltam quando você renascer ou pegar uma caixa de suprimento. Nas missões, volta uma a cada 30 segundos.</span></li>
@@ -1150,7 +1150,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
-<script src="valores.js?v=9.4"></script>
+<script src="valores.js?v=9.5"></script>
 <script>
 (() => {
   'use strict';
@@ -1179,6 +1179,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   // assistência de mira da metralhadora: maximo (rad/s), ganho (por segundo: quanto do desvio ela corrige) e solta
   // (rad: desvio do nariz em que a trava cai)
   let ASSISTENCIA;
+  let ASSISTENCIA_MINHA;                   // a mesma, com a parte que vale para o jogador (travaForca); os caças do computador usam a inteira
   let ASSISTENCIA_SUAVE;                   // assistência suave: com um inimigo dentro do círculo, sem precisar de trava
   let ZOOM_TIRO;                           // zoom da câmera enquanto a metralhadora atira
   let RECARGA_GUIADO, RECARGA_FOGUETE;     // segundos para voltar um míssil guiado e um foguete
@@ -1217,6 +1218,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     ALCANCE_TRAVA = V.miraDistancia;
     SOLTA_TRAVA = V.miraSolta;
     ASSISTENCIA = { maximo: V.assistForte * RAD, ganho: V.assistForteRapidez, solta: V.miraDesvio * RAD };
+    ASSISTENCIA_MINHA = { maximo: ASSISTENCIA.maximo * (V.travaForca / 100), ganho: ASSISTENCIA.ganho * (V.travaForca / 100), solta: ASSISTENCIA.solta };
     ASSISTENCIA_SUAVE = { maximo: V.assistSuave * RAD, ganho: V.assistSuaveRapidez, solta: 0.6 };
     ZOOM_TIRO = 1 + V.zoomTiro / 100;
     RECARGA_GUIADO = V.missilVolta;
@@ -7585,12 +7587,12 @@ a.secundario { display: inline-block; text-decoration: none; }
 
     // Assistência de mira. A suave: assim que um inimigo entra no círculo, o nariz vai até ele devagar, até 25° por segundo,
     // e vai seguindo. A forte: com a mira travada (metralhadora), o nariz segue o ponto onde os tiros vão encontrá-lo, até
-    // 90° por segundo. O manche manda: puxando para o lado contrário, ela quase some (e a trava da metralhadora solta).
+    // 90° por segundo, vezes a Força da sua trava. O manche manda: puxando para o lado contrário, ela quase some (e a trava da metralhadora solta).
     const seguido = !comPiloto ? null : alvoSeguido && alvoSeguido.vivo ? alvoSeguido : quemSegue();
     if (seguido && ajudaChao < 0.08) {
-      const a = seguido === alvoSeguido ? ASSISTENCIA : ASSISTENCIA_SUAVE;
+      const a = seguido === alvoSeguido ? ASSISTENCIA_MINHA : ASSISTENCIA_SUAVE;
       frente.set(0, 0, -1).applyQuaternion(q);
-      if (a === ASSISTENCIA) pontoDeTiro(seguido, eixoTmp); else eixoTmp.copy(seguido.pos);
+      if (a === ASSISTENCIA_MINHA) pontoDeTiro(seguido, eixoTmp); else eixoTmp.copy(seguido.pos);
       eixoTmp.sub(aviao.pos).normalize();
       const ang = frente.angleTo(eixoTmp);
       if (ang > 1e-4 && ang < a.solta) {
@@ -9480,6 +9482,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   }
   const misseisContra = (p) => misseis.reduce((n, m) => n + (m.alvo === p && m.rastreando ? 1 : 0), 0);
   const misseisContraMim = () => misseisContra(aviao);
+  // um foguete da outra equipe chegando: a até 1.500 m, com p bem na frente dele
+  const fogueteVindo = (p) => misseis.some((m) => !m.guiado && m.time !== p.time && m.pos.distanceTo(p.pos) < 1500 && tmpC.set(0, 0, -1).applyQuaternion(m.quat).dot(tmpA.subVectors(p.pos, m.pos).normalize()) > 0.95);
   // guiado: míssil guiado no alvo; senão, foguete, que voa reto
   function lancarMissilInimigo(ini, alvo, guiado) {
     const m = criarMissil(guiado, ini.time);
@@ -9647,7 +9651,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   // contra o mesmo alvo), previsao (s: quanto olha à frente para não bater no chão nem nos prédios), lead (quanto antecipa
   // o tiro: 1 é a conta certa) e curva (quanto conta com a curva que o alvo está fazendo: 0 mira na reta).
   const pilotoDe = (v) => ({
-    manche: v.pilotoCurva / 100, rajada: v.pilotoRajada, pausa: v.pilotoPausa, habil: v.pilotoFuga / 100, flares: v.pilotoFlares / 100,
+    manche: v.pilotoCurva / 100, rajada: v.pilotoRajada, pausa: v.pilotoPausa, habil: v.pilotoFuga / 100, fogeTiro: v.pilotoFogeTiro / 100, duraFuga: v.pilotoDuraFuga, curvaFuga: v.pilotoCurvaFuga / 100, arranque: v.pilotoArranque, flares: v.pilotoFlares / 100,
     recarga: v.pilotoEspera, maxMisseis: v.pilotoMisseis, previsao: v.pilotoPrevisao, lead: v.pilotoPontaria / 100, curva: v.pilotoAntecipa / 100,
   });
   const dificuldade = (n) => pilotoDe(VOO_TABELA.valores('sobrevivencia', n));
@@ -9678,7 +9682,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       alvoAnt: null, velAlvo: new THREE.Vector3(), acelAlvo: new THREE.Vector3(),   // para ver a curva do alvo
       tempoMissil: dif.recarga * (0.4 + Math.random() * 0.4), tempoFoguete: dif.recarga * (0.6 + Math.random() * 0.6), trava: 0,
       seguindo: null, tempoMira: 0,            // metralhadora: a mesma trava do jogador
-      desvio: 0, fuga: 0, ladoFuga: 1, inclinacao: 0, evita: 0, rumoEvita: new THREE.Vector3(),
+      desvio: 0, fuga: 0, ladoFuga: 1, sobFogo: 0, susto: 0, limiteSusto: 1, quebra: 0, arranque: 0, ladoQuebra: 1, sobeQuebra: 0, inclinacao: 0, evita: 0, rumoEvita: new THREE.Vector3(),
       raio: base.config.comprimento * 0.42, envergadura: base.envergadura, detalhe, longe, sombra: soSomb,
       som: null, somEspera: 0,                 // som de passagem perto do jogador
     };
@@ -9865,7 +9869,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     iPonto.copy(iMira);
     // velocidade: os mesmos comandos do jogador. Acelera para alcançar um alvo que está longe na frente e para fugir;
     // colado atrás dele, freia para não passar direto
-    let acelera = ini.fuga > 0, freia = false;
+    let acelera = ini.fuga > 0 || ini.arranque > 0, freia = false;
     if (alvo) {
       const naFrente = iFrente.dot(iPara);
       if (naFrente > 0.6 && dist > 1400) acelera = true;
@@ -9885,6 +9889,30 @@ a.secundario { display: inline-block; text-decoration: none; }
       iPonto.copy(ini.pos).addScaledVector(iFrente, 400).addScaledVector(iTmp2, 700 * ini.ladoFuga);
       iPonto.y -= 150;
     }
+    // levando tiro, o susto cresce; quando passa do limite, ele quebra a curva com força para um lado, subindo ou descendo, e dá uma
+    // arrancada. Se os tiros continuam acertando, quebra de novo, para o outro lado. Com um míssil ou um foguete chegando, larga a
+    // fuga e voa como antes: ela é só dos tiros
+    ini.sobFogo -= dt;
+    ini.quebra -= dt;
+    ini.arranque -= dt;
+    if (ini.dif.fogeTiro > 0 && ini.quebra <= 0) {
+      ini.susto = Math.max(0, ini.susto + (ini.sobFogo > 0 ? 2 : -0.5) * ini.dif.fogeTiro * dt);
+      if (ini.susto > ini.limiteSusto) {
+        ini.susto = 0;
+        ini.limiteSusto = 0.6 + Math.random() * 0.8;
+        ini.ladoQuebra = ini.quebra < -4 ? (Math.random() < 0.5 ? -1 : 1) : -ini.ladoQuebra;
+        ini.sobeQuebra = Math.random() < 0.5 ? 250 : -250;
+        ini.quebra = ini.dif.duraFuga * (0.7 + Math.random() * 0.6);
+        ini.arranque = ini.dif.arranque;
+      }
+    }
+    if (ini.quebra > 0 && (misseisContra(ini) || fogueteVindo(ini))) ini.quebra = ini.arranque = 0;
+    const quebrando = ini.quebra > 0;
+    if (quebrando) {
+      iTmp2.set(1, 0, 0).applyQuaternion(ini.quat);
+      iPonto.copy(ini.pos).addScaledVector(iFrente, 150).addScaledVector(iTmp2, 700 * ini.ladoQuebra);
+      iPonto.y += ini.sobeQuebra;
+    }
     // não bater nos outros caças: vale mais que o ataque e a fuga, em qualquer nível, e a curva vai até o fim antes de ele voltar ao alvo
     ini.evita -= dt;
     if (rumoDeDesvio(ini, iFrente, ini.rumoEvita)) ini.evita = 0.6;
@@ -9895,12 +9923,12 @@ a.secundario { display: inline-block; text-decoration: none; }
     if (iPonto.y < piso + 30) iPonto.y = piso + 30;
     const baixo = ini.pos.y < piso;
     if (baixo) { iPonto.copy(ini.pos).addScaledVector(iFrente, 250); iPonto.y = ini.pos.y + 450; }
-    if (ini.desvio <= 0 || baixo || evitando) {
+    if (ini.desvio <= 0 || baixo || evitando || quebrando) {
       mTmp.lookAt(ini.pos, iPonto, EIXO_Y);
       qAlvo.setFromRotationMatrix(mTmp);
-      const giro = giroDe(ini.vel) * (baixo ? 1.5 * ini.dif.manche : evitando ? 1 : ini.dif.manche);
+      const giro = giroDe(ini.vel) * (baixo ? 1.5 * ini.dif.manche : evitando ? 1 : quebrando ? Math.max(ini.dif.curvaFuga, ini.dif.manche) : ini.dif.manche);
       // com a mira travada, a mesma assistência do jogador leva o nariz até o alvo
-      const ang = ini.seguindo && !baixo && !evitando && ini.fuga <= 0 ? iFrente.angleTo(iTmp.subVectors(iPonto, ini.pos)) : 0;
+      const ang = ini.seguindo && !baixo && !evitando && !quebrando && ini.fuga <= 0 ? iFrente.angleTo(iTmp.subVectors(iPonto, ini.pos)) : 0;
       ini.quat.rotateTowards(qAlvo, Math.max(giro, Math.min(ASSISTENCIA.maximo, ang * ASSISTENCIA.ganho)) * dt);
     }
     iFrente.set(0, 0, -1).applyQuaternion(ini.quat);
@@ -9911,7 +9939,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     // inclina as asas na direção da curva (só visual)
     iTmp2.set(1, 0, 0).applyQuaternion(ini.quat);
     iTmp.subVectors(iPonto, ini.pos);
-    const lateral = ini.desvio > 0 && !evitando ? 0 : iTmp2.dot(iTmp) / Math.max(iTmp.length(), 1);
+    const lateral = ini.desvio > 0 && !evitando && !quebrando ? 0 : iTmp2.dot(iTmp) / Math.max(iTmp.length(), 1);
     ini.inclinacao = aproximar(ini.inclinacao, clamp(-lateral * 1.8, -1.25, 1.25), 3, dt);
     qVis.setFromAxisAngle(EIXO_Z, ini.inclinacao);
     ini.grupo.position.copy(ini.pos);
@@ -9923,7 +9951,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     ini.tempoTiro -= dt;
     iTmp.subVectors(iMira, ini.pos).normalize();
     const alinhado = iFrente.dot(iTmp) > Math.cos(clamp(Math.atan(ini.raio * 2.2 / dist), 0.012, 0.06));
-    if (ini.tempoTiro <= 0 && dist < ALCANCE_TRAVA && ini.fuga <= 0 && alinhado) {
+    if (ini.tempoTiro <= 0 && dist < ALCANCE_TRAVA && ini.fuga <= 0 && !quebrando && alinhado) {
       atirar(iTmp2.copy(ini.pos).addScaledVector(iFrente, 9), iFrente, ini.vel, ini, ESPALHA_TIRO);
       const dj = ini.pos.distanceTo(aviao.pos);
       if (dj < 900) tocar('tiro', 0.3 * (1 - dj / 900), { taxa: 0.82 + Math.random() * 0.08, pan: panDe(ini.pos) });
@@ -9933,7 +9961,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     }
     // foguete: sem guia, com o alvo alinhado e perto
     ini.tempoFoguete -= dt;
-    if (ini.tempoFoguete <= 0 && ini.armas.foguetes > 0 && alinhado && dist > 300 && dist < 1500 && ini.fuga <= 0) {
+    if (ini.tempoFoguete <= 0 && ini.armas.foguetes > 0 && alinhado && dist > 300 && dist < 1500 && ini.fuga <= 0 && !quebrando) {
       lancarMissilInimigo(ini, alvo, false);
       ini.armas.foguetes--;
       ini.tempoFoguete = ini.dif.recarga * (0.6 + Math.random() * 0.6);
@@ -10021,6 +10049,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       if (!jogo.acabou) f.pontos += tirou;                     // 1% de vida = 1 ponto
       alvo.ultimoAtacante = atacante;
       alvo.tempoAtaque = 0;
+      if (arma === 'tiro') alvo.sobFogo = 0.6;                 // s: por esse tempo, um caça do computador pode reagir ao tiro
     }
     if (alvo === aviao) {
       flashDano = 1;
@@ -13233,7 +13262,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 
   // tudo o que o jogo carrega neste aparelho (a página e o manifesto o próprio service worker já guarda)
   function arquivosDoJogo() {
-    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=9.4', 'icones/voo9-192.png', 'icones/voo9-512.png'];
+    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=9.5', 'icones/voo9-192.png', 'icones/voo9-512.png'];
     for (const id in CACAS) l.push(CACAS[id].arquivo, 'modelos/' + id + '_9.jpg');
     for (const n of ['floresta.json', 'floresta.glb', 'chao.jpg', 'chao_relevo.jpg', 'arvores.webp', 'casca.jpg', 'serra.bin']) l.push('cenarios/floresta/' + n);
     for (const id in CENARIOS) {

@@ -134,6 +134,9 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 9.5**, no mata-mata os caças fogem dos tiros: quem é acertado quebra a curva com força, ora para um lado, ora
+  para o outro, e dá uma arrancada. E a trava de mira do jogador gruda menos (55% da força de antes). Os mísseis, os foguetes, a
+  mira dos outros caças e os outros jogos não mudaram.
 - **Versão 9.4**, o mata-mata um pouco mais difícil: ali o tiro do jogador tira 80% do que tirava (1,2% da vida em vez de
   1,5%). Acertar continua igual, e os mísseis, os foguetes, os tiros dos outros caças e os outros jogos não mudaram.
 - **Versão 9.3**, as missões mais difíceis: o míssil guiado do jogador só trava em caças. No chão e no mar é foguete e
@@ -264,7 +267,9 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
   aviso MÍSSIL, com a distância. Uma curva bem fechada no último segundo faz o míssil passar direto, e os flares enganam,
   com as regras abaixo. Os caças do computador também lançam foguetes e, atrás de você, travam a mira como você trava.
   Em qualquer nível, eles evitam bater em outro caça, seja o seu ou o de qualquer equipe: olham 1,2 s à frente e, se alguém
-  vai passar a menos de 100 m, quebram a curva para longe, usando toda a curva do caça.
+  vai passar a menos de 100 m, quebram a curva para longe, usando toda a curva do caça. No mata-mata (versão 9.5), quem leva
+  tiro quebra a curva com força, usando 90% dela, por volta de 1,6 s, ora para um lado, ora para o outro, enquanto
+  os tiros acertarem, e acelera por 0,6 s em cada fuga. Com um míssil ou um foguete chegando, o piloto voa como antes.
 
 ## Armas
 
@@ -299,7 +304,7 @@ gasolina; a velocidade e a altitude ficam embaixo do radar. Cada arma tem um bot
 salva, e o que está voltando vai enchendo. As marcas azuis acompanham os inimigos; a barra de vida aparece em quem já
 levou dano, e a distância, em quem está na mira do míssil; com o míssil travado, a marca fica vermelha e redonda. Com a mira travada (1,25 s
 atrás do inimigo, o anel laranja fechado), a assistência leva o nariz até o ponto onde os tiros vão encontrar o inimigo, até
-90° por segundo. Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
+90° por segundo (no mata-mata, uns 50: Força da sua trava, na tabela de ajustes). Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
 ponto, se o inimigo fica de lado ou passa de 3.000 m. A seta na borda aponta para o inimigo mais perto quando ele está fora da
 tela. Um míssil inimigo aparece numa placa vermelha com a distância, e um triângulo em volta da mira mostra de que lado ele
 vem.
