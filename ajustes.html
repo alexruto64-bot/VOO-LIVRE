@@ -204,7 +204,7 @@ main { padding-top: 10px; }
   </div>
 </footer>
 
-<script src="valores.js?v=10.3"></script>
+<script src="valores.js?v=11.0"></script>
 <script>
 (() => {
   'use strict';
@@ -367,7 +367,7 @@ main { padding-top: 10px; }
     $('niveis').setAttribute('aria-label', dados.nomes ? 'As missões' : 'Níveis da sobrevivência');
     $('lista-niveis').classList.toggle('missoes', !!dados.nomes);
     for (const [q, a, b] of [['nivel', 'Só nesta missão', 'Só neste nível'], ['adiante', 'Desta em diante', 'Deste em diante'], ['todos', 'Todas as missões', 'Todos os níveis']]) $('alcance').querySelector('[data-alcance="' + q + '"]').textContent = dados.nomes ? a : b;
-    $('legenda').textContent = 'As setas mostram para que lado o valor fica melhor para quem usa.' + (modo === 'livre' ? '' : ' Os caças do computador têm os mesmos valores do seu: uma arma mais forte fica mais forte para você e para eles.');
+    $('legenda').textContent = 'As setas mostram para que lado o valor fica melhor para quem usa.' + (modo === 'livre' || modo === 'progresso' ? '' : ' Os caças do computador têm os mesmos valores do seu: uma arma mais forte fica mais forte para você e para eles.');
     for (const b of $('lista-niveis').children) {
       const k = +b.dataset.nivel;
       b.hidden = k > dados.niveis;
@@ -421,6 +421,7 @@ main { padding-top: 10px; }
     b.type = 'button';
     b.dataset.modo = m.id;
     b.textContent = m.nome;
+    b.hidden = !!m.separada && location.hash.slice(1).split('/')[0] !== m.id;      // (a do dinheiro, só para quem abre o endereço dela)
     $('jogos').append(b);
   }
   const maxNiveis = Math.max(...T.MODOS.map((m) => m.niveis));

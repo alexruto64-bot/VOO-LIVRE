@@ -479,7 +479,6 @@ a.secundario { display: inline-block; text-decoration: none; }
 }
 @keyframes capa-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 /* a mesma arte fica atrás do menu principal, de Configurações, de Como jogar e dos Créditos */
-.capa-arte.fundo-menu { position: fixed; z-index: 4; }
 .capa-conteudo { position: absolute; z-index: 1; left: max(6vw, env(safe-area-inset-left, 0px)); right: 6vw; bottom: calc(7vh + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; justify-items: start; }
 .capa-carga { display: grid; gap: 6px; width: min(360px, 70vw); }
 .capa-carga p { margin: 0; font: 500 15px/1 var(--fonte-titulo); letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-suave); }
@@ -496,7 +495,6 @@ a.secundario { display: inline-block; text-decoration: none; }
 .logo.menor { font-size: clamp(54px, 7.4vw, 96px); }
 /* menu principal: a lista à esquerda; o caça voa à direita */
 .tela.menu { align-items: stretch; background: linear-gradient(90deg, rgba(2, 8, 15, 0.86) 0%, rgba(2, 8, 15, 0.55) 34%, rgba(2, 8, 15, 0) 64%); }
-.menu-lado { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; width: min(460px, 100%); min-height: 0; margin-left: clamp(0px, 5vw, 84px); padding-block: max(3vh, 6px); }
 .menu-itens { display: grid; align-content: center; gap: 2px; }
 .menu-item {
   position: relative; display: block; width: 100%; padding: 7px 16px 3px 18px; border: 0; background: none; color: rgba(238, 245, 251, 0.74);
@@ -507,15 +505,6 @@ a.secundario { display: inline-block; text-decoration: none; }
 .menu-item:hover::before, .menu-item:focus-visible::before { transform: scaleY(1); }
 .menu-item.destaque { color: #fff; }
 .menu-item.destaque::after { content: "›"; margin-left: 12px; color: var(--ambar); }
-.menu-rodape { display: grid; gap: 6px; }
-.menu-recorde { margin: 0; font: 500 19px/1.15 var(--fonte-titulo); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ambar); }
-.menu-recorde b { font-weight: 600; color: #fff; }
-.menu-patente { display: flex; align-items: center; gap: 11px; width: max-content; max-width: 100%; box-sizing: border-box; padding: 8px 18px 9px 11px; }
-.menu-patente[hidden] { display: none; }
-.menu-patente svg { flex: none; width: 34px; height: 34px; color: var(--ambar); }
-.menu-patente > div { display: grid; gap: 3px; }
-.menu-patente b { font: 600 22px/0.95 var(--fonte-titulo); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ambar); padding-top: 3px; }
-.menu-patente span { font: 400 12px/1.25 var(--fonte-rotulo); color: var(--texto); }
 .patente-barra { display: block; height: 4px; margin-top: 2px; background: var(--trilho); transform: skewX(-30deg); }
 .patente-barra i { display: block; height: 100%; background: var(--ambar); }
 .fim-dados { margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px 14px; }
@@ -523,7 +512,6 @@ a.secundario { display: inline-block; text-decoration: none; }
 .fim-dados dt { font: 400 11px/1.2 var(--fonte-rotulo); color: var(--texto-suave); }
 .fim-dados dd { margin: 0; font: 600 21px/1 var(--fonte-titulo); letter-spacing: 0.04em; color: var(--texto); padding-top: 2px; }
 .menu-versao { margin: 0; font: 500 15px/1 var(--fonte-titulo); letter-spacing: 0.18em; color: var(--texto-suave); }
-.menu-versoes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .atualizar { min-height: 44px; padding: 8px 14px 4px; font-size: 18px; letter-spacing: 0.08em; }
 /* janelas dos menus: Jogar, Configurações, Como jogar e Créditos */
 .janela {
@@ -643,7 +631,6 @@ a.secundario { display: inline-block; text-decoration: none; }
 .secundario { border: 0; background: rgba(238, 245, 251, 0.1); }
 .secundario:hover, .secundario:focus-visible { background: rgba(116, 224, 255, 0.2); outline: none; }
 @media (max-height: 520px) {
-  .menu-lado { gap: 8px; }
   .logo.menor { font-size: 50px; }
   .menu-item { font-size: 25px; padding: 4px 14px 1px 16px; }
   .janela-topo { padding: 8px 16px 6px; }
@@ -656,10 +643,6 @@ a.secundario { display: inline-block; text-decoration: none; }
   .logo { font-size: clamp(54px, 17vh, 110px); }
   .titulo-tela, #fim h1 { font-size: 40px; }
   #fim .cartao { width: min(700px, 100%); padding: 12px 20px; gap: 8px; }
-  .menu-patente { padding: 5px 15px 6px 9px; gap: 9px; }
-  .menu-patente svg { width: 28px; height: 28px; }
-  .menu-patente b { font-size: 19px; }
-  .menu-recorde { font-size: 16px; }
   #fim .fim-dados { grid-template-columns: repeat(5, 1fr); gap: 2px 14px; }
   #fim .fim-dados dd { font-size: 19px; }
   #fim.equipes .fim-dados { grid-template-columns: repeat(7, auto); gap: 2px 10px; }
@@ -688,7 +671,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 }
 @media (max-width: 700px) {
   .preparar #cacas, .preparar #cenarios, .modos.quatro, #missoes { grid-template-columns: repeat(2, 1fr); }
-  .janela, .menu-lado { margin-left: 0; }
+  .janela { margin-left: 0; }
   .regulagem { grid-template-columns: 1fr 48px; }
   .regulagem > span { grid-column: 1 / -1; }
 }
@@ -779,6 +762,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   .etiquetas button { padding-inline: 7px; }
 }
 </style>
+<link rel="stylesheet" href="hangar.css?v=11.0">
 </head>
 <body>
 
@@ -795,6 +779,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     <linearGradient id="g-gelo" x2="0" y2="1"><stop stop-color="#3fb4e6"/><stop offset=".5" stop-color="#9be9ff"/><stop offset="1" stop-color="#eefcff"/></linearGradient>
     <linearGradient id="g-cone" x2="0" y2="1"><stop stop-color="#74e0ff" stop-opacity=".95"/><stop offset="1" stop-color="#74e0ff" stop-opacity=".08"/></linearGradient>
     <linearGradient id="g-rastro" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="40"><stop stop-color="#ffb547" stop-opacity=".1"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+    <linearGradient id="g-ouro" x2=".5" y2="1"><stop stop-color="#fff3bd"/><stop offset=".42" stop-color="#ffca42"/><stop offset="1" stop-color="#d68411"/></linearGradient>
     <radialGradient id="g-brasa"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#ffe9a6"/><stop offset=".62" stop-color="#ffab2e" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a1f" stop-opacity="0"/></radialGradient>
   </defs>
   <symbol id="i-bala" viewBox="-6 0 12 48" overflow="visible"><path d="M-4.7 19.5C-4.7 11.5-2.2 6 0 3c2.2 3 4.7 8.5 4.7 16.5z" fill="url(#g-cobre)"/><path d="M-5.2 21H5.2V40H-5.2z" fill="url(#g-latao)"/><path d="M-6 41.5H6V45H-6z" fill="#b57c35"/></symbol>
@@ -821,6 +806,16 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   <symbol id="i-carga" viewBox="0 0 48 48"><path fill="currentColor" d="M24 1.5c3 0 4.6 3.6 4.6 8.4v6.6L46.5 19v5.8l-17.9 1.4-1.3 11.6 7.2 4V46L24 44.4 13.5 46v-4.2l7.2-4-1.3-11.6-17.9-1.4V19l17.9-2.5V9.9c0-4.8 1.6-8.4 4.6-8.4z"/><path fill="currentColor" d="M7.4 13.6h3.4V22H7.4zM13.6 12.6H17V21h-3.4zM31 12.6h3.4V21H31zM37.2 13.6h3.4V22h-3.4z"/></symbol>
   <symbol id="i-nuvem" viewBox="0 0 48 48"><path fill="currentColor" d="M13 40a10.5 10.5 0 0 1-1.5-20.9A13.5 13.5 0 0 1 37.5 17 11.6 11.6 0 0 1 35.5 40z"/></symbol>
   <symbol id="i-info" viewBox="0 0 48 48"><path fill="currentColor" d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><path fill="#05192a" d="M21.6 13h4.8v4.8h-4.8zM21.6 21h4.8v14.5h-4.8z"/></symbol>
+  <symbol id="i-moeda" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.6" fill="url(#g-ouro)" stroke="#8a5a10" stroke-width="2.4"/><circle cx="24" cy="24" r="16.8" fill="none" stroke="#b07a1c" stroke-width="1.7"/><path fill="#7a4c08" transform="translate(11.8 11.200) scale(.51)" d="M24 1.5l2.4 8 1.4 9L45 31v4.2l-16.2-3.4-.6 6.7 5.3 4.3v3L24 43.3l-9.5 2.5v-3l5.3-4.3-.6-6.7L3 35.2V31l17.2-12.5 1.4-9z"/></symbol>
+  <symbol id="i-certo" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="7" d="M7 25l12 12L41 12"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="5" d="M14.5 23v-8a9.5 9.5 0 0 1 19 0v8"/><path fill="currentColor" d="M7 21h34v23H7z"/><path fill="#05192a" d="M21.4 28h5.2v9.5h-5.2z"/></symbol>
+  <symbol id="i-peca" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M24 2a22 22 0 1 1 0 44a22 22 0 1 1 0-44zm0 4.5a17.5 17.5 0 1 0 0 35a17.5 17.5 0 1 0 0-35z"/><g fill="currentColor"><path transform="rotate(0 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/><path transform="rotate(45 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/><path transform="rotate(90 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/><path transform="rotate(135 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/><path transform="rotate(180 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/><path transform="rotate(225 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/><path transform="rotate(270 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/><path transform="rotate(315 24 24)" d="M22.6 18.6C22.4 13 24.6 9 29.6 6.9c1 4.6-.6 9.3-4.7 12.700z"/></g><circle cx="24" cy="24" r="4.6" fill="currentColor"/></symbol>
+  <symbol id="i-bau" viewBox="0 0 48 48"><path fill="currentColor" d="M24 5l20 8.5v21L24 44 4 34.5v-21z"/><path fill="#05192a" opacity=".32" d="M24 22.5l20-9v21L24 44z"/><path fill="none" stroke="#05192a" stroke-width="2.6" d="M4 13.5l20 9 20-9M24 22.5V44M14 9.2l20 8.8v7.5"/><path fill="#fff" opacity=".9" d="M13.8 22.3l1.5 4 3.9 1.8-3.2 1.6.3 4.5-2.7-2.9-3.7.6 1.7-3.9-2-3.5 3.5.8z"/></symbol>
+  <symbol id="i-hangar" viewBox="0 0 48 48"><path fill="currentColor" d="M2.5 44V25C2.5 12.5 11.5 5 24 5s21.5 7.5 21.5 20v19H39V25.5c0-8.5-6-14-15-14s-15 5.5-15 14V44z"/><use href="#i-caca" x="10.5" y="17" width="27" height="27"/></symbol>
+  <symbol id="i-presente" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3.8" d="M24 14.5C21 5.5 11 3 11 9c0 4.5 7 5.5 13 5.5zm0 0C27 5.5 37 3 37 9c0 4.5-7 5.5-13 5.5z"/><path fill="currentColor" d="M4 15.5h17.5v9H4zM26.5 15.5H44v9H26.5zM7 27.5h14.5V45H7zM26.5 27.5H41V45H26.5z"/></symbol>
+  <symbol id="i-perfil" viewBox="0 0 48 48"><path fill="currentColor" d="M24 3c12.5 0 20 8.5 20 20 0 5-1 9-3 12.5l-7 2.5-2.5 7h-15L14 38l-7-2.5C5 32 4 28 4 23 4 11.5 11.5 3 24 3z"/><path fill="#05192a" d="M8.5 21c5-3.2 10-4.5 15.5-4.5S34.5 17.8 39.5 21c0 4.8-1 8.3-3 11.2-4.2 1-8.5.5-12.5-3.2-4 3.7-8.3 4.2-12.5 3.2-2-2.9-3-6.4-3-11.2z"/></symbol>
+  <symbol id="i-engrenagem" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M39.0 20.3L45.2 20.6L45.2 27.4L39.0 27.7L37.3 32.0L41.4 36.6L36.6 41.4L32.0 37.3L27.7 39.0L27.4 45.2L20.6 45.2L20.3 39.0L16.0 37.3L11.4 41.4L6.6 36.6L10.7 32.0L9.0 27.7L2.8 27.4L2.8 20.6L9.0 20.3L10.7 16.0L6.6 11.4L11.4 6.6L16.0 10.7L20.3 9.0L20.6 2.8L27.4 2.8L27.7 9.0L32.0 10.7L36.6 6.6L41.4 11.4L37.3 16.0zM17 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/></symbol>
+  <symbol id="i-ajuda" viewBox="0 0 48 48"><path fill="currentColor" d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><path fill="none" stroke="#05192a" stroke-width="4.8" d="M17 19.5c0-4.5 3-7 7-7s7 2.5 7 6.3c0 5.2-6.8 5.2-6.8 10.7"/><path fill="#05192a" d="M21.7 32h5v5h-5z"/></symbol>
 </svg>
 
 <div id="hud" hidden>
@@ -907,36 +902,35 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 10.5</p>
+  <p class="capa-versao">Versão 11.0</p>
 </div>
 
-<div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
-
-<!-- Menu principal -->
-<div class="tela menu" id="menu" hidden>
-  <div class="menu-lado">
-    <div>
-      <p class="olho-jogo">Combate aéreo</p>
-      <p class="logo menor"><span>Voo</span><b>Livre</b></p>
-    </div>
-    <nav class="menu-itens" aria-label="Menu principal">
-      <button class="menu-item destaque" type="button" data-tela="inicio">Jogar</button>
-      <button class="menu-item" type="button" data-tela="online" id="menu-online" hidden>Jogar online</button>
-      <button class="menu-item" type="button" data-tela="config">Configurações</button>
-      <button class="menu-item" type="button" data-tela="comojogar">Como jogar</button>
-      <button class="menu-item" type="button" data-tela="creditos">Créditos</button>
-    </nav>
-    <div class="menu-rodape">
-      <p class="menu-recorde" id="menu-recorde" hidden></p>
-      <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
-      <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
-      <div class="menu-versoes">
-        <p class="menu-versao">Versão 10.5</p>
-        <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
-      </div>
-    </div>
+<!-- A tela inicial: o hangar em 3D atrás, com o caça da pessoa; o que muda nela é escrito por hangar.js -->
+<div class="tela" id="menu" hidden>
+  <button class="casa-eu placa" type="button" data-tela="perfil" aria-label="Seu perfil"><i class="foto" id="casa-foto"></i><span class="casa-quem"><b id="casa-nome"></b><small id="casa-patente"></small><i class="barra"><i id="casa-xp"></i></i></span><span class="casa-num">nível<b id="casa-nivel">1</b></span></button>
+  <p class="logo casa-logo"><span>Voo</span><b>Livre</b></p>
+  <div class="casa-cima"><span class="hg-moedas" aria-label="Suas moedas"><svg class="ic" aria-hidden="true"><use href="#i-moeda"/></svg><b data-moedas></b></span><button class="casa-bt" type="button" data-tela="comojogar" aria-label="Como jogar"><svg class="ic" aria-hidden="true"><use href="#i-ajuda"/></svg></button><button class="casa-bt" type="button" data-tela="config" aria-label="Configurações"><svg class="ic" aria-hidden="true"><use href="#i-engrenagem"/></svg></button></div>
+  <nav class="casa-lado" aria-label="Menu principal">
+    <button class="casa-ir" type="button" data-tela="hangar"><svg class="ic" aria-hidden="true"><use href="#i-hangar"/></svg><span>Hangar</span><i class="selo" id="selo-hangar" hidden></i></button>
+    <button class="casa-ir" type="button" data-tela="caixas"><svg class="ic" aria-hidden="true"><use href="#i-bau"/></svg><span>Caixas</span><i class="selo" id="selo-caixas" hidden></i></button>
+    <button class="casa-ir" type="button" data-tela="premios"><svg class="ic" aria-hidden="true"><use href="#i-presente"/></svg><span>Prêmios</span><i class="selo" id="selo-premio" hidden></i></button>
+    <button class="casa-ir" type="button" data-tela="perfil"><svg class="ic" aria-hidden="true"><use href="#i-perfil"/></svg><span>Perfil</span></button>
+  </nav>
+  <section class="casa-desafios" id="casa-desafios"></section>
+  <p class="casa-aviso" id="casa-aviso" hidden></p>
+  <div class="casa-pe">
+    <div class="casa-versao"><p class="menu-versao">Versão 11.0</p><button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button><p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p></div>
+    <div class="casa-caca"><button class="casa-seta" type="button" data-caca-vai="-1" aria-label="Caça anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button class="casa-qual" type="button" data-tela="hangar"><b id="casa-caca-nome"></b><small id="casa-caca-texto"></small></button><button class="casa-seta" type="button" data-caca-vai="1" aria-label="Próximo caça"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>
+    <div class="casa-jogar"><button class="secundario" type="button" data-tela="online" id="menu-online" hidden>Jogar online</button><button class="decolar" type="button" data-tela="inicio">Jogar</button></div>
   </div>
 </div>
+
+<!-- O hangar, as caixas, os prêmios e o perfil: o conteúdo é escrito por hangar.js -->
+<div class="tela" id="hangar" hidden></div>
+<div class="tela" id="caixas" hidden></div>
+<div class="tela" id="premios" hidden></div>
+<div class="tela" id="perfil" hidden></div>
+<div class="tela centro" id="novidade" hidden></div>
 
 <!-- Jogar: modo, caça, cenário e céu -->
 <div class="tela" id="inicio" hidden>
@@ -959,12 +953,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       </section>
       <section>
         <h3>Caça</h3>
-        <div class="cacas" id="cacas" role="group" aria-label="Escolha o caça">
-      <button class="caca" type="button" data-caca="f16" aria-pressed="true"><img src="modelos/f16_9.jpg" alt=""><span>F-16D Fighting Falcon</span><small>15 m · 1 motor</small></button>
-      <button class="caca" type="button" data-caca="f14" aria-pressed="false"><img src="modelos/f14_9.jpg" alt=""><span>F-14 Tomcat</span><small>19 m · 2 motores</small></button>
-      <button class="caca" type="button" data-caca="f18" aria-pressed="false"><img src="modelos/f18_9.jpg" alt=""><span>F/A-18F Super Hornet</span><small>18 m · 2 motores</small></button>
-      <button class="caca" type="button" data-caca="viper" aria-pressed="false"><img src="modelos/viper_9.jpg" alt=""><span>F-16C Viper</span><small>15 m · 1 motor</small></button>
-    </div>
+        <div class="cacas" id="cacas" role="group" aria-label="Escolha o caça"></div>
       </section>
       <section id="sec-cenario">
         <h3>Cenário</h3>
@@ -1014,12 +1003,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       </section>
       <section class="on-direita">
         <h3>Seu caça</h3>
-        <div class="cacas" id="on-cacas" role="group" aria-label="Escolha o caça">
-          <button class="caca" type="button" data-caca="f16" aria-pressed="false"><img src="modelos/f16_9.jpg" alt=""><span>F-16D</span></button>
-          <button class="caca" type="button" data-caca="f14" aria-pressed="false"><img src="modelos/f14_9.jpg" alt=""><span>F-14</span></button>
-          <button class="caca" type="button" data-caca="f18" aria-pressed="false"><img src="modelos/f18_9.jpg" alt=""><span>F/A-18F</span></button>
-          <button class="caca" type="button" data-caca="viper" aria-pressed="false"><img src="modelos/viper_9.jpg" alt=""><span>F-16C</span></button>
-        </div>
+        <div class="cacas" id="on-cacas" role="group" aria-label="Escolha o caça"></div>
       </section>
     </div>
   </div>
@@ -1038,9 +1022,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         <h3>Quem está aqui</h3>
         <ul class="sala-gente" id="sala-gente"></ul>
         <h3>Seu caça</h3>
-        <div class="etiquetas" id="sala-caca" role="group" aria-label="Seu caça">
-          <button type="button" data-valor="f16" aria-pressed="false">F-16D</button><button type="button" data-valor="f14" aria-pressed="false">F-14</button><button type="button" data-valor="f18" aria-pressed="false">F/A-18F</button><button type="button" data-valor="viper" aria-pressed="false">F-16C</button>
-        </div>
+        <div class="etiquetas" id="sala-caca" role="group" aria-label="Seu caça"></div>
       </section>
       <section class="on-direita">
         <h3>A partida</h3>
@@ -1137,7 +1119,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         <p class="nota" id="instalar-iphone" hidden>No iPhone ou iPad: toque em Compartilhar e depois em “Adicionar à Tela de Início” para ter o jogo como app.</p>
       </section>
     </div>
-    <footer class="janela-pe"><button class="secundario" id="cfg-padrao" type="button">Restaurar padrões</button></footer>
+    <footer class="janela-pe"><button class="secundario" id="cfg-padrao" type="button">Restaurar padrões</button><span class="cfg-mais" id="cfg-mais"><button class="secundario" type="button" data-tela="comojogar">Como jogar</button><button class="secundario" type="button" data-tela="creditos">Créditos</button></span></footer>
   </div>
 </div>
 
@@ -1210,7 +1192,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
           <li><svg aria-hidden="true" style="color: #cfe6f5"><use href="#i-nuvem"/></svg><span><b>Nuvens:</b> entrando numa nuvem, o míssil que vem atrás de você pode perder o seu caça de vista.</span></li>
           <li><svg aria-hidden="true" style="color: #ffd23f"><use href="#i-caixa"/></svg><span><b>Caixa de suprimento:</b> na sobrevivência, desce de paraquedas em alguns níveis. Passe por ela: conserta o casco e enche as armas. Ela aparece em amarelo na tela e no radar.</span></li>
           <li><svg aria-hidden="true" style="color: var(--ambar)"><use href="#i-estrela"/></svg><span><b>Ás:</b> na sobrevivência, de vez em quando vem um caça vermelho com nome: aguenta mais e pilota melhor, e vale pontos a mais.</span></li>
-          <li><svg aria-hidden="true" style="color: var(--ambar)"><use href="#i-medalha"/></svg><span><b>Patente:</b> cada caça derrubado conta para a sua carreira, de Aspirante a Marechal do ar. A patente aparece no menu.</span></li>
+          <li><svg aria-hidden="true" style="color: var(--ambar)"><use href="#i-medalha"/></svg><span><b>Nível e patente:</b> os pontos das partidas fazem você subir de nível, de Aspirante a Marechal do ar. Nível novo libera caças e dá moedas.</span></li>
         </ul>
         <ul class="regras">
           <li><b>Assistência suave:</b> assim que um inimigo entra no círculo, o caça vai levando a mira até ele, devagar, e vai seguindo. O manche sempre manda mais que ela.</li>
@@ -1218,6 +1200,17 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
           <li><b>Inimigos:</b> os caças do computador voam como o seu, com as mesmas armas, mas o que eles acertam tira menos vida de você. No começo, só um vem atrás de você por vez, e os outros ficam por perto. Na sobrevivência, eles pilotam melhor a cada nível.</li>
           <li><b>Pontos:</b> cada 1% de vida tirado de um inimigo vale 1 ponto; derrubar um caça sozinho, sem ajuda, dá mais 30.</li>
           <li><b>Obstáculos:</b> fuja rente aos morros e entre os prédios. Quem vem atrás pode bater, e a queda conta para você.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Hangar e prêmios</h3>
+        <ul class="regras icones">
+          <li><svg aria-hidden="true"><use href="#i-moeda"/></svg><span><b>Moedas:</b> toda partida paga. Vencer, cumprir missão e passar de nível na sobrevivência pagam mais, e a primeira vitória do dia vale o dobro. O voo livre não paga.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-hangar"/></svg><span><b>Caças:</b> cada um custa moedas e pede um nível. No hangar dá para testar antes de comprar, melhorar o que já é seu e trocar a pintura.</span></li>
+          <li><svg aria-hidden="true" style="color: #62c3ff"><use href="#i-bau"/></svg><span><b>Caixas:</b> vêm das vitórias, das missões, dos níveis e dos prêmios. Têm moedas e peças de avião e, às vezes, uma pintura ou uma foto. Caixa não se compra.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-peca"/></svg><span><b>Peças:</b> cada peça de um caça baixa o preço dele. Com todas, ele é seu de graça, em qualquer nível. No hangar você escolhe de qual caça quer receber mais peças.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-presente"/></svg><span><b>Prêmios:</b> um por dia, melhor a cada dia, e três desafios novos todo dia.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-perfil"/></svg><span><b>Jogar online:</b> lá todos os caças têm a mesma força. Vale quem pilota melhor.</span></li>
         </ul>
       </section>
       <section>
@@ -1255,7 +1248,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       <section><h3>Céus</h3><p>Céus do <a href="https://polyhaven.com/hdris/skies" target="_blank" rel="noopener">Poly Haven</a> (CC0): Kloofendal 48d Partly Cloudy, Kloppenheim 06 e Kloofendal Overcast, por Greg Zaal (com edição do céu por Jarod Guest). Amanhecer, noite, neblina e tempestade, e as nuvens do jogo, foram pintados pelo computador a partir de nuvens 3D.</p></section>
       <section><h3>Sons</h3><p>Sons do Freesound (CC0): <a href="https://freesound.org/people/qubodup/sounds/187734/" target="_blank" rel="noopener">Idle F-22 Jet Plane</a>, <a href="https://freesound.org/people/qubodup/sounds/854183/" target="_blank" rel="noopener">Autocannon Shot 1</a> e <a href="https://freesound.org/people/qubodup/sounds/442773/" target="_blank" rel="noopener">Big Water Splash</a> por qubodup · <a href="https://freesound.org/people/TiesWijnen/sounds/413312/" target="_blank" rel="noopener">Afterburner</a> por TiesWijnen · <a href="https://freesound.org/people/klangfabrik/sounds/249298/" target="_blank" rel="noopener">rpg launcher</a> por klangfabrik · <a href="https://freesound.org/people/Mozfoo/sounds/458377/" target="_blank" rel="noopener">Rocket Loop</a> por Mozfoo · <a href="https://freesound.org/people/northern87/sounds/88532/" target="_blank" rel="noopener">Woosh</a> por northern87 · <a href="https://freesound.org/people/kyles/sounds/450833/" target="_blank" rel="noopener">flare fire into sky</a> por kyles · <a href="https://freesound.org/people/derplayer/sounds/587194/" target="_blank" rel="noopener">explosion big 01</a> por derplayer · <a href="https://freesound.org/people/Robo9418/sounds/841831/" target="_blank" rel="noopener">Deep Explosion with Falling Debris</a> por Robo9418 · <a href="https://freesound.org/people/areniporgen/sounds/693421/" target="_blank" rel="noopener">CTS 7290</a> por areniporgen.</p></section>
       <section><h3>Rádio dos pilotos</h3><p>Vozes criadas por computador com o <a href="https://huggingface.co/Supertone/supertonic-3" target="_blank" rel="noopener">Supertonic 3</a>, da Supertone (licença OpenRAIL-M), e tratadas para soar como rádio de avião.</p></section>
-      <section><h3>Arte da capa</h3><p>Gerada por inteligência artificial com o <a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell" target="_blank" rel="noopener">FLUX.1 schnell</a>, da Black Forest Labs (licença Apache 2.0).</p></section>
+      <section><h3>Arte da capa, do hangar e das fotos de perfil</h3><p>A capa, o fundo do hangar e parte das fotos foram geradas por inteligência artificial com o <a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell" target="_blank" rel="noopener">FLUX.1 schnell</a>, da Black Forest Labs (licença Apache 2.0).</p></section>
       <section><h3>Motor 3D</h3><p><a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>, licença MIT.</p></section>
     </div>
   </div>
@@ -1282,6 +1275,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     <p class="olho" id="fim-olho">Abatido</p>
     <h1 id="fim-titulo">Fim de voo</h1>
     <p class="recorde-novo" id="fim-recorde" hidden>Novo recorde!</p>
+    <div class="fim-premio" id="fim-premio" hidden></div>
     <p class="sub" id="fim-texto"></p>
     <div class="fim-placar" id="fim-placar" hidden></div>
     <div class="botoes">
@@ -1303,7 +1297,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
 
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
-<script src="valores.js?v=10.3"></script>
+<script src="valores.js?v=11.0"></script>
+<script src="economia.js?v=11.0"></script>
+<script src="hangar.js?v=11.0"></script>
 <script>
 (() => {
   'use strict';
@@ -1465,6 +1461,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   renderer.debug.checkShaderErrors = ['localhost', '127.0.0.1'].includes(location.hostname);      // conferir cada programa custa tempo: só no computador de testes
   // pontos por px da página: os da tela (nela são desenhados a mira, o radar e as marcas) e os da cena 3D, que no gráfico baixo são menos
   const PONTOS_TELA = Math.min(window.devicePixelRatio || 1, LEVE ? 1.5 : 2), PONTOS_CENA = Math.min(PONTOS_TELA, BAIXO ? 1 : 2);
+  // nas telas do hangar há um caça só: cabem mais pontos, e o serrilhado some
+  const PONTOS_HANGAR = Math.min(window.devicePixelRatio || 1, BAIXO ? 1.5 : LEVE ? 2.5 : 2);
   renderer.setPixelRatio(PONTOS_TELA);
   renderer.outputEncoding = THREE.sRGBEncoding;
 
@@ -2264,7 +2262,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function salvarPreferencias() {
     // nas missões, o cenário e o céu guardados são os que o jogador tinha escolhido para os outros modos
     const livre = prefOnline || (modo === 'missoes' && escolhaLivre ? escolhaLivre : { cenario: cenarioEscolhido, ceu: ceuEscolhido });
-    try { localStorage.setItem('voo-livre-pref', JSON.stringify({ cenario: livre.cenario, ceu: livre.ceu, modo: prefOnline ? prefOnline.modo : modo, caca: cacaEscolhido, missao: missaoEscolhida })); } catch (e) { /* sem armazenamento */ }
+    try { localStorage.setItem('voo-livre-pref', JSON.stringify({ cenario: livre.cenario, ceu: livre.ceu, modo: prefOnline ? prefOnline.modo : emTeste ? emTeste.modo : modo, caca: emTeste ? emTeste.caca : cacaEscolhido, missao: missaoEscolhida })); } catch (e) { /* sem armazenamento */ }
   }
   function lerPreferencias() {
     try { return JSON.parse(localStorage.getItem('voo-livre-pref')) || {}; } catch (e) { return {}; }
@@ -6656,9 +6654,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function montarCaca(id, gltf) {
     const cfg = CACAS[id];
     const grupo = new THREE.Group();
-    const modelo = gltf.scene.getObjectByName('perto'), longe = gltf.scene.getObjectByName('longe');
-    grupo.add(modelo);
-    for (const parte of [modelo, longe]) {
+    // base: o caça como veio do arquivo, que o hangar e os caças do computador copiam. modelo: a cópia do jogador, que recebe a pintura dele
+    const base = gltf.scene.getObjectByName('perto'), longe = gltf.scene.getObjectByName('longe');
+    for (const parte of [base, longe]) {
       parte.traverse((o) => {
         if (!o.isMesh || !o.material) return;
         o.castShadow = !LEVE;                                 // o caça faz sombra no chão e nos prédios (no leve, só a versão simples faz)
@@ -6670,6 +6668,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         if (m.transparent) { m.depthWrite = false; m.side = THREE.FrontSide; }
       });
     }
+    const modelo = base.clone();
+    grupo.add(modelo);
     const envergadura = new THREE.Box3().setFromObject(modelo).getSize(new THREE.Vector3()).x;
     let sombraCaca = null;
     if (LEVE) {
@@ -6686,11 +6686,39 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       grupo.add(chama);
       plumas.push(chama);
     }
-    return { id, config: cfg, grupo, modelo, longe, sombra: sombraCaca, plumas, envergadura, luzes: acharLuzes(modelo) };
+    return { id, config: cfg, grupo, base, modelo, longe, sombra: sombraCaca, plumas, envergadura, luzes: acharLuzes(modelo) };
   }
 
+  // Cada caça carregado ocupa memória (a maior parte é a imagem da pintura). Quem olha o hangar inteiro não pode encher a do celular:
+  // ficam o do jogador e os últimos vistos, e os outros saem. Se forem pedidos de novo, voltam da cópia guardada no aparelho.
+  const MAX_CACAS = LEVE ? 4 : 8, ultimosCacas = [], cacaVindo = {};
+  function lembrarCaca(id) {
+    const i = ultimosCacas.indexOf(id);
+    if (i >= 0) ultimosCacas.splice(i, 1);
+    ultimosCacas.push(id);
+    if (estado !== 'inicio' || rede) return;
+    for (const v of ultimosCacas.slice(0, -MAX_CACAS)) {
+      const c = cacaCache[v];
+      if (c && (c === cacaAtual || v === cacaEscolhido)) continue;
+      ultimosCacas.splice(ultimosCacas.indexOf(v), 1);
+      if (!c) continue;
+      delete cacaCache[v];
+      for (const parte of [c.base, c.longe]) parte.traverse((o) => {
+        if (!o.isMesh) return;
+        o.geometry.dispose();
+        for (const k in o.material) if (o.material[k] && o.material[k].isTexture) o.material[k].dispose();
+        o.material.dispose();
+      });
+    }
+  }
+  // Os modelos dos outros caças da briga: os que as pessoas escolheram (online) e mais alguns, sorteados
+  function buscarModelos() {
+    const querem = rede ? [...new Set(fichas.map((f) => f.modelo))].filter((id) => CACAS[id]) : [];
+    const outros = Object.keys(CACAS).filter((id) => !cacaCache[id] && !querem.includes(id)).sort(() => Math.random() - 0.5);
+    for (const id of [...querem, ...outros.slice(0, Math.max(0, MAX_CACAS - Object.keys(cacaCache).length - querem.filter((q) => !cacaCache[q]).length))]) carregarCaca(id).catch(() => null);
+  }
   function carregarCaca(id) {
-    if (cacaCache[id]) return Promise.resolve(cacaCache[id]);
+    if (cacaCache[id]) { lembrarCaca(id); return Promise.resolve(cacaCache[id]); }
     const cfg = CACAS[id];
     // só o caça escolhido aparece no carregamento (os outros carregam por trás, para os inimigos)
     const meu = () => id === cacaEscolhido;
@@ -6698,9 +6726,12 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       elCargaTexto.textContent = 'Carregando o ' + cfg.nome + '…';
       elCargaBarra.style.width = '0%';
     }
-    return new Promise((resolver, rejeitar) => {
+    if (cacaVindo[id]) return cacaVindo[id];       // já está chegando: os dois pedidos esperam o mesmo arquivo
+    return cacaVindo[id] = new Promise((resolver, rejeitar) => {
       carregador.load(cfg.arquivo, (gltf) => {
+        delete cacaVindo[id];
         cacaCache[id] = montarCaca(id, gltf);
+        lembrarCaca(id);
         if (meu()) {
           elCargaBarra.style.width = '100%';
           elCargaTexto.textContent = cfg.nome + ' pronto para decolar.';
@@ -6716,6 +6747,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
           elCargaTexto.textContent = 'Carregando o ' + cfg.nome + '… ' + (xhr.loaded / 1048576).toFixed(1) + ' MB';
         }
       }, (erro) => {
+        delete cacaVindo[id];
         if (meu()) elCargaTexto.textContent = 'Não deu para carregar o ' + cfg.nome + '. Confira a internet e tente de novo.';
         rejeitar(erro);
       });
@@ -6725,6 +6757,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function usarCaca(c) {
     if (cacaAtual) aviaoModelo.remove(cacaAtual.grupo);
     cacaAtual = c;
+    hangar.pintar(c.modelo, hangar.pinturaDe(c.id), c);
     aviaoModelo.add(c.grupo);
     if (c.sombra) {
       // a sombra do caça do jogador (a versão simples dele, só no mapa de sombras)
@@ -6743,7 +6776,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function escolherCaca(id) {
     if (!CACAS[id]) return Promise.resolve(null);
     cacaEscolhido = id;
-    for (const b of document.querySelectorAll('.caca')) b.setAttribute('aria-pressed', String(b.dataset.caca === id));
+    for (const b of document.querySelectorAll('.caca[data-caca]')) b.setAttribute('aria-pressed', String(b.dataset.caca === id));
     salvarPreferencias();
     carregando = carregarCaca(id).then((c) => {
       if (cacaEscolhido !== id) return c;
@@ -6798,6 +6831,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     semGasolina: false,             // acabou com o acelerador apertado: só acelera de novo depois de soltar
   };
   const ctrl = { arfagem: 0, rolagem: 0, guinada: 0 };   // comandos suavizados
+  // O quanto o caça do jogador é mais forte que o F-16D sem melhorias (1 = igual): vel, curva, casco, tiro e radar, e os mísseis e flares a
+  // mais. Vem do hangar a cada decolagem. Os caças do computador são todos iguais ao F-16D e, no jogo online, o do jogador também.
+  let minhaForca = VOO_ECONOMIA.IGUAL;
   let estado = 'inicio';            // inicio | voando | pausado | batido | fim
   let modoCamera = 'atras';         // atras | cabine
   let olhandoTras = false;          // T (ou o botão na tela de toque) segurado: câmera traseira
@@ -7226,6 +7262,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // sai do voo para o menu: "Trocar caça ou cenário" vai para o Jogar; "Menu principal", para o menu
   function sairDoVoo(tela) {
     if (!naPausa() && estado !== 'fim') return;
+    pagarInterrompida();
+    const teste = emTeste;
+    if (teste) { emTeste = null; tela = 'hangar'; }      // o voo de teste volta para o hangar
     pausaViva = false;
     estado = 'inicio';
     if (online.sala && tela !== 'sala') { sairDaSala(); tela = 'online'; }      // (online, "Sair" deixa a sala)
@@ -7234,8 +7273,22 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     elPausa.hidden = true;
     $('fim').hidden = true;
     elHud.hidden = true;
+    if (teste) { escolherCaca(teste.caca); if (teste.modo !== 'livre') escolherModo(teste.modo); }
     mostrarTela(tela);
+    if (teste) hangar.verCaca(teste.id);
     posicionarNoInicio();
+  }
+  // Testar: um voo livre com um caça que ainda não é da pessoa. As escolhas de antes voltam quando ela sai do voo
+  let emTeste = null;
+  function testarCaca(id) {
+    if (estado !== 'inicio' || emTeste) return;
+    hangar.espera('Preparando o voo…');
+    carregarCaca(id).then(() => {
+      if (estado !== 'inicio' || telaAtual !== 'hangar' || emTeste) return;
+      emTeste = { id, modo, caca: cacaEscolhido };
+      if (modo !== 'livre') escolherModo('livre');
+      escolherCaca(id).then(iniciar);
+    }).catch(() => hangar.espera('Não deu para carregar este caça. Confira a internet.'));
   }
   function trocarCaca() { sairDoVoo(online.sala ? 'sala' : 'inicio'); }
   function pausar() {
@@ -7250,7 +7303,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     pp.hidden = modo !== 'equipe' && !nasMissoes;
     elPausa.classList.toggle('equipes', modo === 'equipe');
     $('pausa-recomecar').hidden = !nasMissoes;
-    $('trocar').textContent = nasMissoes ? 'Trocar caça ou missão' : 'Trocar caça ou cenário';
+    $('pausa-menu').hidden = !!emTeste;
+    $('trocar').textContent = emTeste ? 'Voltar ao hangar' : nasMissoes ? 'Trocar caça ou missão' : 'Trocar caça ou cenário';
     $('trocar').hidden = !!rede;
     $('pausa-menu').textContent = rede ? 'Sair da partida' : 'Menu principal';
     if (rede && !pausaViva) avisarFora(true);
@@ -7296,6 +7350,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function recomecar() {
     if (estado === 'inicio') return;
     if (online.sala) { if (estado === 'fim') pedirPartida(); return; }
+    pagarInterrompida();
     $('fim').hidden = true;
     elPausa.hidden = true;
     estado = 'voando';
@@ -7325,9 +7380,23 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   // ---------- capa e menus ----------
   // Capa (a arte do jogo; o primeiro toque ou tecla libera o som) → menu principal → Jogar (modo, caça, cenário e céu),
   // Configurações, Como jogar e Créditos. Atrás da tela Jogar o caça voa sozinho e a câmera passeia em volta dele.
-  const TELAS = ['menu', 'inicio', 'online', 'sala', 'config', 'comojogar', 'creditos'];
+  const TELAS = ['menu', 'hangar', 'caixas', 'premios', 'perfil', 'inicio', 'online', 'sala', 'config', 'comojogar', 'creditos'];
+  // O hangar (hangar.js): a tela inicial, a loja, as caixas, os prêmios e o perfil. Ele recebe do jogo só o que precisa.
+  const hangar = VOO_HANGAR({
+    THREE, renderer, LEVE, CACAS, cacaCache, carregarCaca, mostrarTela, bipe: notaMenu,
+    cacaEscolhido: () => cacaEscolhido,
+    escolherCaca,
+    mudouForca() { /* a força nova vale na próxima decolagem */ },
+    repintar(id) { if (cacaAtual && cacaAtual.id === id) hangar.pintar(cacaAtual.modelo, hangar.pinturaDe(id), cacaAtual); },
+    testar: testarCaca,
+    limparNome: (t) => limparNome(t),
+    vibrar(ms) { if (config.vibrar && TOQUE && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { /* o navegador não deixa */ } } },
+    // as armas de todo caça, para somar as que ele tem a mais (as do mata-mata)
+    base: () => VOO_TABELA.valores('equipe', 1),
+  });
   let telaAtual = null;                    // capa | uma das TELAS | null (voando)
   let telaVolta = 'menu';                  // para onde a tela de Configurações volta: o menu ou a pausa
+  const veioDe = {};                       // tela aberta a partir de outra que não a inicial: é para lá que ela volta
   let deslocMenu = 0;                      // nos menus o caça fica deslocado para a direita do centro (px)
   let ultimaEntrada = 'ponteiro';          // teclado | ponteiro: com teclado o foco segue as setas
   window.addEventListener('pointerdown', () => { ultimaEntrada = 'ponteiro'; }, true);
@@ -7335,20 +7404,22 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function mostrarTela(id) {
     for (const t of TELAS) $(t).hidden = t !== id;
     telaAtual = id;
-    $('fundo-menu').hidden = !(estado === 'inicio' && id && id !== 'inicio' && id !== 'sala');   // na tela Jogar (e na da sala) aparecem o caça e o cenário escolhidos
-    if (id === 'online') abrirOnline();
+    // só os caças que já são da pessoa aparecem para escolher
+    if (id === 'inicio') $('cacas').innerHTML = hangar.meusCacas(true);
+    if (id === 'sala') $('sala-caca').innerHTML = hangar.minhasEtiquetas();
+    if (id === 'online') { $('on-cacas').innerHTML = hangar.meusCacas(); abrirOnline(); }
     if (id === 'config') sincronizarConfig();
-    if (id === 'menu') mostrarRecorde();
+    hangar.abriu(id);
     medirMenu();
     if (id) focarPrimeiro($(id));
   }
   function focarPrimeiro(tela) {
-    const b = tela.querySelector('.menu-item') || tela.querySelector('[aria-pressed="true"]') || tela.querySelector('button:not([data-voltar]):not([hidden])') || tela.querySelector('button');
+    const b = tela.querySelector('.menu-item, .casa-jogar .decolar') || tela.querySelector('[aria-pressed="true"]') || tela.querySelector('button:not([data-voltar]):not([hidden])') || tela.querySelector('button');
     if (b && ultimaEntrada === 'teclado') b.focus({ preventScroll: true });
   }
   // o espaço livre fica à direita do painel: o caça vai para o meio dele
   function medirMenu() {
-    const el = TELAS.includes(telaAtual) ? $(telaAtual).querySelector('.menu-lado, .janela') : null;
+    const el = TELAS.includes(telaAtual) ? $(telaAtual).querySelector('.janela') : null;
     const r = el ? el.getBoundingClientRect().right : 0;
     deslocMenu = r > 0 && r < window.innerWidth * 0.8 ? r / 2 : 0;
   }
@@ -7357,6 +7428,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     for (const t of TELAS) $(t).hidden = true;
     $('capa').hidden = false;
     telaAtual = 'capa';
+    hangar.abriu('capa');
   }
   // a capa mostra o carregamento do caça e do cenário (o mesmo texto da tela Jogar)
   function atualizarCapa() {
@@ -7433,11 +7505,18 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (telaAtual === 'config' && telaVolta === 'pausa') { mostrarTela(null); elPausa.hidden = false; focarPrimeiro(elPausa); return; }
     if (telaAtual === 'sala') { sairDaSala(); mostrarTela('online'); return; }
     if (telaAtual === 'online' && online.ligando) { online.ligando = false; desligar(); }
-    mostrarTela('menu');
+    const para = veioDe[telaAtual] || 'menu';
+    delete veioDe[telaAtual];
+    mostrarTela(para);
   }
   document.addEventListener('click', (e) => {
     const ir = e.target.closest('[data-tela]');
-    if (ir) { telaVolta = 'menu'; mostrarTela(ir.dataset.tela); return; }
+    if (ir) {
+      telaVolta = 'menu';
+      if (telaAtual && telaAtual !== 'menu' && telaAtual !== 'capa') veioDe[ir.dataset.tela] = telaAtual; else delete veioDe[ir.dataset.tela];
+      mostrarTela(ir.dataset.tela);
+      return;
+    }
     if (e.target.closest('[data-voltar]')) voltarTela();
   });
   $('pausa-config').addEventListener('click', () => { telaVolta = 'pausa'; elPausa.hidden = true; mostrarTela('config'); });
@@ -7447,11 +7526,12 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function teclaMenu(e) {
     if (telaAtual === 'capa') { if (e.code !== 'Tab') { e.preventDefault(); entrarNoMenu(); } return; }
     if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); moverFoco(e.code === 'ArrowDown' ? 1 : -1); return; }
+    if ((e.code === 'ArrowLeft' || e.code === 'ArrowRight') && !e.target.closest('input')) { e.preventDefault(); moverFoco(e.code === 'ArrowRight' ? 1 : -1); return; }
     if (e.code === 'Escape') { if (telaAtual && telaAtual !== 'menu') voltarTela(); return; }
     if ((e.code === 'Enter' || e.code === 'Space') && telaAtual === 'inicio' && !e.target.closest('button, input, a')) { e.preventDefault(); iniciar(); }
   }
   function moverFoco(d) {
-    const tela = TELAS.includes(telaAtual) ? $(telaAtual) : naPausa() ? elPausa : estado === 'fim' ? $('fim') : null;
+    const tela = !$('novidade').hidden ? $('novidade') : TELAS.includes(telaAtual) ? $(telaAtual) : naPausa() ? elPausa : estado === 'fim' ? $('fim') : null;
     if (!tela) return;
     const itens = [...tela.querySelectorAll('button:not(:disabled), input')].filter((b) => b.offsetParent !== null);
     if (!itens.length) return;
@@ -7459,7 +7539,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     itens[i < 0 ? (d > 0 ? 0 : itens.length - 1) : (i + d + itens.length) % itens.length].focus();
   }
   // sons dos menus
-  const OPCOES = '.menu-item, .modo, .cenario, .missao, .caca, .opcao, .segmentos button, .decolar, .voltar, .principal, .secundario';
+  const OPCOES = '.menu-item, .modo, .cenario, .missao, .caca, .opcao, .segmentos button, .decolar, .voltar, .principal, .secundario, .casa-ir, .casa-bt, .casa-eu, .casa-qual, .casa-seta, .hg-cartao, .hg-abas button, .tinta, .preco, .cx-cartao, .pf-foto';
   let ultimoTique = null;
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse' || (estado === 'voando' && !pausaViva)) return;
@@ -7485,13 +7565,6 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     recorde = r;
     try { localStorage.setItem('voo-recorde', JSON.stringify(r)); } catch (e) { /* sem armazenamento */ }
   }
-  function mostrarRecorde() {
-    mostrarPatente();
-    const el = $('menu-recorde');
-    el.hidden = !(recorde && recorde.pontos > 0);
-    if (!el.hidden) el.innerHTML = 'Recorde na sobrevivência: <b>' + fmtPontos(recorde.pontos) + '</b> pontos · nível ' + recorde.nivel;
-  }
-
   // --- Configurações: gráficos (o jogo recarrega para trocar), volumes e controles
   const NOMES_GRAFICOS = { baixo: 'baixo', medio: 'médio', alto: 'alto' };
   const REGULAGENS = [['vol-geral', 'volGeral'], ['vol-musica', 'volMusica'], ['vol-efeitos', 'volEfeitos'], ['vol-radio', 'volRadio'], ['sensibilidade', 'sensibilidade'], ['tam-botoes', 'tamBotoes'], ['op-botoes', 'opBotoes']];
@@ -7512,7 +7585,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   let graficosEscolhido = GRAFICOS;
   function sincronizarConfig() {
     const noMenu = estado === 'inicio';    // na pausa não dá para trocar os gráficos (o jogo recarrega) nem sair para a tabela
-    $('cfg-tabela').hidden = !noMenu;
+    $('cfg-tabela').hidden = $('cfg-mais').hidden = !noMenu;
     $('cfg-tabela-link').href = 'ajustes.html#' + modo;
     for (const b of $('graficos').querySelectorAll('[data-graficos]')) {
       b.setAttribute('aria-pressed', String(b.dataset.graficos === graficosEscolhido));
@@ -7629,9 +7702,10 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       if (p.gasolina <= 0) { p.gasolina = 0; p.semGasolina = true; acelerando = false; }
     } else p.gasolina = Math.min(100, p.gasolina + 100 / RECARGA_GASOLINA * dt);
     const ar = clamp(1 - (p.pos.y - 12000) / 6000, 0.2, 1);   // ar rarefeito lá em cima
-    const alvoVel = freando ? VEL_MINIMA : VEL_MINIMA + ((acelerando ? VEL_MAXIMA : normal - 40 * subida) - VEL_MINIMA) * ar;
-    const ritmo = (freando ? FREADA : acelerando ? ACELERACAO : p.vel < alvoVel ? VOLTA_FREIO : VOLTA_MAXIMA) * dt;
-    p.vel = clamp(p.vel + clamp(alvoVel - p.vel, -ritmo, ritmo), 0, VEL_MAXIMA);
+    const motor = p === aviao ? minhaForca.vel : 1, maxima = VEL_MAXIMA * motor;
+    const alvoVel = freando ? VEL_MINIMA : VEL_MINIMA + ((acelerando ? maxima : normal - 40 * subida) - VEL_MINIMA) * ar;
+    const ritmo = (freando ? FREADA : acelerando ? ACELERACAO * motor : p.vel < alvoVel ? VOLTA_FREIO : VOLTA_MAXIMA) * dt;
+    p.vel = clamp(p.vel + clamp(alvoVel - p.vel, -ritmo, ritmo), 0, maxima);
     return acelerando;
   }
 
@@ -7739,7 +7813,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     const q = aviao.quat;
     const v = aviao.vel;
     // Quanto o caça consegue girar. A curva de verdade vem de inclinar as asas e puxar o manche.
-    const sens = comPiloto ? config.sensibilidade / 100 : 1;   // Configurações: sensibilidade do manche
+    const sens = comPiloto ? config.sensibilidade / 100 * minhaForca.curva : 1;   // Configurações: sensibilidade do manche; e a curva do caça
     const taxaArf = giroDe(v) * sens;
     const taxaRol = THREE.MathUtils.lerp(GIRO_ROLAGEM, GIRO_ROLAGEM_MAX, pesoDe(v)) * clamp(v / 120, 0.3, 1) * sens;
     const taxaGui = 0.35 * sustentacaoDe(v);
@@ -7952,7 +8026,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function trocarValores(jogoDe, nivel, mudancas) {
     usarValores(jogoDe, nivel, mudancas);
     medirCirculo();
-    for (const [qtd, max, novo] of [['guiados', 'maxGuiados', V.missilQtd], ['foguetes', 'maxFoguetes', V.fogueteQtd], ['flares', 'maxFlares', V.flaresQtd]]) {
+    minhaForca = hangar.forca(cacaEscolhido, !!rede, !!emTeste);
+    for (const [qtd, max, novo] of [['guiados', 'maxGuiados', V.missilQtd + minhaForca.misseis], ['foguetes', 'maxFoguetes', V.fogueteQtd], ['flares', 'maxFlares', V.flaresQtd + minhaForca.flares]]) {
       armas[qtd] = Math.min(novo, armas[qtd] + Math.max(0, novo - armas[max]));
       armas[max] = novo;
     }
@@ -8357,6 +8432,19 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     o.connect(g).connect(saidaMenu);
     o.start(t);
     o.stop(t + dur + 0.02);
+  }
+  // as notas do hangar e dos prêmios: saem pelo volume dos menus, porque o som do voo fica mudo ali
+  function notaMenu(freq, dur, ganho, atraso) {
+    if (!audio || !saidaMenu) return;
+    const t = audio.currentTime + (atraso || 0), o = audio.createOscillator(), g = audio.createGain(), grave = freq < 200;
+    o.type = grave ? 'sine' : 'triangle';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(ganho * (grave ? 4 : 2), t + 0.008);
+    g.gain.setTargetAtTime(0, t + dur, grave ? 0.05 : 0.03);
+    o.connect(g).connect(saidaMenu);
+    o.start(t);
+    o.stop(t + dur + 0.4);
   }
   // lado de onde vem um som: -1 esquerda, 1 direita (pela câmera)
   const dirCam = new THREE.Vector3();
@@ -9878,7 +9966,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     const id = cacaCache[ficha.modelo] ? ficha.modelo : ids[Math.floor(Math.random() * ids.length)];      // (online, o que a pessoa escolheu)
     const base = cacaCache[id];
     const grupo = new THREE.Group();
-    const detalhe = base.modelo.clone(), longe = base.longe.clone();
+    const detalhe = base.base.clone(), longe = base.longe.clone();
     longe.visible = false;
     grupo.add(detalhe, longe);
     const soSomb = base.sombra ? base.sombra.clone() : null;
@@ -10255,8 +10343,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (rede && !rede.aplica && foiNaRede(alvo, quanto, atacante, arma)) return;      // online: a vida de cada caça é do aparelho dele
     // os caças do computador tiram menos de você do que você deles (online, entre pessoas é igual; e a batida no chão é sempre inteira)
     if ((alvo === aviao || alvo.pessoa) && atacante && !atacante.pessoa && arma !== 'chao' && arma !== 'agua') quanto *= V.danoRecebido / 100;
+    if (alvo === aviao && arma !== 'chao' && arma !== 'agua') quanto /= minhaForca.casco;
     if (alvo.resiste && (alvo.unidade || arma === 'tiro' || arma === 'guiado' || arma === 'foguete')) quanto /= alvo.resiste;      // o ás aguenta mais; os alvos, cada um o seu tanto
-    if (atacante === aviao && arma === 'tiro') { numeros.acertos++; if (!alvo.unidade) quanto *= V.forcaTiro / 100; }      // o seu tiro pode ser mais fraco que o deles contra caças (no mata-mata, nas missões com caças e subindo de nível na sobrevivência é); no chão e no mar não muda
+    if (atacante === aviao && arma === 'tiro') { numeros.acertos++; quanto *= (alvo.unidade ? 1 : V.forcaTiro / 100) * minhaForca.tiro; }      // o seu tiro pode ser mais fraco que o deles contra caças (no mata-mata, nas missões com caças e subindo de nível na sobrevivência é); no chão e no mar não muda
     const tirou = Math.min(quanto, alvo.vida);
     alvo.vida -= tirou;
     if (atacante) {
@@ -10530,6 +10619,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     const novo = modo === 'sobrevivencia' && fichaJogador.pontos >= 1 && (!recorde || fichaJogador.pontos > recorde.pontos);
     if (novo) guardarRecorde({ pontos: Math.round(fichaJogador.pontos), nivel: jogo.nivel });
     $('fim-recorde').hidden = !novo;
+    premiar();
     $('fim').hidden = false;
     focarPrimeiro($('fim'));
     destruirAviao(motivo);
@@ -10694,33 +10784,29 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     }
   }
 
-  // --- os números do voo (aparecem no fim) e a carreira: os caças derrubados somam de um voo para o outro e dão patente
+  // --- os números do voo (aparecem no fim) e o prêmio da partida: as moedas, o nível e as caixas são contados em economia.js
   const numeros = { tiros: 0, acertos: 0, porArma: {}, sequencia: 0, tempo: 0, caixas: 0, ases: 0 };
   const zerarNumeros = () => Object.assign(numeros, { tiros: 0, acertos: 0, porArma: {}, sequencia: 0, tempo: 0, caixas: 0, ases: 0 });
-  const PATENTES = [[0, 'Aspirante'], [5, 'Tenente'], [20, 'Capitão'], [50, 'Major'], [100, 'Tenente-coronel'], [200, 'Coronel'], [400, 'Brigadeiro'], [700, 'Major-brigadeiro'], [1200, 'Tenente-brigadeiro'], [2000, 'Marechal do ar']];
-  const carreira = Object.assign({ abates: 0, ases: 0 }, (() => { try { return JSON.parse(localStorage.getItem('voo-carreira')) || {}; } catch (e) { return {}; } })());
-  const patenteDe = (n) => { let k = 0; while (k + 1 < PATENTES.length && n >= PATENTES[k + 1][0]) k++; return k; };
+  // o que a partida rendeu até agora. Quem sai no meio (saiu) recebe pelo que fez, sem o prêmio do resultado
+  function dadosDaPartida(mais) {
+    const pa = numeros.porArma;
+    return Object.assign({
+      modo: rede ? 'equipe' : modo, rede: !!rede, saiu: true, pontos: fichaJogador.pontos, abates: fichaJogador.abates, ases: numeros.ases, tiros: pa.tiro || 0, misseis: pa.guiado || 0,
+      sequencia: numeros.sequencia, tempo: numeros.tempo, niveis: modo === 'sobrevivencia' ? jogo.nivel - 1 : 0,
+    }, mais);
+  }
+  // fim da partida: paga (uma vez só) e mostra no painel
+  function premiar(mais) { hangar.mostrarPremio(modo === 'livre' ? null : hangar.pagar(dadosDaPartida(Object.assign({ saiu: false }, mais)))); }
+  // saiu ou recomeçou no meio: paga o que já fez; o aviso aparece na tela inicial
+  function pagarInterrompida() { if (modo !== 'livre' && estado !== 'inicio') hangar.sobrou(hangar.pagar(dadosDaPartida())); }
+  // o celular pode fechar o jogo escondido a qualquer hora: o que a partida já rendeu fica anotado e, se for o caso, é pago na volta
+  const anotarPartida = () => { if (modo !== 'livre' && estado !== 'inicio' && estado !== 'fim') hangar.anotarPartida(dadosDaPartida()); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) anotarPartida(); });
+  window.addEventListener('pagehide', anotarPartida);
   function somarAbate(alvo, arma) {
     numeros.porArma[arma] = (numeros.porArma[arma] || 0) + 1;
     numeros.sequencia = Math.max(numeros.sequencia, sequencia);
-    if (alvo.as) { numeros.ases++; carreira.ases++; }
-    const antes = patenteDe(carreira.abates);
-    carreira.abates++;
-    try { localStorage.setItem('voo-carreira', JSON.stringify(carreira)); } catch (e) { /* sem armazenamento */ }
-    const agora = patenteDe(carreira.abates);
-    if (agora > antes) {
-      mensagem('Promovido a ' + PATENTES[agora][1] + '|' + carreira.abates + ' caças derrubados na carreira', 3.4, 'aviso', 'medalha', 1);
-      for (let k = 0; k < 5; k++) bipe(523 * 2 ** ([0, 4, 7, 12, 16][k] / 12), 0.12, 0.08, 0.5 + k * 0.11);
-    }
-  }
-  function mostrarPatente() {
-    const el = $('menu-patente'), k = patenteDe(carreira.abates), prox = PATENTES[k + 1];
-    el.hidden = !carreira.abates;
-    if (el.hidden) return;
-    const n = carreira.abates;
-    $('patente-nome').textContent = PATENTES[k][1];
-    $('patente-texto').textContent = n + (n === 1 ? ' caça derrubado' : ' caças derrubados') + (prox ? ' · ' + (prox[0] - n === 1 ? 'falta 1' : 'faltam ' + (prox[0] - n)) + ' para ' + prox[1] : ' · a patente mais alta');
-    $('patente-barra').style.width = (prox ? Math.round((n - PATENTES[k][0]) / (prox[0] - PATENTES[k][0]) * 100) : 100) + '%';
+    if (alvo.as) numeros.ases++;
   }
   function tabelaNumeros() {
     const pa = numeros.porArma, l = [];
@@ -10731,8 +10817,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     l.push(['Melhor sequência', numeros.sequencia > 1 ? '× ' + numeros.sequencia : '—'], ['Tempo de voo', relogio(numeros.tempo)]);
     if (numeros.ases) l.push(['Ases derrubados', numeros.ases]);
     if (numeros.caixas) l.push(['Caixas pegas', numeros.caixas]);
-    l.push(['Patente', PATENTES[patenteDe(carreira.abates)][1]]);
-    return '<dl class="fim-dados">' + l.map(([q, x]) => '<div><dt>' + q + '</dt><dd' + (q === 'Patente' ? ' class="texto"' : '') + '>' + x + '</dd></div>').join('') + '</dl>';
+    return '<dl class="fim-dados">' + l.map(([q, x]) => '<div><dt>' + q + '</dt><dd>' + x + '</dd></div>').join('') + '</dl>';
   }
 
   // --- os modos de combate
@@ -10775,7 +10860,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     aviao.invulneravel = 0;
     recarregarArmas();
     zerarNumeros();
-    for (const id of Object.keys(CACAS)) carregarCaca(id).catch(() => null);   // mais modelos para os outros caças
+    if (modo !== 'livre') hangar.comecouPartida();
+    if (!rede) buscarModelos();
   }
   function recarregarArmas() {
     Object.assign(armas, { guiados: armas.maxGuiados, foguetes: armas.maxFoguetes, flares: armas.maxFlares, recargaGuiado: 0, recargaFoguete: 0, recargaFlare: 0, esperaFlare: 0 });
@@ -10872,6 +10958,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     $('fim-titulo').textContent = venceu < 0 ? 'Empate' : venceu === 0 ? 'Vitória!' : 'Derrota';
     $('fim-texto').textContent = (venceu === 0 ? 'Sua equipe ganhou. ' : venceu === 1 ? 'Sua equipe perdeu. ' : '') + 'Você fez ' + fmtPontos(fichaJogador.pontos) + ' pontos e ficou em '
       + lugar + 'º lugar na sua equipe' + (venceu === 0 && lugar <= 3 ? ': está entre os 3 ganhadores!' : '.');
+    premiar({ resultado: venceu === 0 ? 1 : venceu === 1 ? -1 : 0 });
     $('fim-placar').innerHTML = tabelaPlacar(venceu) + tabelaNumeros();
     $('fim-placar').hidden = false;
     $('denovo').textContent = 'Jogar de novo';
@@ -11025,7 +11112,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (!candidato && alvoM) { candidato = alvoM; tempoTrava = 0; tempoForaCirculo = 0; }
     else if (noCirculo && !alvoTravado) {
       tempoTrava += dt;
-      if (tempoTrava >= TRAVA_MISSIL.tempo) { alvoTravado = candidato; bipe(1250, 0.07, 0.12); bipe(1250, 0.07, 0.12, 0.12); }
+      if (tempoTrava >= TRAVA_MISSIL.tempo / minhaForca.radar) { alvoTravado = candidato; bipe(1250, 0.07, 0.12); bipe(1250, 0.07, 0.12, 0.12); }
     }
   }
   // o inimigo mais perto da cruz, a até "tiroBusca" graus dela (conta ele ou o ponto onde os tiros vão encontrá-lo)
@@ -11389,7 +11476,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         risca(DH.travado, s.x, s.y, r + 12, r + 12, 0, TINTAS.vermelho, 1, r);
       } else {
         if (travando) baixo = hy + 11;
-        risca(DH.cantos, s.x, s.y, hx + 4, hy + 13, 0, travando || ini.as ? TINTAS.ambar : ini.objetivo ? TINTAS.amarelo : TINTAS.azul, 1, hx, hy, travando ? clamp(tempoTrava / TRAVA_MISSIL.tempo, 0, 1) : -1, canto);
+        risca(DH.cantos, s.x, s.y, hx + 4, hy + 13, 0, travando || ini.as ? TINTAS.ambar : ini.objetivo ? TINTAS.amarelo : TINTAS.azul, 1, hx, hy, travando ? clamp(tempoTrava * minhaForca.radar / TRAVA_MISSIL.tempo, 0, 1) : -1, canto);
       }
       if (ini.vida < 100 && d < 3500) risca(DH.vida, s.x, s.y - hy - (travado ? 16 : 8), longe ? 14 : 22, 5, 0, ini.vida <= 35 ? TINTAS.perigo : TINTAS.verde, 1, clamp(ini.vida / 100, 0, 1), longe ? 10 : 18, 2);
       if (travado || travando) escreverHud(s.x, s.y + baixo + 9, distanciaHud(d), 16, travado ? TINTAS.rosa : TINTAS.ambar, 1);
@@ -11919,16 +12006,18 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     renderer.render(cenaPos, camPos);
   }
   renderer.info.autoReset = false;
+  let cenaVista = scene, cameraVista = camera;                        // o que é desenhado: o mundo ou, nas telas do hangar, o hangar
   const semFundo = [0x8D00];                                          // a distância da cena: depois do desenho ninguém usa, e a placa não precisa guardar
   function desenhar() {
     renderer.info.reset();
-    const direto = !naImagem(), escala = escalaCena() * PONTOS_CENA / PONTOS_TELA;
+    const noHangar = cenaVista !== scene, cheios = noHangar ? PONTOS_HANGAR : PONTOS_TELA;
+    const direto = !naImagem(), escala = noHangar ? 1 : escalaCena() * PONTOS_CENA / PONTOS_TELA;
     // direto na tela: quem muda de tamanho é a própria tela do jogo, e o navegador a estica
-    const pontos = direto ? PONTOS_TELA * escala : PONTOS_TELA;
+    const pontos = direto ? cheios * escala : cheios;
     if (renderer.getPixelRatio() !== pontos) renderer.setPixelRatio(pontos);
     if (direto) {
       renderer.setRenderTarget(null);
-      renderer.render(scene, camera);
+      renderer.render(cenaVista, cameraVista);
       desenharTela();
       return;
     }
@@ -11955,7 +12044,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     }
     matFinal.uniforms.nitidez.value = matSimples.uniforms.nitidez.value = escala < 1 ? 0.12 + 0.35 * (1 - escala) : 0;
     renderer.setRenderTarget(pos.cena);
-    renderer.render(scene, camera);
+    renderer.render(cenaVista, cameraVista);
     if (!pos.cena.samples) { const gl = renderer.getContext(); gl.invalidateFramebuffer(gl.FRAMEBUFFER, semFundo); }
     const limpar = renderer.autoClear;
     if (!comBrilho) {
@@ -11998,6 +12087,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   const pontoCalor = new THREE.Vector3(), trasCalor = new THREE.Vector3(), fimCalor = new THREE.Vector3();
   function arQuente() {
     const U = matFinal.uniforms, lista = [];
+    if (cenaVista !== scene) { for (const v of [...U.calor.value, ...U.ondas.value]) v.set(0, 0, 0, 0); return; }
     U.tempoCalor.value = (performance.now() / 1000) % 1000;
     U.aspecto.value = camera.aspect;
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / camera.zoom;
@@ -13259,7 +13349,9 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     teclas.clear();
     soltarToques();
     const noCasco = missao.casco >= V.missaoCasco, noTempo = missao.tempo <= V.missaoTempo, quantas = venceu ? 1 + noCasco + noTempo : 0;
+    const tinha = progresso[n] ? progresso[n].estrelas : 0;
     if (venceu) guardarProgresso(n, quantas, missao.tempo);
+    premiar({ cumpriu: venceu, novas: Math.max(0, quantas - tinha), repetidas: Math.min(quantas, tinha), tres: quantas === 3 && tinha < 3 });
     $('fim').className = 'tela centro da-missao' + (venceu ? ' venceu' : ' perdeu');
     $('fim-olho').textContent = 'Missão ' + n + ' · ' + D.nome;
     $('fim-titulo').textContent = venceu ? 'Missão cumprida!' : 'Missão falhou';
@@ -13622,7 +13714,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (rede.acabou) return true;
     if (!alvo.remoto) return !!atacante && atacante.remoto && (arma === 'tiro' || arma === 'foguete');      // esses quem decide é quem atirou
     if (atacante && !atacante.remoto) {
-      if (atacante === aviao && arma === 'tiro') { numeros.acertos++; quanto *= V.forcaTiro / 100; }
+      if (atacante === aviao && arma === 'tiro') { numeros.acertos++; quanto *= V.forcaTiro / 100 * minhaForca.tiro; }
       avisar(['d', atacante.num, alvo.num, quanto, arma]);
       if (atacante === aviao) { marcarAcerto(false); mostrarDano(alvo, quanto); somAcerto(); }
       if (alvo.pos.distanceToSquared(camera.position) < 9e6) explodir(alvo.pos, 0.35);
@@ -13808,6 +13900,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     limparCombate();
     zerarJogador();
     acertarPilotos(d);
+    buscarModelos();
     Object.assign(aviao, { time: fichaJogador.time, num: d.eu, pessoa: true, remoto: false });
     jogo.dif = pilotoDe(V);
     jogo.tempo = tempoNaRede();
@@ -13974,6 +14067,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     $('fim-titulo').textContent = venceu < 0 ? 'Empate' : venceu === 0 ? 'Vitória!' : todos ? lugar + 'º lugar' : 'Derrota';
     $('fim-texto').textContent = todos ? (venceu < 0 ? 'Você empatou em primeiro, com ' + pontos + '.' : venceu === 0 ? 'Você ganhou de todos, com ' + pontos + '.' : 'Quem ganhou foi ' + melhor.nome + ', com ' + fmtPontos(melhor.pontos) + '. Você fez ' + pontos + '.')
       : (venceu === 0 ? 'Vocês ganharam do computador. ' : venceu === 1 ? 'O computador ganhou. ' : '') + 'Você fez ' + pontos + ' e ficou em ' + lugar + 'º lugar na equipe.';
+    // (em todos contra todos, o segundo e o terceiro lugar valem como empate)
+    premiar({ resultado: venceu === 0 ? 1 : venceu < 0 || (todos && lugar <= 3) ? 0 : -1 });
     $('fim-placar').innerHTML = (todos ? tabelaTodos(true) : tabelaPlacar(venceu)) + tabelaNumeros();
     $('fim-placar').hidden = false;
     $('fim-recorde').hidden = true;
@@ -14105,7 +14200,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     const nome = limparNome($('on-nome').value);
     if (online.ligando) return;
     if (!nome) { avisoOnline('Primeiro escreva seu nome.', true); $('on-nome').focus(); return; }
-    guardar(doJogo, 'voo-nome', nome);
+    hangar.trocarNome(nome);
     $('on-nome').value = nome;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();      // fecha o teclado do celular
     somCtx();
@@ -14307,7 +14402,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   $('on-criar').addEventListener('click', criarSala);
   $('on-form').addEventListener('submit', (e) => { e.preventDefault(); entrarPorCodigo(); });
   $('on-codigo').addEventListener('input', () => { const c = $('on-codigo').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c !== $('on-codigo').value) $('on-codigo').value = c; });
-  $('on-nome').addEventListener('change', () => { const n = limparNome($('on-nome').value); $('on-nome').value = n; guardar(doJogo, 'voo-nome', n); });
+  $('on-nome').addEventListener('change', () => { const n = limparNome($('on-nome').value); $('on-nome').value = n; hangar.trocarNome(n); });
   $('on-nome').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('on-nome').blur(); });
   $('on-cacas').addEventListener('click', (e) => { const b = e.target.closest('[data-caca]'); if (b) escolherCaca(b.dataset.caca); });
 
@@ -14481,7 +14576,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       tela.hz = clamp(d[3], 4, 34);
       tela.sonda = null;
     }
-    if (LEVE && agora - ultimo < RITMOS[pausaViva ? 'menu' : estado === 'voando' || estado === 'batido' ? fluidez.ritmo : estado === 'pausado' ? 'pausa' : 'menu']) return;
+    if (LEVE && agora - ultimo < RITMOS[pausaViva ? 'menu' : estado === 'voando' || estado === 'batido' ? fluidez.ritmo : estado === 'pausado' ? 'pausa' : hangar.aberto(telaAtual) && hangar.mexendo() ? 'sessenta' : 'menu']) return;
     passoJogo(agora);
   }
   // os quadros por segundo, na tela do voo (Configurações): a média de cada segundo, o quadro mais demorado dele e o nível da fluidez
@@ -14494,6 +14589,23 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     elQuadros.textContent = Math.round(contagem.n / contagem.soma) + ' quadros/s · pior ' + Math.round(contagem.pior * 1000) + ' ms · nível ' + (listaFluidez().indexOf(nivelFluidez()) + 1) + '/' + listaFluidez().length;
     contagem.n = contagem.soma = contagem.pior = 0;
   }
+  // Nas telas do hangar o mundo do jogo espera parado: só o hangar anda e é desenhado. Atrás da capa, uns poucos quadros dele bastam para a
+  // tela inicial já entrar pronta.
+  function quadroDoHangar(dt, dtReal, agora) {
+    if (telaAtual !== 'capa' || hangar.aquecendo()) {
+      hangar.quadro(dt, agora / 1000);
+      cenaVista = hangar.cena;
+      cameraVista = hangar.camera;
+      desenhar();
+      cenaVista = scene;
+      cameraVista = camera;
+    }
+    atualizarSonsVoo();
+    atualizarMusica();
+    atualizarCapa();
+    if (tempoMsg > 0) { tempoMsg -= dt; if (tempoMsg <= 0) elMsg.hidden = true; }
+    prepararAosPoucos(dtReal);
+  }
   function passoJogo(agora) {
     const dtReal = Math.max(0, (agora - ultimo) / 1000);
     const dt = Math.min(0.05, dtReal);
@@ -14502,6 +14614,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (config.quadros) contarQuadros(dtReal);
     lerControle(dtReal);
     lerMouse();
+    if (estado === 'inicio' && hangar.aberto(telaAtual)) { quadroDoHangar(dt, dtReal, agora); return; }
 
     const autopiloto = estado === 'inicio' || (estado === 'fim' && !destruido);   // atrás da tela de início ou do fim da partida
     if (autopiloto) simular(dt, false);
@@ -14604,12 +14717,12 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   const elOfflineTexto = $('offline-texto'), elBaixar = $('baixar'), elInstalar = $('instalar');
   const mb = (b) => (b / 1048576).toFixed(b < 10485760 ? 1 : 0).replace('.', ',') + ' MB';
   let baixando = false;
-  let pedidoInstalar = null;
+  let pedidoInstalar = null, completou = false;
 
   // tudo o que o jogo carrega neste aparelho (a página e o manifesto o próprio service worker já guarda)
   function arquivosDoJogo() {
-    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=10.3', 'icones/voo9-192.png', 'icones/voo9-512.png'];
-    for (const id in CACAS) l.push(CACAS[id].arquivo, 'modelos/' + id + '_9.jpg');
+    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=11.0', 'economia.js?v=11.0', 'hangar.js?v=11.0', 'hangar.css?v=11.0', 'texturas/fotos.webp', 'texturas/hangar' + (LEVE ? '_peq' : '') + '.webp', 'icones/voo9-192.png', 'icones/voo9-512.png'];
+    for (const id in CACAS) l.push(CACAS[id].arquivo, 'modelos/' + id + '_11.webp');
     for (const n of ['floresta.json', 'floresta.glb', 'chao.jpg', 'chao_relevo.jpg', 'arvores.webp', 'casca.jpg', 'serra.bin']) l.push('cenarios/floresta/' + n);
     for (const id in CENARIOS) {
       const c = CENARIOS[id];
@@ -14644,6 +14757,10 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     $('instalar-iphone').hidden = !IOS || noApp();
     if (baixando) return;
     const { lista, faltam } = await faltando();
+    if (!completou && faltam.length && faltam.every((u) => /\/(texturas\/(fotos|hangar\w*)|modelos\/\w+_11)\.webp$/.test(u))) {
+      completou = true;
+      Promise.all(faltam.map((u) => fetch(u).catch(() => {}))).then(() => setTimeout(atualizarOffline, 1500));
+    }
     elBaixar.hidden = !faltam.length;
     if (!faltam.length) elOfflineTexto.textContent = 'Pronto! O jogo está guardado neste aparelho e abre mesmo sem internet.';
     else if (faltam.length < lista.length) {
@@ -14723,10 +14840,10 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   window.addEventListener('appinstalled', () => { pedidoInstalar = null; atualizarOffline(); });
   // cópias guardadas de versões anteriores que o jogo não usa mais (caças, vozes, sons e ícones antigos) saem do aparelho
   async function limparCopiasVelhas() {
-    const atual = document.querySelector('script[src^="valores.js"]').src;
-    const velho = /\/(modelos\/(f14|f16|f18|viper)(\.glb|\.jpg|_9_peq\.glb)|radio\/(falas_1\.json|vozes_1\.bin)|SONS\/explosao_pequena\.mp3|icones\/icone-[a-z0-9-]+\.png|(ceu|cenarios)\/\w+_mini\.jpg)$/;
+    const atuais = [...document.querySelectorAll('script[src*="?v="], link[href*="hangar.css?v="]')].map((x) => x.src || x.href);
+    const velho = /\/(modelos\/(f14|f16|f18|viper)(\.glb|\.jpg|_9\.jpg|_9_peq\.glb)|radio\/(falas_1\.json|vozes_1\.bin)|SONS\/explosao_pequena\.mp3|icones\/icone-[a-z0-9-]+\.png|(ceu|cenarios)\/\w+_mini\.jpg)$/;
     const cache = await caches.open(CACHE_ARQUIVOS);
-    for (const r of await cache.keys()) if (velho.test(r.url) || (/\/valores\.js(\?|$)/.test(r.url) && r.url !== atual)) await cache.delete(r);
+    for (const r of await cache.keys()) if (velho.test(r.url) || (/\/(valores\.js|economia\.js|hangar\.js|hangar\.css)(\?|$)/.test(r.url) && !atuais.includes(r.url))) await cache.delete(r);
   }
   if (usarSW) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -14746,8 +14863,8 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       if (dados.modoCamera === 'cabine') modoCamera = 'cabine';
       if (dados.inverter === true || config.inverter) inverter = true;
       const pref = lerPreferencias();
-      if (CACAS[dados.caca]) cacaEscolhido = dados.caca;
-      else if (CACAS[pref.caca]) cacaEscolhido = pref.caca;
+      // (só um caça que já é da pessoa)
+      cacaEscolhido = [dados.caca, pref.caca].find((id) => CACAS[id] && hangar.tem(id)) || hangar.LISTA.find(hangar.tem);
       if (['livre', 'sobrevivencia', 'equipe', 'missoes'].includes(pref.modo)) modo = pref.modo;
       if (pref.missao >= 1 && pref.missao <= MISSOES.length) missaoEscolhida = Math.round(pref.missao);
       for (const x of document.querySelectorAll('.modo')) x.setAttribute('aria-pressed', String(x.dataset.modo === modo));
@@ -14859,7 +14976,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     caixa: () => { soltarCaixa(); return caixasNoAr.length; },
     caixas: () => caixasNoAr.map((c) => c.pos.toArray().map(Math.round)),
     as: (k) => virarAs(inimigos[k || 0]),
-    numeros: () => ({ numeros, carreira }),
+    numeros: () => ({ numeros, perfil: hangar.perfil }),
     chao: () => ({ ajuda: +ajudaChao.toFixed(2), suba: pertoDoChao, folga: Math.round(aviao.pos.y - superficie(aviao.pos.x, aviao.pos.z)), arvore: Math.round(aviao.pos.y - alturaPerigo(aviao.pos.x, aviao.pos.z)) }),
     altura: (x, z) => superficie(x, z), rio: (z) => eixoRio(z), alturaChao: (x, z) => alturaChao(x, z),
     porAlvo: async (tipo, x, z, rumo, opc) => { await carregarAlvos(TIPOS_ALVO[tipo].arq); criarEsteiras(); abrirLote(tipo, unidades.filter((u) => u.tipo === tipo).length + 1); const u = criarUnidade(tipo, x, z, rumo || 0, opc); return u.base.toArray(); },
@@ -14891,7 +15008,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     tras: (v) => { toque.tras = v; },
     // música e telas: qual música foi pedida, quais tocam, o volume dela e a tela aberta
     musica: () => ({ pedida: musicaPedida, tocando: Object.fromEntries(Object.entries(musicas).map(([n, m]) => [n, m.el.paused ? false : +m.el.currentTime.toFixed(1)])), estados: Object.fromEntries(Object.entries(musicas).map(([n, m]) => [n, [m.el.readyState, m.el.networkState, m.el.error ? m.el.error.code : 0, m.g ? +m.g.gain.value.toFixed(2) : m.g]])), relogio: audio ? +audio.currentTime.toFixed(2) : null, volume: saidaMusica ? +saidaMusica.gain.value.toFixed(3) : null, contexto: audio ? audio.state : null }),
-    tela: () => telaAtual,
+    tela: () => telaAtual, hangar, forca: () => minhaForca, emTeste: () => emTeste, memoria: () => ({ ...renderer.info.memory, cacas: Object.keys(cacaCache) }),
     misseisInfo: () => misseis.map((m) => ({ inimigo: m.dono !== aviao, guiado: m.guiado, kmh: Math.round(m.vel * 3.6), rastreando: m.rastreando, isca: !!m.salvaIsca, d: Math.round(m.pos.distanceTo(aviao.pos)) })),
     mensagem: () => elMsg.textContent,
     modo: (m) => { modo = m; },

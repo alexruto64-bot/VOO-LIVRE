@@ -7,7 +7,7 @@ Jogo de avião em 3D para o navegador, no computador (teclado, mouse ou controle
 (controles na tela). Quatro caças,
 quatro cenários (floresta com serra e rio, uma cidade grande, os Açores com ilhas de verdade e um mar com ilhotas), sete
 céus (do amanhecer à tempestade) e quatro modos: voo livre, sobrevivência (você contra ondas de caças), mata-mata 5 × 5 em equipe
-e seis missões contra alvos no chão e no mar. E dá para jogar online, em salas de até 16 pessoas. Abre numa capa, como um jogo de console, com menu, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
+e seis missões contra alvos no chão e no mar. E dá para jogar online, em salas de até 16 pessoas. Os caças se compram, se melhoram e se pintam com as moedas que cada partida paga. Abre numa capa, como um jogo de console, com um hangar em 3D, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
 sem internet.
 
 ## Menu e configurações
@@ -15,8 +15,8 @@ sem internet.
 O jogo abre na capa: uma arte feita por inteligência artificial, com uma cidade à beira-mar e o céu laranja do pôr do sol,
 em `texturas/capa_cidade.jpg` (`capa_cidade_peq.jpg` em telas pequenas). Foi gerada com o
 [FLUX.1 schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell), da Black Forest Labs (licença Apache 2.0), e
-o céu foi esquentado depois. Um toque ou uma tecla leva ao menu principal, com a mesma arte atrás. Na tela Jogar aparecem
-o caça e o cenário escolhidos, com a câmera passeando em volta dele:
+o céu foi esquentado depois. Um toque ou uma tecla leva à tela inicial, o hangar (veja a parte dele, abaixo). Na tela Jogar
+aparecem o caça e o cenário escolhidos, com a câmera passeando em volta dele:
 
 - **Jogar:** modo, caça, cenário (com miniaturas, `cenarios/*_mini9.jpg`) e céu, e o botão Decolar. As escolhas ficam
   guardadas no navegador.
@@ -40,9 +40,36 @@ mais leve der 60, fica em 30 firmes. O nível em que parou fica guardado no nave
 para mostrar os quadros por segundo durante o voo.
 
 No menu dá para usar as setas ↑ ↓, Enter e Esc, e as opções fazem um tique ao passar e ao escolher. O recorde da
-sobrevivência (pontos e nível) fica guardado neste navegador e aparece no menu; quando você o bate, o fim de voo mostra
-"Novo recorde!". Cada caça derrubado, em qualquer combate, conta para a carreira e dá patente, de Aspirante a Marechal do ar; a
-patente aparece no menu e no fim de voo.
+sobrevivência (pontos e nível) fica guardado neste navegador e aparece no perfil; quando você o bate, o fim de voo mostra
+"Novo recorde!".
+
+## Hangar, moedas e prêmios
+
+Na versão 11.0. A tela inicial é um hangar em 3D, com o caça da pessoa no meio (arraste para girar). Dali se chega a:
+
+- **Hangar:** todos os caças. Cada um tem cinco forças (velocidade, curva, casco, tiro e radar, que é a rapidez da trava do míssil),
+  mostradas em relação ao F-16D, o primeiro, que é de graça. Os outros se compram com moedas a partir de um nível, e cada peça que
+  sai nas caixas baixa o preço; com todas as peças, o caça sai de graça em qualquer nível. **Testar** voa com um caça travado no voo
+  livre. Nos caças que a pessoa já tem dá para melhorar cada força (cinco vezes cada uma) e trocar a pintura.
+- **Caixas:** Comum, Rara e Lendária. Descem de paraquedas e trazem moedas, peças de um caça que falta e, às vezes, uma pintura
+  ou uma foto de perfil. As chances aparecem na tela, e a pessoa escolhe de que caça quer mais peças. Caixa só se ganha jogando:
+  não é vendida.
+- **Prêmios:** um prêmio por dia (sete dias, e recomeça; faltar um dia não faz perder a conta) e três desafios que mudam todo dia.
+- **Perfil:** nome, foto escolhida entre as do jogo, nível, patente e números da carreira.
+
+Cada partida paga moedas e experiência pelos pontos, e mais pela vitória, pelos níveis da sobrevivência ou pelas estrelas das
+missões; a primeira vitória do dia paga em dobro. Quem sai no meio recebe pelo que fez, sem o bônus nem a caixa. O voo livre não
+paga. **No jogo online as forças dos caças e as melhorias não valem:** todos voam iguais, e lá o que muda é só a aparência.
+
+Quem já jogava começa no nível da patente que tinha, com moedas pelo que fez, e fica com o caça que estava usando.
+
+As regras ficam em `economia.js` (sem tela e sem 3D, dá para testar no Node), as telas e o hangar em `hangar.js` e o visual em
+`hangar.css`. Todos os números estão no `valores.js`, no modo `progresso`, e podem ser vistos e testados em
+`ajustes.html#progresso` (a aba só aparece por esse endereço). O que a pessoa tem fica guardado no navegador (`localStorage`
+`voo-perfil`).
+
+Os capacetes das fotos de perfil (`texturas/fotos.webp`) foram desenhados para o jogo; o fundo do hangar (`texturas/hangar.webp`) e os
+emblemas foram gerados com o FLUX.1 schnell (licença Apache 2.0).
 
 ## Tabela de ajustes
 
@@ -61,7 +88,7 @@ mais forte para você e para eles.
 
 ## Os caças
 
-Na tela Jogar você escolhe qual caça pilotar. Os três primeiros são modelos 3D de artistas do Sketchfab, com
+Na tela Jogar você escolhe com qual dos seus caças voar; os outros se compram no hangar. Os três primeiros são modelos 3D de artistas do Sketchfab, com
 licença CC BY 4.0 (uso livre com crédito ao autor):
 
 - **F-16D Fighting Falcon** — [General Dynamics F-16D Block 60](https://sketchfab.com/3d-models/general-dynamics-f-16d-block-60-ea8edb08d79e4eafa9c794c581f88cf3), por Muhamad Mirza Arrafi.
@@ -558,13 +585,16 @@ enquanto ele voa.
 
 O site é publicado pelo GitHub Pages a partir da pasta raiz do branch `main`. Qualquer alteração enviada ao `main`
 aparece no endereço acima em cerca de um minuto. O jogo é o `index.html` mais a lista de valores `valores.js`, que a tabela
-de ajustes (`ajustes.html`) também usa; a biblioteca 3D (three.js r147) vai junto, em `js/`, para o jogo rodar sem internet.
+de ajustes (`ajustes.html`) também usa, e o hangar: `economia.js`, `hangar.js` e `hangar.css`; a biblioteca 3D (three.js r147) vai junto, em `js/`, para o jogo rodar sem internet.
 Só as fontes vêm do Google (sem elas, o jogo usa as do aparelho).
 
 Se um arquivo do jogo mudar mantendo o mesmo nome (um modelo, uma textura, um som), aumente o número do cache em
 `sw.js` (`ARQUIVOS`) e em `index.html` (`CACHE_ARQUIVOS`): assim quem baixou o jogo recebe o arquivo novo. Arquivo novo,
 com nome novo, não precisa disso; só precisa entrar na lista de `arquivosDoJogo()` no `index.html`, para o "Baixar
-tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares) e no `ajustes.html`.
+tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares) e no `ajustes.html`; ao mudar o
+`economia.js`, o `hangar.js` ou o `hangar.css`, o deles no `index.html` (nos dois lugares).
+
+**Arquivos sem uso desde a versão 11.0:** as fotos `modelos/*_9.jpg`; agora são `modelos/*_11.webp`.
 
 **Arquivos sem uso desde a versão 9.1:** `modelos/*_9_peq.glb`, `SONS/explosao_pequena.mp3`, `radio/falas_1.json` e
 `radio/vozes_1.bin`.

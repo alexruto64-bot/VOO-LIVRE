@@ -3,13 +3,15 @@
 // (localStorage 'voo-ajustes', no formato { jogo: { nível: { id: valor } } }) e o jogo usa ao decolar; os padrões são os daqui.
 // Ao mudar este arquivo, suba o número de ?v= nas duas páginas e no "Baixar tudo": o service worker guarda os arquivos pelo nome.
 // Os tamanhos em cm são os de um celular comum, com a tela deitada de 7 cm de altura.
-window.VOO_TABELA = (() => {
+globalThis.VOO_TABELA = (() => {
   const CHAVE = 'voo-ajustes';
   const MODOS = [
     { id: 'sobrevivencia', nome: 'Sobrevivência', niveis: 15 },
     { id: 'equipe', nome: 'Mata-mata 5 × 5', niveis: 1 },
     { id: 'missoes', nome: 'Missões', niveis: 6, nomes: ['Comboio', 'Base na mata', 'Caça aos navios', 'Escolta', 'Cânions', 'Porta-aviões'] },
     { id: 'livre', nome: 'Voo livre', niveis: 1 },
+    // o dinheiro, os níveis, as caixas e os preços: valem para o jogo todo. A página só aparece em ajustes.html#progresso
+    { id: 'progresso', nome: 'Progresso', niveis: 1, separada: true },
   ];
   const COMBATE = ['sobrevivencia', 'equipe', 'missoes'];
   // padrao: um número, uma conta com o nível ou { jogo: um dos dois }. min e max: até onde a tabela deixa ir.
@@ -20,6 +22,26 @@ window.VOO_TABELA = (() => {
   const so = (niveis, i) => Object.assign(i, { niveis });
   // na sobrevivência o piloto melhora do nível 1 ao 10; do 11 em diante fica como o do 10
   const porNivel = (inicio, fim, casas = 0) => (n) => +(inicio + (fim - inicio) * Math.min(1, (n - 1) / 9)).toFixed(casas);
+  // --- Progresso: os caças na ordem em que aparecem no hangar. preço em moedas, peças para montar, nível para comprar; força em % da do
+  // F-16D (velocidade, curva, casco, tiro, radar) e quantos mísseis e flares ele leva a mais
+  const PROGRESSO = ['progresso'];
+  const CACAS_PROGRESSO = [
+    ['f16', 'F-16D', 0, 0, 1, 100, 100, 100, 100, 100, 0, 0],
+    ['f5', 'F-5M', 8000, 30, 2, 98, 106, 95, 102, 100, 0, 0],
+    ['f4', 'F-4', 15000, 45, 4, 106, 94, 115, 102, 100, 1, 0],
+    ['viper', 'F-16C', 24000, 65, 6, 103, 106, 100, 104, 104, 0, 0],
+    ['gripen', 'Gripen', 36000, 90, 9, 102, 110, 98, 104, 108, 0, 1],
+    ['f18', 'F/A-18F', 50000, 120, 12, 101, 105, 112, 106, 106, 1, 0],
+    ['f14', 'F-14', 68000, 150, 15, 110, 100, 112, 104, 112, 2, 0],
+    ['rafale', 'Rafale', 90000, 180, 18, 105, 112, 105, 108, 110, 1, 1],
+    ['typhoon', 'Typhoon', 115000, 210, 22, 110, 112, 105, 108, 110, 1, 1],
+    ['f15', 'F-15E', 145000, 250, 26, 114, 104, 118, 110, 112, 2, 0],
+    ['su35', 'Su-35', 180000, 300, 30, 110, 117, 112, 110, 110, 2, 1],
+    ['f22', 'F-22', 230000, 360, 35, 116, 116, 110, 112, 120, 2, 1],
+    ['su57', 'Su-57', 290000, 430, 40, 117, 118, 114, 114, 116, 2, 2],
+  ];
+  const PATENTES_NIVEL = [['Aspirante', 1], ['Tenente', 3], ['Capitão', 6], ['Major', 10], ['Tenente-coronel', 15], ['Coronel', 20], ['Brigadeiro', 26], ['Major-brigadeiro', 33], ['Tenente-brigadeiro', 41], ['Marechal do ar', 50]];
+  const PINTURAS_PRECO = [['areia', 'Deserto', 3000], ['mata', 'Mata', 3000], ['marinha', 'Marinha', 4000], ['neve', 'Neve', 5000], ['noite', 'Noturna', 6000], ['vermelho', 'Vermelha', 8000], ['brasil', 'Brasil', 10000], ['tigre', 'Tigre', 14000], ['digital', 'Digital', 18000], ['ouro', 'Ouro', 40000]];
   // categorias da tabela. Um texto no meio dos itens é um subtítulo; modos: os jogos em que a categoria aparece (sem isso, todos)
   const GRUPOS = [
     { id: 'caca', titulo: 'Caça', itens: [
@@ -187,6 +209,97 @@ window.VOO_TABELA = (() => {
     { id: 'radar', titulo: 'Radar', modos: COMBATE, itens: [
       v('radarAlcance', 'Alcance do radar', 'km', 10, 2, 50),
     ] },
+    // --- Progresso
+    { id: 'ganhos', titulo: 'Ganhos', modos: PROGRESSO, nota: 'As moedas que cada partida paga. No voo livre não há prêmio.', itens: [
+      'Em qualquer modo',
+      v('ecoPorPonto', 'Moedas por ponto', '', 1, 0, 20),
+      v('ecoTeto', 'Máximo por partida', 'moedas', 8000, 0, 1000000),
+      v('ecoPrimeira', 'Primeira vitória do dia', 'vezes', 2, 1, 10),
+      'Mata-mata 5 × 5 e online',
+      v('ecoVitoria', 'Vitória', 'moedas', 400, 0, 100000),
+      v('ecoEmpate', 'Empate', 'moedas', 200, 0, 100000),
+      v('ecoDerrota', 'Derrota', 'moedas', 100, 0, 100000),
+      'Sobrevivência',
+      v('ecoNivelSobrev', 'Cada nível passado', 'moedas', 100, 0, 100000),
+      'Missões',
+      v('ecoMissao', 'Missão cumprida', 'moedas', 300, 0, 100000),
+      v('ecoEstrela', 'Cada estrela nova', 'moedas', 500, 0, 100000),
+      v('ecoEstrelaRep', 'Cada estrela repetida', 'moedas', 100, 0, 100000),
+    ] },
+    { id: 'niveis', titulo: 'Níveis', modos: PROGRESSO, nota: 'Os pontos das partidas somam e fazem o piloto subir de nível. O nível libera caças e dá a patente.', itens: [
+      v('nivelPrimeiro', 'Pontos para chegar ao nível 2', 'pontos', 1000, 10, 100000),
+      v('nivelAumento', 'Pontos a mais em cada nível seguinte', 'pontos', 500, 0, 100000),
+      v('ecoSubir', 'Moedas ao subir de nível, vezes o nível', 'moedas', 200, 0, 100000),
+      'Nível de cada patente',
+      ...PATENTES_NIVEL.map(([nome, nivel], k) => v('patente' + k, nome, '', nivel, 1, 500)).slice(1),
+    ] },
+    { id: 'caixas', titulo: 'Caixas', modos: PROGRESSO, nota: 'As caixas só se ganham jogando: nunca são vendidas. O extra é uma pintura ou uma foto de perfil.', itens: [
+      v('cxPorDia', 'Caixas ganhas em partidas por dia, no máximo', '', 6, 0, 100),
+      v('cxPecaSobra', 'Cada peça que sobra vira', 'moedas', 100, 0, 100000),
+      'Caixa comum',
+      v('cxComumMoedasMin', 'Moedas, de', '', 200, 0, 1000000), v('cxComumMoedasMax', 'Moedas, até', '', 400, 0, 1000000),
+      v('cxComumPecasMin', 'Peças de avião, de', '', 2, 0, 1000), v('cxComumPecasMax', 'Peças de avião, até', '', 4, 0, 1000),
+      v('cxComumExtra', 'Chance de vir um extra', '%', 5, 0, 100), v('cxComumGarante', 'Extra garantido a cada', 'caixas', 20, 1, 1000),
+      'Caixa rara',
+      v('cxRaraMoedasMin', 'Moedas, de', '', 600, 0, 1000000), v('cxRaraMoedasMax', 'Moedas, até', '', 1000, 0, 1000000),
+      v('cxRaraPecasMin', 'Peças de avião, de', '', 6, 0, 1000), v('cxRaraPecasMax', 'Peças de avião, até', '', 10, 0, 1000),
+      v('cxRaraExtra', 'Chance de vir um extra', '%', 20, 0, 100), v('cxRaraGarante', 'Extra garantido a cada', 'caixas', 5, 1, 1000),
+      'Caixa lendária',
+      v('cxLendariaMoedasMin', 'Moedas, de', '', 2000, 0, 1000000), v('cxLendariaMoedasMax', 'Moedas, até', '', 3000, 0, 1000000),
+      v('cxLendariaPecasMin', 'Peças de avião, de', '', 20, 0, 1000), v('cxLendariaPecasMax', 'Peças de avião, até', '', 30, 0, 1000),
+      v('cxLendariaExtra', 'Chance de vir um extra', '%', 100, 0, 100), v('cxLendariaGarante', 'Extra garantido a cada', 'caixas', 1, 1, 1000),
+      'Quem ganha caixa',
+      v('cxSobrevComum', 'Sobrevivência: níveis passados para a comum', '', 3, 1, 100),
+      v('cxSobrevRara', 'Sobrevivência: níveis passados para a rara', '', 7, 1, 100),
+      v('cxNivelRara', 'Ao subir de nível: rara a cada', 'níveis', 5, 1, 100),
+      v('cxNivelLendaria', 'Ao subir de nível: lendária a cada', 'níveis', 10, 1, 100),
+    ] },
+    { id: 'premios', titulo: 'Prêmio do dia', modos: PROGRESSO, nota: 'Um prêmio por dia, em sete passos. Faltar um dia não volta ao começo. Depois do sétimo, começa de novo.', itens: [
+      'Os sete passos',
+      v('dia1', 'Passo 1: moedas', '', 500, 0, 1000000),
+      v('dia2', 'Passo 2: caixas comuns', '', 1, 0, 50),
+      v('dia3', 'Passo 3: moedas', '', 800, 0, 1000000),
+      v('dia4', 'Passo 4: peças de avião', '', 5, 0, 1000),
+      v('dia5', 'Passo 5: moedas', '', 1200, 0, 1000000),
+      v('dia6', 'Passo 6: caixas raras', '', 1, 0, 50),
+      v('dia7', 'Passo 7: caixas lendárias', '', 1, 0, 50),
+      'Desafios do dia',
+      v('desafio1', 'Desafio fácil', 'moedas', 400, 0, 1000000),
+      v('desafio2', 'Desafio médio', 'moedas', 600, 0, 1000000),
+      v('desafio3', 'Desafio difícil', 'moedas', 800, 0, 1000000),
+    ] },
+    { id: 'melhorias', titulo: 'Melhorias', modos: PROGRESSO, nota: 'Motor, Asas, Casco, Canhão e Radar: cada um sobe até o nível 5, só com moedas.', itens: [
+      v('melhoraGanho', 'Ganho por nível', '%', 2, 0, 50),
+      v('melhora1', 'Preço do nível 1', 'moedas', 1000, 0, 1000000),
+      v('melhora2', 'Preço do nível 2', 'moedas', 2000, 0, 1000000),
+      v('melhora3', 'Preço do nível 3', 'moedas', 3500, 0, 1000000),
+      v('melhora4', 'Preço do nível 4', 'moedas', 5500, 0, 1000000),
+      v('melhora5', 'Preço do nível 5', 'moedas', 8000, 0, 1000000),
+      v('melhoraDegrau', 'Quanto o preço sobe de um caça para o seguinte', '%', 10, 0, 200),
+      'Jogar online',
+      v('onlineForca', 'Quanto da força a mais vale no online', '%', 0, 0, 100),
+    ] },
+    { id: 'pinturas', titulo: 'Pinturas', modos: PROGRESSO, nota: 'Uma pintura comprada vale para todos os caças.', itens: PINTURAS_PRECO.map(([id, nome, preco]) => v('tinta_' + id, nome, 'moedas', preco, 0, 10000000)) },
+    { id: 'chegada', titulo: 'Quem já jogava', modos: PROGRESSO, nota: 'O que recebe, uma vez só, quem já jogava antes de existir dinheiro no jogo.', itens: [
+      v('velhoAbate', 'Por caça derrubado na carreira', 'moedas', 50, 0, 100000),
+      v('velhoEstrela', 'Por estrela das missões', 'moedas', 300, 0, 100000),
+      v('velhoTeto', 'Máximo', 'moedas', 20000, 0, 10000000),
+      v('inicioCaixas', 'Caixas raras de boas-vindas, para todos', '', 1, 0, 50),
+    ] },
+    ...CACAS_PROGRESSO.map(([id, nome, preco, pecas, nivel, vel, curva, casco, tiro, radar, misseis, flares], ordem) => ({ id: 'av_' + id, titulo: nome, modos: PROGRESSO, nota: ordem ? 'Força: 100% é a do F-16D, o caça de todos no começo.' : 'É o caça de todos no começo, de graça. A força dele é a medida dos outros: 100%.', itens: [
+      'Para ter o caça',
+      v(id + '_preco', 'Preço cheio', 'moedas', preco, 0, 100000000),
+      v(id + '_pecas', 'Peças para montar', '', pecas, 0, 10000),
+      v(id + '_nivel', 'Nível para comprar', '', nivel, 1, 500),
+      'Força',
+      v(id + '_vel', 'Velocidade e arranque', '%', vel, 50, 200),
+      v(id + '_curva', 'Curva', '%', curva, 50, 200),
+      v(id + '_casco', 'Casco', '%', casco, 50, 300),
+      v(id + '_tiro', 'Tiro', '%', tiro, 50, 300),
+      v(id + '_radar', 'Radar: trava do míssil', '%', radar, 50, 300),
+      v(id + '_misseis', 'Mísseis teleguiados a mais', '', misseis, 0, 20),
+      v(id + '_flares', 'Flares a mais', '', flares, 0, 20),
+    ] })),
   ];
 
   // Explicação de cada valor, para a tabela: o selo (para que lado ele fica melhor), como funciona, o que acontece ao aumentar e
@@ -202,6 +315,57 @@ window.VOO_TABELA = (() => {
   const DEPENDE = { tipo: 'neutro', texto: '◆ Depende: tem lado bom e lado ruim' }, DESENHO = { tipo: 'neutro', texto: '◆ Só muda o desenho' };
   const MAIS_AJUDA = { tipo: 'bom', texto: '▲ Maior = mais ajuda para mirar' };
   const PILOTO_MAIOR = { tipo: 'dificil', texto: '▲ Maior = piloto mais difícil' }, PILOTO_MENOR = { tipo: 'dificil', texto: '▼ Menor = piloto mais difícil' };
+  // a ajuda dos valores do Progresso
+  function ajudaDoProgresso() {
+    const RICO = { tipo: 'bom', texto: '▲ Maior = o jogador ganha mais' }, CARO = { tipo: 'dificil', texto: '▲ Maior = demora mais para conseguir' };
+    const r = {}, por = (ids, selo, como, mais, menos, exemplo) => { for (const id of ids) r[id] = [selo, como, mais, menos, exemplo]; };
+    const dePartida = (t) => t.ecoPorPonto * 900 + t.ecoVitoria;
+    por(['ecoPorPonto'], RICO, 'Cada ponto feito na partida vira tantas moedas. 1% de vida tirada de um inimigo é 1 ponto; derrubar sozinho dá mais 30.', 'Todas as partidas pagam mais.', 'Todas as partidas pagam menos.', (t) => 'Uma vitória no 5 × 5 com 900 pontos paga ' + n(dePartida(t)) + ' moedas.');
+    por(['ecoTeto'], RICO, 'O máximo de moedas que uma partida só pode pagar.', 'Partidas muito longas rendem mais.', 'Partidas muito longas param de render antes.');
+    por(['ecoPrimeira'], RICO, 'Na primeira vitória de cada dia, as moedas da partida são multiplicadas por este número.', 'Vale mais a pena voltar todo dia.', 'Voltar todo dia faz menos diferença. Com 1, não há bônus.');
+    por(['ecoVitoria', 'ecoEmpate', 'ecoDerrota'], RICO, 'Moedas a mais no fim do mata-mata, além das moedas dos pontos.', 'O resultado pesa mais.', 'O resultado pesa menos.');
+    por(['ecoNivelSobrev'], RICO, 'Na sobrevivência, moedas a mais por cada nível passado, além das moedas dos pontos.', 'Ir longe paga mais.', 'Ir longe paga menos.');
+    por(['ecoMissao'], RICO, 'Moedas por cumprir uma missão, além das moedas dos pontos.', 'As missões pagam mais.', 'As missões pagam menos.');
+    por(['ecoEstrela'], RICO, 'Moedas por cada estrela que o jogador ainda não tinha naquela missão.', 'Fazer as três estrelas paga mais.', 'Fazer as três estrelas paga menos.');
+    por(['ecoEstrelaRep'], RICO, 'Moedas por cada estrela feita de novo numa missão já vencida.', 'Repetir missão paga mais.', 'Repetir missão paga menos.');
+    const total = (t, k) => { let s = 0; for (let i = 1; i < k; i++) s += t.nivelPrimeiro + t.nivelAumento * (i - 1); return s; };
+    por(['nivelPrimeiro'], CARO, 'Quantos pontos o piloto precisa somar para sair do nível 1.', 'Demora mais para passar do primeiro nível.', 'Passa do primeiro nível mais depressa.', (t) => 'Chegar ao nível 10 pede ' + n(total(t, 10)) + ' pontos somados.');
+    por(['nivelAumento'], CARO, 'Cada nível pede tantos pontos a mais que o anterior.', 'Os níveis altos ficam bem mais demorados.', 'Os níveis altos chegam mais depressa.', (t) => 'Do nível 9 para o 10 são ' + n(t.nivelPrimeiro + t.nivelAumento * 8) + ' pontos.');
+    por(['ecoSubir'], RICO, 'Ao subir de nível, o piloto ganha este número vezes o nível novo.', 'Subir de nível paga mais.', 'Subir de nível paga menos.', (t) => 'Chegar ao nível 10 paga ' + n(t.ecoSubir * 10) + ' moedas.');
+    por(PATENTES_NIVEL.map((_, k) => 'patente' + k), CARO, 'O nível em que o piloto recebe esta patente.', 'A patente chega mais tarde.', 'A patente chega mais cedo.');
+    por(['cxPorDia'], RICO, 'Quantas caixas o jogador pode ganhar em partidas no mesmo dia. As de subir de nível e as do prêmio do dia não contam.', 'Jogar muito no mesmo dia rende mais caixas.', 'Rende menos caixas por dia.');
+    por(['cxPecaSobra'], RICO, 'Quando não falta mais peça de nenhum caça, cada peça da caixa vira moedas.', 'A caixa vale mais para quem já tem tudo.', 'A caixa vale menos para quem já tem tudo.');
+    for (const q of ['Comum', 'Rara', 'Lendaria']) {
+      por(['cx' + q + 'MoedasMin', 'cx' + q + 'MoedasMax'], RICO, 'A caixa traz uma quantia sorteada entre os dois valores.', 'A caixa traz mais moedas.', 'A caixa traz menos moedas.');
+      por(['cx' + q + 'PecasMin', 'cx' + q + 'PecasMax'], RICO, 'A caixa traz uma quantidade de peças sorteada entre os dois valores, sempre de caças que ainda faltam.', 'Os caças saem mais depressa.', 'Os caças demoram mais.');
+      por(['cx' + q + 'Extra'], RICO, 'A chance de a caixa trazer também uma pintura ou uma foto de perfil nova.', 'O extra aparece mais vezes.', 'O extra aparece menos vezes.');
+      por(['cx' + q + 'Garante'], CARO, 'Depois de tantas caixas seguidas sem extra, a próxima traz um com certeza.', 'A garantia demora mais.', 'A garantia chega mais cedo.');
+    }
+    por(['cxSobrevComum', 'cxSobrevRara'], CARO, 'Quantos níveis passar numa partida de sobrevivência para ganhar a caixa.', 'É preciso ir mais longe.', 'A caixa sai mais cedo.');
+    por(['cxNivelRara', 'cxNivelLendaria'], CARO, 'Todo nível novo dá uma caixa. De tantos em tantos níveis, ela é desta.', 'A caixa boa aparece menos.', 'A caixa boa aparece mais.');
+    por(['dia1', 'dia2', 'dia3', 'dia4', 'dia5', 'dia6', 'dia7'], RICO, 'O que o jogador recebe neste passo do prêmio do dia.', 'Voltar todo dia rende mais.', 'Voltar todo dia rende menos.');
+    por(['desafio1', 'desafio2', 'desafio3'], RICO, 'As moedas de cada um dos três desafios do dia. Quem faz os três ganha também uma caixa rara.', 'O desafio paga mais.', 'O desafio paga menos.');
+    por(['melhoraGanho'], RICO, 'Quanto cada nível de melhoria deixa o caça mais forte naquilo.', 'Melhorar o caça faz mais diferença.', 'Melhorar o caça faz menos diferença.', (t) => 'Com o motor no nível 5, o caça fica ' + n(t.melhoraGanho * 5, 1) + '% mais rápido.');
+    por(['melhora1', 'melhora2', 'melhora3', 'melhora4', 'melhora5'], CARO, 'O preço deste nível no F-16D. Nos outros caças ele sobe aos poucos.', 'Melhorar custa mais.', 'Melhorar custa menos.', (t) => 'Um caça inteiro, com tudo no 5, custa ' + n(5 * (t.melhora1 + t.melhora2 + t.melhora3 + t.melhora4 + t.melhora5)) + ' moedas no F-16D.');
+    por(['melhoraDegrau'], CARO, 'Quanto a melhoria encarece de um caça para o seguinte da lista.', 'Os caças do fim da lista ficam caros de melhorar.', 'Todos ficam com preços parecidos.');
+    por(['onlineForca'], { tipo: 'neutro', texto: '◆ Com 0, todos os caças são iguais no online' }, 'No jogo online contra outras pessoas, quanto da vantagem dos caças melhores vale. 100% é a força inteira.', 'Quem tem caça melhor leva vantagem sobre os outros.', 'A partida fica mais justa. Com 0, só a pontaria decide.');
+    por(PINTURAS_PRECO.map((x) => 'tinta_' + x[0]), CARO, 'O preço da pintura no hangar. Ela também pode sair de uma caixa.', 'Fica mais difícil de comprar.', 'Fica mais fácil de comprar.');
+    por(['velhoAbate', 'velhoEstrela', 'velhoTeto'], RICO, 'Quem já jogava antes recebe estas moedas uma vez, pelo que já fez.', 'Começa com mais dinheiro.', 'Começa com menos dinheiro.');
+    por(['inicioCaixas'], RICO, 'Todo piloto novo começa com estas caixas para abrir.', 'O começo rende mais.', 'O começo rende menos.');
+    for (const [id, nome] of CACAS_PROGRESSO) {
+      por([id + '_preco'], CARO, 'O preço sem nenhuma peça. Cada peça juntada desconta a sua parte, e com todas ele sai de graça.', 'Demora mais para comprar.', 'Dá para comprar mais cedo.', (t) => (t[id + '_pecas'] > 0 ? 'Com metade das peças, sai por ' + n(t[id + '_preco'] / 2) + ' moedas.' : 'Todos começam com ele.'));
+      por([id + '_pecas'], CARO, 'Quantas peças montam o ' + nome + ' sem gastar moedas.', 'Demora mais para montar.', 'Monta mais depressa.');
+      por([id + '_nivel'], CARO, 'O nível do piloto para poder comprar com moedas. Montado com todas as peças, vale em qualquer nível.', 'Só libera mais tarde.', 'Libera mais cedo.');
+      por([id + '_vel'], MAIOR, 'Quanto da velocidade máxima e do arranque da tabela de voo este caça tem.', 'Mais rápido.', 'Mais lento.', (t) => 'A máxima fica em ' + n(t.velMaxima * t[id + '_vel'] / 100) + ' km/h.');
+      por([id + '_curva'], MAIOR, 'Quanto da curva e do giro das asas da tabela de voo este caça tem.', 'Vira mais depressa.', 'Vira mais devagar.', (t) => 'Na velocidade normal, vira ' + n(t.curvaNormal * t[id + '_curva'] / 100, 1) + '° por segundo.');
+      por([id + '_casco'], MAIOR, 'Quanto o caça aguenta. O dano que ele recebe é dividido por este número.', 'Aguenta mais tiros e mísseis.', 'Aguenta menos.', (t) => 'Um golpe que tiraria 50% tira ' + n(5000 / t[id + '_casco'], 1) + '%.');
+      por([id + '_tiro'], MAIOR, 'A força do tiro da metralhadora deste caça.', 'Derruba com menos tiros.', 'Precisa de mais tiros.', (t) => 'Cada tiro tira ' + n(t.danoTiro * t[id + '_tiro'] / 100, 2) + '%.');
+      por([id + '_radar'], MAIOR, 'A rapidez para travar o míssil teleguiado.', 'O míssil trava mais depressa.', 'O míssil demora mais para travar.', (t) => 'Trava em ' + n(t.missilTempo * 100 / t[id + '_radar'], 2) + ' s.');
+      por([id + '_misseis'], MAIOR, 'Quantos mísseis teleguiados ele leva além da quantidade normal.', 'Mais mísseis.', 'Menos mísseis.', (t) => 'Leva ' + n(t.missilQtd + t[id + '_misseis']) + ' ao todo.');
+      por([id + '_flares'], MAIOR, 'Quantas salvas de flares ele leva além da quantidade normal.', 'Escapa de mais mísseis.', 'Escapa de menos mísseis.', (t) => 'Leva ' + n(t.flaresQtd + t[id + '_flares']) + ' ao todo.');
+    }
+    return r;
+  }
   const AJUDA = {
     velNormal: [DEPENDE, 'A velocidade do caça sem apertar acelerar nem frear. Todos os caças voam nela.',
       'Chega mais rápido na briga, mas a curva fica mais aberta e sobra menos tempo para mirar.',
@@ -476,6 +640,7 @@ window.VOO_TABELA = (() => {
       'Dá para subir um pouco, atacar e descer de novo sem levar míssil.', 'Os mísseis saem quase na hora.'],
     radioSilencio: [{ tipo: 'neutro', texto: '◆ Maior = rádio fala menos' }, 'Depois de uma fala do rádio, quantos segundos ele fica quieto. Só os avisos mais importantes, como o seu avião muito danificado, furam esse silêncio.',
       'O rádio fala menos.', 'O rádio fala mais.'],
+    ...ajudaDoProgresso(),
     radarAlcance: [DEPENDE, 'A distância que a borda do radar representa. Quem está mais longe aparece na borda, mais apagado, só para mostrar o lado.',
       'Mostra caças mais longe, mas eles ficam mais juntos no centro.', 'Mostra melhor quem está perto, mas enxerga menos longe.'],
   };
@@ -488,7 +653,7 @@ window.VOO_TABELA = (() => {
   }
   const dadosDe = (modo) => MODOS.find((m) => m.id === modo) || MODOS[0];
   // as categorias de um jogo (e, dizendo o nível, só as daquele nível), com o que vale nele
-  const gruposDe = (modo, nivel) => GRUPOS.filter((g) => !g.modos || g.modos.includes(modo))
+  const gruposDe = (modo, nivel) => GRUPOS.filter((g) => (modo === 'progresso' ? !!g.modos && g.modos.includes(modo) : !g.modos || g.modos.includes(modo)))
     .map((g) => Object.assign({}, g, { nota: (g.notas && g.notas[modo]) || g.nota, itens: g.itens.filter((i) => !ehItem(i) || ((!i.modos || i.modos.includes(modo)) && (!nivel || !i.niveis || i.niveis.includes(nivel)))) }));
   function padraoDe(i, modo, nivel) {
     const p = typeof i.padrao === 'object' ? i.padrao[modo] : i.padrao;
@@ -533,5 +698,5 @@ window.VOO_TABELA = (() => {
     r.miraSolta = Math.max(r.miraSolta, r.miraDistancia + 100);
     return r;
   }
-  return { CHAVE, MODOS, gruposDe, padraoDe, ler, salvar, temMudancas, valores };
+  return { CHAVE, MODOS, gruposDe, padraoDe, ler, salvar, temMudancas, valores, CACAS_PROGRESSO, PATENTES_NIVEL, PINTURAS_PRECO };
 })();
