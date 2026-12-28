@@ -605,10 +605,15 @@ a.secundario { display: inline-block; text-decoration: none; }
 .creditos-lista p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--texto-suave); }
 .creditos-lista a { color: var(--texto); }
 /* pausa e fim de voo */
-#pausa .cartao { width: min(480px, 100%); }
+/* (na pausa os botões nunca saem da tela: quando falta altura, quem encolhe e rola é o placar) */
+#pausa .cartao { display: flex; flex-direction: column; width: min(480px, 100%); }
+#pausa .cartao > * { flex: none; }
+#pausa .fim-placar { flex: 0 1 auto; min-height: 48px; overflow-y: auto; }
 .titulo-tela { margin: 0; font: 700 clamp(46px, 6.5vw, 72px)/0.9 var(--fonte-titulo); letter-spacing: 0.04em; text-transform: uppercase; }
 /* mata-mata: as duas equipes lado a lado, para tudo caber sem rolar */
 @media (min-width: 640px) {
+  #pausa.equipes .cartao { width: min(880px, 100%); }
+  #pausa.equipes .fim-placar { grid-template-columns: 1fr 1fr; gap: 8px 28px; }
   #pausa.equipes .fim-placar .nota { grid-column: 1 / -1; margin: 0; }
 }
 .menu-itens.compacto .menu-item { font-size: clamp(24px, 3vw, 32px); padding: 6px 14px 2px 16px; }
@@ -904,7 +909,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 12.0</p>
+  <p class="capa-versao">Versão 12.1</p>
 </div>
 
 <!-- A tela inicial: o hangar em 3D atrás, com o caça da pessoa; o que muda nela é escrito por hangar.js -->
@@ -921,7 +926,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   <p class="casa-aviso chapa" id="casa-aviso" hidden></p>
   <div class="casa-quase" id="casa-quase"></div>
   <div class="casa-pe">
-    <div class="casa-versao"><button class="atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button><p class="menu-versao">Versão 12.0</p><p class="menu-versao" id="menu-ajustes" hidden>Tabela de ajustes mudada</p></div>
+    <div class="casa-versao"><button class="atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button><p class="menu-versao">Versão 12.1</p><p class="menu-versao" id="menu-ajustes" hidden>Tabela de ajustes mudada</p></div>
     <div class="casa-caca"><button class="casa-seta" type="button" data-caca-vai="-1" aria-label="Caça anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button class="casa-qual" type="button" data-tela="hangar"><b id="casa-caca-nome"></b><small id="casa-caca-texto"></small></button><button class="casa-seta" type="button" data-caca-vai="1" aria-label="Próximo caça"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>
     <div class="casa-jogar"><button class="secundario" type="button" data-tela="online" id="menu-online" hidden aria-label="Jogar online">Online</button><p class="casa-serie" id="casa-serie" hidden></p><button class="decolar" type="button" data-tela="inicio">Jogar</button></div>
   </div>
