@@ -134,6 +134,9 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 10.3**, o míssil guiado do jogador acerta bem mais: mira no ponto certo do encontro, e não passa mais ao lado de quem faz
+  curva. Os flares passam a ser 2 salvas (eram 3), e volta uma a cada 15 s. E na sobrevivência a trava, o tiro e a fuga do mata-mata chegam aos poucos: o nível 1 continua como era e, do 10 em
+  diante, a trava de mira do jogador fica em 40%, o tiro dele em 75%, e quem leva tiro foge (30%).
 - **Versão 10.1**, no mata-mata a trava de mira do jogador passa de 55% para 40%, o tiro dele de 80% para 75%, e quem leva tiro foge
   um pouco mais cedo (25% para 30%). Os três valores passam a valer também nas missões com caças (a 4 e a 6), só contra os
   caças: o tiro nos alvos do chão e do mar não mudou. O jogo online usa os valores do mata-mata, então mudou junto.
@@ -225,6 +228,8 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
   fogem de quem está atrás deles e usam mais os flares. Ao passar de nível o casco ganha um conserto de 25%.
   - **Quantos atacam** (versão 9.1): até o nível 3, um inimigo por vez persegue você; do 4 ao 8, dois; do 9 em diante, três.
     Os outros dão voltas em volta da briga até sobrar uma vaga. No mata-mata, no máximo dois atacam você ao mesmo tempo.
+  - **Trava, tiro e fuga** (versão 10.3): no nível 1 a trava de mira e o tiro do jogador têm a força inteira, e ninguém foge dos tiros.
+    A cada nível a trava gruda menos, o tiro tira menos e eles fogem mais, até o nível 10, igual ao mata-mata (40%, 75% e 30%).
   - **Ás** (versão 9.0): a cada 3 níveis, um dos caças é vermelho e tem nome. Tem o dobro da vida, pilota como quem está 3
     níveis à frente e vale 100 pontos a mais.
   - **Caixa de suprimento** (versão 9.0): nos níveis pares, e em todos do 15 em diante, uma caixa desce de paraquedas.
@@ -286,7 +291,8 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
 
 - Todos os caças têm vida de 100%. Um míssil guiado tira 50%; um foguete (o míssil sem guia), 60%; a metralhadora
   acertando sem parar acaba com a vida em 5 segundos (1,5% por tiro). No mata-mata e nas missões com caças, o tiro do jogador
-  tira 1,1% de um caça, e leva uns 7 segundos (Força do seu tiro, na tabela de ajustes). Bater no chão, num prédio ou no mar
+  tira 1,1% de um caça, e leva uns 7 segundos; na sobrevivência, chega a isso aos poucos, do nível 1 ao 10 (Força do seu
+  tiro, na tabela de ajustes). Bater no chão, num prédio ou no mar
   derruba na hora; uma trombada tira 60%.
 - Cada 1% de vida tirado de um adversário vale 1 ponto (derrubar um caça inteiro, 100 pontos). Quem derruba um caça
   sozinho, sem ninguém mais ter acertado nele, ganha mais 30 pontos.
@@ -299,8 +305,9 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
   aviso MÍSSIL, com a distância. Uma curva bem fechada no último segundo faz o míssil passar direto, e os flares enganam,
   com as regras abaixo. Os caças do computador também lançam foguetes e, atrás de você, travam a mira como você trava.
   Em qualquer nível, eles evitam bater em outro caça, seja o seu ou o de qualquer equipe: olham 1,2 s à frente e, se alguém
-  vai passar a menos de 100 m, quebram a curva para longe, usando toda a curva do caça. No mata-mata (versão 9.5) e nas
-  missões (versão 10.1), quem leva tiro quebra a curva com força, usando 90% dela, por volta de 1,6 s, ora para um lado, ora
+  vai passar a menos de 100 m, quebram a curva para longe, usando toda a curva do caça. No mata-mata (versão 9.5), nas missões
+  (versão 10.1) e, cada vez mais a cada nível, na sobrevivência (versão 10.3), quem leva tiro quebra a curva com força,
+  usando 90% dela, por volta de 1,6 s, ora para um lado, ora
   para o outro, enquanto os tiros acertarem, e acelera por 0,6 s em cada fuga. Com um míssil ou um foguete chegando, o piloto
   voa como antes.
 
@@ -319,10 +326,12 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
   apontado para esse alvo; a explosão de foguetes e mísseis pega também o que está em volta, a até 40 m.
 - **Flares** (F): solta uma salva de 6 chamarizes de calor atrás do avião. Só funcionam com o míssil a menos de 2 km:
   cada míssil perto tem 45% de chance de ir atrás deles com o caça em linha reta e 80% em curva fechada (manche mais que
-  meio puxado). Entre duas salvas há 3 s de espera. São 3 salvas e elas não voltam sozinhas: acabando, só quando você cair
-  e renascer no mata-mata (na sobrevivência, no próximo voo). Nas missões volta uma a cada 30 s. Os inimigos seguem as mesmas
-  regras.
+  meio puxado). Entre duas salvas há 3 s de espera. São 2 salvas (versão 10.3; antes, 3) e volta uma a cada
+  15 s, ou as duas quando você renasce. Os inimigos seguem as mesmas regras.
 
+- **Pontaria do seu míssil** (versão 10.3): o míssil guiado mirava sempre 0,4 s de voo à frente do alvo; de perto é demais, e ele passava
+  ao lado de quem fazia curva. O do jogador (e o das pessoas, no jogo online) agora puxa para o ponto certo do encontro, conforme
+  a Pontaria do seu míssil, na tabela de ajustes. O dos caças do computador continua como era.
 - **Nuvens** (versão 9.0): entrando numa nuvem com um míssil atrás, há 70% de chance de ele perder o rumo (um sorteio por
   míssil).
 
@@ -337,7 +346,7 @@ gasolina; a velocidade e a altitude ficam embaixo do radar. Cada arma tem um bot
 salva, e o que está voltando vai enchendo. As marcas azuis acompanham os inimigos; a barra de vida aparece em quem já
 levou dano, e a distância, em quem está na mira do míssil; com o míssil travado, a marca fica vermelha e redonda. Com a mira travada (1,25 s
 atrás do inimigo, o anel laranja fechado), a assistência leva o nariz até o ponto onde os tiros vão encontrar o inimigo, até
-90° por segundo (no mata-mata, uns 50: Força da sua trava, na tabela de ajustes). Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
+90° por segundo (36 no mata-mata, nas missões com caças e do nível 10 da sobrevivência em diante: Força da sua trava, na tabela de ajustes). Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
 ponto, se o inimigo fica de lado ou passa de 3.000 m. A seta na borda aponta para o inimigo mais perto quando ele está fora da
 tela. Um míssil inimigo aparece numa placa vermelha com a distância, e um triângulo em volta da mira mostra de que lado ele
 vem.

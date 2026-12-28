@@ -901,7 +901,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 10.1</p>
+  <p class="capa-versao">Versão 10.3</p>
 </div>
 
 <div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
@@ -925,7 +925,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
       <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
       <div class="menu-versoes">
-        <p class="menu-versao">Versão 10.1</p>
+        <p class="menu-versao">Versão 10.3</p>
         <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
       </div>
     </div>
@@ -1196,10 +1196,10 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       <section>
         <h3>Combate</h3>
         <ul class="regras icones">
-          <li><svg aria-hidden="true"><use href="#i-tiro"/></svg><span><b>Metralhadora:</b> 5 segundos de tiro certeiro derrubam um caça (no mata-mata e nas missões, uns 7). Atirando, a câmera dá um zoom. Com o inimigo perto da cruz, o tiro já sai para onde ele vai estar: não precisa acertar em cheio. Fique atrás dele, a até 2,5 km, com a cruz em cima por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça segue o inimigo sozinho. No mata-mata e nas missões, quem leva tiro foge numa curva forte: ajude com o manche para não perder a mira. Para sair da trava, puxe o manche para o outro lado.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tiro"/></svg><span><b>Metralhadora:</b> 5 segundos de tiro certeiro derrubam um caça (uns 7 no mata-mata, nas missões e nos níveis altos da sobrevivência). Atirando, a câmera dá um zoom. Com o inimigo perto da cruz, o tiro já sai para onde ele vai estar: não precisa acertar em cheio. Fique atrás dele, a até 2,5 km, com a cruz em cima por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça segue o inimigo sozinho. Quem leva tiro foge numa curva forte (na sobrevivência, cada vez mais a cada nível): ajude com o manche para não perder a mira. Para sair da trava, puxe o manche para o outro lado.</span></li>
           <li><svg aria-hidden="true"><use href="#i-missil"/></svg><span><b>Míssil guiado:</b> deixe o inimigo dentro do círculo, a até 5,5 km, por 1,2 segundo: o círculo e a marca dele ficam vermelhos e dá para lançar. Com alguém dentro, o círculo cresce. Se o inimigo sair dele, a trava cai. Tira 50% da vida. Nas missões, só trava em caças.</span></li>
           <li><svg aria-hidden="true"><use href="#i-foguete"/></svg><span><b>Foguete:</b> vai reto, sem guia. Tira 60%.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-flare"/></svg><span><b>Flares:</b> só funcionam com o míssil a menos de 2 km, e enganam bem mais se você estiver em curva fechada na hora de soltar. Entre duas salvas há 3 segundos de espera. São 3 salvas: acabando, só voltam quando você renascer ou pegar uma caixa de suprimento. Nas missões, volta uma a cada 30 segundos.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-flare"/></svg><span><b>Flares:</b> só funcionam com o míssil a menos de 2 km, e enganam bem mais se você estiver em curva fechada na hora de soltar. Entre duas salvas há 3 segundos de espera. São 2 salvas: volta uma a cada 15 segundos, e as duas quando você renasce ou pega uma caixa de suprimento.</span></li>
           <li><svg aria-hidden="true" style="color: #cfe6f5"><use href="#i-nuvem"/></svg><span><b>Nuvens:</b> entrando numa nuvem, o míssil que vem atrás de você pode perder o seu caça de vista.</span></li>
           <li><svg aria-hidden="true" style="color: #ffd23f"><use href="#i-caixa"/></svg><span><b>Caixa de suprimento:</b> na sobrevivência, desce de paraquedas em alguns níveis. Passe por ela: conserta o casco e enche as armas. Ela aparece em amarelo na tela e no radar.</span></li>
           <li><svg aria-hidden="true" style="color: var(--ambar)"><use href="#i-estrela"/></svg><span><b>Ás:</b> na sobrevivência, de vez em quando vem um caça vermelho com nome: aguenta mais e pilota melhor, e vale pontos a mais.</span></li>
@@ -1216,7 +1216,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       <section>
         <h3>Modos</h3>
         <ul class="regras">
-          <li><b>Sobrevivência:</b> você contra ondas de caças até acabar a vida. Cada nível traz mais caças, e melhores; ao passar de nível o casco ganha 25%.</li>
+          <li><b>Sobrevivência:</b> você contra ondas de caças até acabar a vida. Cada nível traz mais caças, e melhores: eles fogem mais dos seus tiros, e a sua trava gruda menos. Ao passar de nível o casco ganha 25%.</li>
           <li><b>Mata-mata 5 × 5:</b> sua equipe contra outra, por 5 minutos. Quem cai volta na base. Ganha a equipe com mais pontos, e os 3 melhores da equipe vencedora ganham medalha.</li>
           <li><b>Missões:</b> seis ataques a alvos no chão e no mar, cada um com o seu lugar e o seu céu.</li>
           <li><b>Voo livre:</b> sem inimigos, para passear.</li>
@@ -1296,7 +1296,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
 
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
-<script src="valores.js?v=10.1"></script>
+<script src="valores.js?v=10.3"></script>
 <script>
 (() => {
   'use strict';
@@ -1335,7 +1335,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   let FLARE;
   // Mísseis e foguetes são iguais para todos os caças. O guiado faz uma curva mais larga que a de um caça: uma curva bem
   // fechada no último segundo faz ele passar direto.
-  let VEL_MISSIL, VEL_FOGUETE, ACEL_MISSIL, ACEL_FOGUETE, GIRO_MISSIL, VIDA_GUIADO, VIDA_FOGUETE;   // m/s, m/s², rad/s e segundos no ar
+  let VEL_MISSIL, VEL_FOGUETE, ACEL_MISSIL, ACEL_FOGUETE, GIRO_MISSIL, PONTARIA_MISSIL, VIDA_GUIADO, VIDA_FOGUETE;   // m/s, m/s², rad/s e segundos no ar
   let ALCANCE_RADAR;
   function usarValores(jogoDe, nivel, mudancas) {
     V = VOO_TABELA.valores(jogoDe, nivel, mudancas);
@@ -1379,6 +1379,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     ACEL_MISSIL = Math.max(VEL_MISSIL - VEL_PADRAO, 100) / V.missilTempoVel;
     ACEL_FOGUETE = Math.max(VEL_FOGUETE - VEL_PADRAO, 100) / V.fogueteTempoVel;
     GIRO_MISSIL = V.missilCurva * RAD;
+    PONTARIA_MISSIL = 0.5 + V.missilMeu / 200;      // com menos da metade da conta, ele erra tanto quanto o dos caças do computador
     VIDA_GUIADO = V.missilAr;
     VIDA_FOGUETE = V.fogueteAr;
     ALCANCE_RADAR = V.radarAlcance * 1000;
@@ -6972,7 +6973,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
   function pintarArmas(perigo) {
     for (const a of ARMAS_TELA) {
       const semFim = a.nome === 'flare' && modo === 'livre', qtd = armas[a.qtd], max = Math.max(1, armas[a.max]);
-      const volta = a.nome === 'missil' ? armas.recargaGuiado / RECARGA_GUIADO : a.nome === 'foguete' ? armas.recargaFoguete / RECARGA_FOGUETE : 0;
+      const volta = a.nome === 'missil' ? armas.recargaGuiado / RECARGA_GUIADO : a.nome === 'foguete' ? armas.recargaFoguete / RECARGA_FOGUETE : (armas.recargaFlare || 0) / V.flaresVolta;
       const n = max > 16 ? 1 : max;                    // munição demais para partir: um anel só, que esvazia
       const parte = Math.round(clamp(volta, 0, 1) * 24) / 24;
       const chama = a.nome === 'missil' ? (alvoTravado && qtd > 0 ? 'pronto' : guiadoSemUso() ? 'guardado' : '') : a.nome === 'foguete' ? (foguetePronto && qtd > 0 ? 'pronto' : '') : a.nome === 'flare' ? (perigo && (semFim || qtd > 0) && armas.esperaFlare <= 0 ? 'agora' : '') : '';
@@ -7929,12 +7930,11 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
       armas[max] = novo;
     }
   }
-  // mísseis e foguetes voltam sozinhos; os flares, só ao renascer
+  // mísseis, foguetes e flares voltam sozinhos, um por vez; ao renascer, voltam todos
   function recargaDasArmas(a, dt) {
     if (a.guiados < a.maxGuiados) { a.recargaGuiado += dt; if (a.recargaGuiado >= RECARGA_GUIADO) { a.recargaGuiado = 0; a.guiados++; } }
     if (a.foguetes < a.maxFoguetes) { a.recargaFoguete += dt; if (a.recargaFoguete >= RECARGA_FOGUETE) { a.recargaFoguete = 0; a.foguetes++; } }
     if (a.esperaFlare > 0) a.esperaFlare -= dt;
-    // nas missões, uma salva de flares também volta de tempos em tempos
     if (V.flaresVolta > 0 && a.flares < a.maxFlares) { a.recargaFlare = (a.recargaFlare || 0) + dt; if (a.recargaFlare >= V.flaresVolta) { a.recargaFlare = 0; a.flares++; } }
   }
   let alvoTravado = null;                  // míssil guiado: inimigo travado (o míssil vai nele)
@@ -9529,7 +9529,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     if (jogador && estado !== 'voando') return null;
     if (a.esperaFlare > 0) { if (jogador) mensagem('Flares em ' + Math.ceil(a.esperaFlare) + ' s', 1.2, 'aviso', 'flare'); return null; }
     if (modo !== 'livre') {
-      if (a.flares <= 0) { if (jogador) mensagem('Sem flares|' + (modo === 'equipe' ? 'Eles voltam quando você renascer' : modo === 'missoes' ? 'Uma salva volta a cada ' + V.flaresVolta + ' s' : 'Só uma caixa de suprimento traz mais'), 1.8, 'aviso', 'flare', 1); return null; }
+      if (a.flares <= 0) { if (jogador) mensagem('Sem flares|Uma salva volta a cada ' + V.flaresVolta + ' s', 1.8, 'aviso', 'flare', 1); return null; }
       a.flares--;
     }
     a.esperaFlare = FLARE.espera;
@@ -9725,6 +9725,16 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     qAlvo.setFromRotationMatrix(mTmp);
     m.quat.rotateTowards(qAlvo, giro * dt);
   }
+  // quantos segundos à frente do alvo o míssil mira. O dos caças do computador, sempre 0,4 s: de perto é demais, e ele passa ao lado de quem
+  // faz curva. O do jogador (e o das pessoas, online) puxa para o tempo que falta até o encontro, conforme a Pontaria do seu míssil
+  const mRumo = new THREE.Vector3(), mPonto = new THREE.Vector3();
+  function adianteDoAlvo(m, a) {
+    if (m.dono !== aviao && !(m.dono && m.dono.pessoa)) return 0.4;
+    mRumo.set(0, 0, -1).applyQuaternion(a.quat);
+    let t = 0;
+    for (let k = 0; k < 3; k++) t = Math.min(2.5, mPonto.copy(a.pos).addScaledVector(mRumo, a.vel * t).distanceTo(m.pos) / m.vel);
+    return 0.4 + (t - 0.4) * PONTARIA_MISSIL;
+  }
   // chance de um caça do computador soltar flares contra um míssil que chega perto (os mais hábeis soltam mais)
   const chanceFlare = (p) => (p.dif && !p.remoto ? p.dif.flares : 0);
   // ronco do motor de um míssil que passa perto do jogador: mais alto e mais agudo chegando perto
@@ -9762,7 +9772,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
         }
         if (m.rastreando) {
           // mira um pouco à frente do alvo
-          tmpA.set(0, 0, -1).applyQuaternion(a.quat).multiplyScalar(a.vel * 0.4).add(a.pos);
+          tmpA.set(0, 0, -1).applyQuaternion(a.quat).multiplyScalar(a.vel * adianteDoAlvo(m, a)).add(a.pos);
           apontarMissil(m, tmpA, GIRO_MISSIL, dt);
           // perde a trava quando o alvo sai da frente dele (curva fechada) e segue reto
           tmpC.subVectors(a.pos, m.pos).normalize();
@@ -10218,7 +10228,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     // os caças do computador tiram menos de você do que você deles (online, entre pessoas é igual; e a batida no chão é sempre inteira)
     if (alvo === aviao && atacante && !atacante.pessoa && arma !== 'chao' && arma !== 'agua') quanto *= V.danoRecebido / 100;
     if (alvo.resiste && (alvo.unidade || arma === 'tiro' || arma === 'guiado' || arma === 'foguete')) quanto /= alvo.resiste;      // o ás aguenta mais; os alvos, cada um o seu tanto
-    if (atacante === aviao && arma === 'tiro') { numeros.acertos++; if (!alvo.unidade) quanto *= V.forcaTiro / 100; }      // o seu tiro pode ser mais fraco que o deles contra caças (no mata-mata e nas missões com caças é); no chão e no mar não muda
+    if (atacante === aviao && arma === 'tiro') { numeros.acertos++; if (!alvo.unidade) quanto *= V.forcaTiro / 100; }      // o seu tiro pode ser mais fraco que o deles contra caças (no mata-mata, nas missões com caças e subindo de nível na sobrevivência é); no chão e no mar não muda
     const tirou = Math.min(quanto, alvo.vida);
     alvo.vida -= tirou;
     if (atacante) {
@@ -10896,7 +10906,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
     // recarga das armas
     recargaDasArmas(armas, dt);
 
-    // metralhadora: segurar Z (ou o botão de tiro na tela de toque). A cadência é fixa: 5 s de tiro certeiro derrubam (6,7 s no mata-mata e nas missões com caças).
+    // metralhadora: segurar Z (ou o botão de tiro na tela de toque). A cadência é fixa: 5 s de tiro certeiro derrubam (6,7 s no mata-mata, nas missões com caças e do nível 10 da sobrevivência em diante).
     frenteJog.set(0, 0, -1).applyQuaternion(aviao.quat);
     armas.cadencia -= dt;
     if (atirandoAgora()) {
@@ -14411,7 +14421,7 @@ body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; 
 
   // tudo o que o jogo carrega neste aparelho (a página e o manifesto o próprio service worker já guarda)
   function arquivosDoJogo() {
-    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=10.1', 'icones/voo9-192.png', 'icones/voo9-512.png'];
+    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=10.3', 'icones/voo9-192.png', 'icones/voo9-512.png'];
     for (const id in CACAS) l.push(CACAS[id].arquivo, 'modelos/' + id + '_9.jpg');
     for (const n of ['floresta.json', 'floresta.glb', 'chao.jpg', 'chao_relevo.jpg', 'arvores.webp', 'casca.jpg', 'serra.bin']) l.push('cenarios/floresta/' + n);
     for (const id in CENARIOS) {
