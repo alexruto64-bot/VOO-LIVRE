@@ -1,0 +1,13 @@
+{
+  "name": "voo-livre-salas",
+  "private": true,
+  "type": "module",
+  "description": "As salas do Voo Livre online",
+  "scripts": {
+    "local": "node local.js 8130 ..",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

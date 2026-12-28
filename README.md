@@ -7,7 +7,7 @@ Jogo de avião em 3D para o navegador, no computador (teclado, mouse ou controle
 (controles na tela). Quatro caças,
 quatro cenários (floresta com serra e rio, uma cidade grande, os Açores com ilhas de verdade e um mar com ilhotas), sete
 céus (do amanhecer à tempestade) e quatro modos: voo livre, sobrevivência (você contra ondas de caças), mata-mata 5 × 5 em equipe
-e seis missões contra alvos no chão e no mar. Abre numa capa, como um jogo de console, com menu, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
+e seis missões contra alvos no chão e no mar. E dá para jogar online, em salas de até 16 pessoas. Abre numa capa, como um jogo de console, com menu, configurações de gráficos e de som e música de fundo. Dá para instalar como app e jogar
 sem internet.
 
 ## Menu e configurações
@@ -134,6 +134,7 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 10.0**, o jogo online, em salas de até 16 pessoas (ver Jogar online). Sem internet, e em todos os outros jogos, nada mudou.
 - **Versão 9.5**, no mata-mata os caças fogem dos tiros: quem é acertado quebra a curva com força, ora para um lado, ora
   para o outro, e dá uma arrancada. E a trava de mira do jogador gruda menos (55% da força de antes). Os mísseis, os foguetes, a
   mira dos outros caças e os outros jogos não mudaram.
@@ -249,6 +250,34 @@ As imagens ficam em `ceu/`, cortadas do topo até um pouco abaixo do horizonte. 
   - **Defesas do chão:** os canhões atiram a até 2.200 m. Os lançadores de mísseis, a até 4.500 m, e só depois que um radar vê
     você por 3 s: abaixo de 120 m, ou atrás de um morro, ele não vê; sem radar, os lançadores ficam cegos. Nos primeiros 10 s
     ninguém atira.
+
+## Jogar online
+
+Na versão 10.0. No menu principal, **Jogar online**: a pessoa escreve o nome (até 12 letras, fica guardado no navegador), escolhe o
+caça e onde jogar:
+
+- **Criar sala:** para jogar com amigos. A sala tem um código de 4 letras, que vai pelo WhatsApp com um link que já entra nela. Quem
+  cria escolhe o jogo, o cenário e o céu, e toca em Começar. Valem os números da tabela de ajustes dele.
+- **Sala aberta:** com quem estiver jogando agora. É sempre todos contra todos, por 5 minutos, com a tabela padrão, e o cenário e o
+  céu mudam a cada partida. São 16 por sala; deu 16, quem chega vai para outra.
+
+| Jogo | Como é |
+| --- | --- |
+| Todos contra todos | Cada um por si. Os caças do computador completam até 8 no ar, e cada pessoa que entra toma o lugar de um deles |
+| Juntos | As pessoas numa equipe só, contra os caças do computador: 5 contra 5 e, com mais gente, até 8 do outro lado |
+
+- **Sozinho na sala:** depois de 1 minuto sem ninguém chegar, a partida começa contra o computador. Quem chegar depois entra nela.
+- **Dano:** entre pessoas, é inteiro. O dos caças do computador é o do mata-mata: metade.
+- **Pausa:** com mais gente na sala, a partida continua; o caça sai do ar e volta da base com a mesma vida. Sozinho, tudo para.
+- **Conexão perdida:** o jogo tenta voltar sozinho. O lugar e os pontos ficam guardados por 2 minutos e meio.
+- **Jogo esquecido aberto:** 3 minutos voando sem mexer em nada, ou com o jogo escondido, e a pessoa sai da sala; na tela da sala, 10
+  minutos.
+
+**Por dentro:** cada aparelho cuida do próprio caça e conta onde ele está umas 10 vezes por segundo. Tiros e foguetes valem pelo que
+quem atirou viu; o míssil guiado, pelo aparelho do alvo, que é quem pode escapar. Os caças do computador voam no aparelho de um dos
+jogadores, que o servidor escolhe e troca se ele sair. O servidor (`servidor/`, com as instruções no `LEIA-ME.md`) junta as
+pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plano grátis, e o endereço fica em `SERVIDOR_SALAS`, no
+`index.html`. Os nomes aceitam só letras, números, espaço, ponto e traço.
 
 ## Vida e pontos
 

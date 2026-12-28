@@ -1,0 +1,11 @@
+// Como a Cloudflare monta o servidor das salas. O "name" tem que ser igual ao nome do Worker no painel.
+{
+  "name": "voo-livre-salas",
+  "main": "worker.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["no_web_socket_compression"],
+  "workers_dev": true,
+  "observability": { "enabled": true },                                    // guarda os erros por uns dias, no painel
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "SalaViva" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SalaViva"] }]
+}

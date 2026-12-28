@@ -696,6 +696,82 @@ a.secundario { display: inline-block; text-decoration: none; }
   .capa-arte, .capa-comecar, .recorde-novo { animation: none; }
   .menu-item, .modo, .cenario, .caca, .opcao { transition: none; }
 }
+/* ---------- Jogar online: entrar, a sala e o placar de todos contra todos ---------- */
+.campo {
+  box-sizing: border-box; width: 100%; min-width: 0; padding: 11px 14px 7px; border: 2px solid var(--painel-borda); border-radius: 4px; background: var(--tecla); color: var(--texto);
+  font: 600 24px/1 var(--fonte-titulo); letter-spacing: 0.06em;
+}
+.campo::placeholder { color: var(--texto-suave); opacity: 0.75; font-weight: 500; }
+.campo:focus { outline: none; border-color: var(--ciano); background: rgba(116, 224, 255, 0.1); }
+.janela.online { width: min(860px, 100%); }
+.on-corpo { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; }
+.on-corpo > section { grid-column: 1; align-content: start; }
+.on-corpo > .on-direita { grid-column: 2; grid-row: 1 / span 2; }
+.on-corpo .modo:disabled { opacity: 0.55; }
+.on-codigo { display: flex; align-items: center; gap: 10px; margin: 0; }
+.on-codigo label { flex: 1; font: 400 13px/1.3 var(--fonte-rotulo); color: var(--texto); }
+.campo.codigo { width: 112px; text-align: center; letter-spacing: 0.24em; padding-inline: 6px 0; text-transform: uppercase; }
+#on-cacas { grid-template-columns: 1fr 1fr; }
+#on-cacas .caca img { aspect-ratio: 2; }
+.on-aviso { flex: 1; margin: 0; font: 400 14px/1.35 var(--fonte-rotulo); color: var(--texto); }
+.janela-topo .on-aviso { text-align: right; }
+.on-aviso.ruim { color: #ffb3a8; }
+.on-aviso b { color: var(--ambar); font-variant-numeric: tabular-nums; }
+.sala-conta { margin-left: auto; padding: 5px 6px 0 0; font: 500 20px/1 var(--fonte-titulo); letter-spacing: 0.08em; color: var(--texto-suave); }
+.sala-chamar { display: flex; align-items: center; gap: 6px; }
+.sala-codigo { flex: 1; margin: 0; font: 600 54px/0.86 var(--fonte-titulo); letter-spacing: 0.14em; color: var(--ambar); padding-top: 8px; user-select: all; -webkit-user-select: all; }
+.sala-chamar .principal, .sala-chamar .secundario, .on-codigo .secundario { padding: 11px 18px 7px; font-size: 19px; letter-spacing: 0.06em; text-decoration: none; white-space: nowrap; }
+.sala-gente { list-style: none; margin: 0 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.sala-gente.muitos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.sala-gente.muitos li { padding: 5px 5px 3px; gap: 4px; font-size: 16px; letter-spacing: 0; }
+.sala-gente.muitos li svg { width: 12px; height: 12px; }
+.sala-gente li { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 6px 8px 4px; background: var(--tecla); border-left: 3px solid var(--painel-borda); font: 600 19px/1.1 var(--fonte-titulo); letter-spacing: 0.02em; }
+.sala-gente li svg { flex: none; width: 16px; height: 16px; margin-top: -3px; color: var(--ciano); }
+.sala-gente li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sala-gente li.dono { border-color: var(--ambar); }
+.sala-gente li.dono svg { color: var(--ambar); }
+.sala-gente li.eu span { color: var(--ambar); }
+.sala-gente li.fora { opacity: 0.45; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.etiquetas button { padding: 9px 12px 5px; border: 2px solid var(--painel-borda); border-radius: 4px; background: var(--tecla); color: var(--texto); font: 600 18px/1 var(--fonte-titulo); letter-spacing: 0.04em; cursor: pointer; }
+.etiquetas button:hover, .etiquetas button:focus-visible { border-color: var(--texto-suave); outline: none; }
+.etiquetas button[aria-pressed="true"] { border-color: var(--ambar); background: rgba(255, 181, 71, 0.12); }
+.etiquetas button[aria-pressed="true"]:focus-visible { box-shadow: 0 0 0 2px var(--texto-suave); }
+.sala-texto { margin: 0; font: 400 13px/1.5 var(--fonte-rotulo); color: var(--texto); }
+#sala .segmentos.dois { margin-bottom: 0; }
+#sala [hidden], #pausa .menu-item[hidden], #fim .secundario[hidden] { display: none; }
+body .placar-voo.todos .pv-lado small { display: inline-block; max-width: 92px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
+.placar.todos caption { color: var(--ciano); }
+.placar .pc { color: var(--texto-suave); font-size: 0.86em; }
+.principal:disabled.espera { cursor: default; }
+@media (max-height: 520px) {
+  .on-corpo { gap: 10px 18px; padding-bottom: 14px; }
+  .on-corpo > section { gap: 7px; }
+  .on-corpo h3 { font-size: 17px; }
+  .campo { font-size: 21px; padding: 8px 12px 5px; }
+  .on-corpo .modo { padding: 7px 10px; gap: 1px; }
+  .on-codigo .secundario { padding: 10px 16px 6px; font-size: 18px; }
+  #on-cacas .caca { padding: 5px 6px 4px; gap: 2px; }
+  #on-cacas .caca img { aspect-ratio: 2.35; }
+  .sala-codigo { font-size: 46px; }
+  .sala-chamar .principal, .sala-chamar .secundario { padding: 10px 14px 6px; font-size: 18px; }
+  .etiquetas button { padding: 10px 9px 6px; font-size: 17px; letter-spacing: 0.02em; }
+  .on-aviso { font-size: 13px; }
+  #sala .janela-pe { padding: 6px 16px 8px; min-height: 40px; box-sizing: border-box; }
+  #sala .segmentos button { padding: 7px 9px 6px; gap: 2px; }
+  #sala .segmentos span { font-size: 19px; letter-spacing: 0.04em; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .on-corpo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .on-corpo > section, .on-corpo > .on-direita { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 700px) {
+  .on-corpo { column-gap: 18px; }
+  .sala-codigo { font-size: 40px; letter-spacing: 0.1em; min-width: 0; }
+  .sala-chamar { gap: 3px; }
+  .sala-chamar .principal, .sala-chamar .secundario { padding-inline: 11px; }
+  .etiquetas button { padding-inline: 7px; }
+}
 </style>
 </head>
 <body>
@@ -749,9 +825,9 @@ a.secundario { display: inline-block; text-decoration: none; }
     <div class="pv-fila" id="fila" aria-hidden="true"></div>
   </section>
   <section class="placar-voo equipes" id="placar-equipes" aria-label="Placar das equipes" hidden>
-    <div class="pv-lado eq1"><small>Equipe 1</small><b id="eq1-pontos">0</b></div>
+    <div class="pv-lado eq1"><small id="eq1-nome">Equipe 1</small><b id="eq1-pontos">0</b></div>
     <div class="pv-meio"><b id="relogio">5:00</b></div>
-    <div class="pv-lado eq2"><b id="eq2-pontos">0</b><small>Equipe 2</small></div>
+    <div class="pv-lado eq2"><b id="eq2-pontos">0</b><small id="eq2-nome">Equipe 2</small></div>
     <div class="eq-barra" aria-hidden="true"><i id="eq-barra"></i></div>
   </section>
   <section class="placar-voo missoes" id="placar-missao" aria-label="Missão" hidden>
@@ -825,7 +901,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     <div class="capa-carga" id="capa-carga"><div class="carga" aria-hidden="true"><span id="capa-barra"></span></div><p id="capa-texto">Carregando…</p></div>
     <p class="capa-comecar"><span class="so-teclado">Aperte qualquer tecla</span><span class="so-toque">Toque para começar</span></p>
   </div>
-  <p class="capa-versao">Versão 9.5</p>
+  <p class="capa-versao">Versão 10.0</p>
 </div>
 
 <div class="capa-arte fundo-menu" id="fundo-menu" hidden aria-hidden="true"></div>
@@ -839,6 +915,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     </div>
     <nav class="menu-itens" aria-label="Menu principal">
       <button class="menu-item destaque" type="button" data-tela="inicio">Jogar</button>
+      <button class="menu-item" type="button" data-tela="online" id="menu-online" hidden>Jogar online</button>
       <button class="menu-item" type="button" data-tela="config">Configurações</button>
       <button class="menu-item" type="button" data-tela="comojogar">Como jogar</button>
       <button class="menu-item" type="button" data-tela="creditos">Créditos</button>
@@ -848,7 +925,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       <div class="placa menu-patente" id="menu-patente" hidden><svg aria-hidden="true"><use href="#i-medalha"/></svg><div><b id="patente-nome"></b><span id="patente-texto"></span><i class="patente-barra"><i id="patente-barra"></i></i></div></div>
       <p class="menu-versao" id="menu-ajustes" hidden>Com valores mudados na tabela de ajustes</p>
       <div class="menu-versoes">
-        <p class="menu-versao">Versão 9.5</p>
+        <p class="menu-versao">Versão 10.0</p>
         <button class="secundario atualizar" id="atualizar" type="button" aria-live="polite">Atualizar versão</button>
       </div>
     </div>
@@ -908,6 +985,75 @@ a.secundario { display: inline-block; text-decoration: none; }
     <footer class="janela-pe">
       <div class="pe-carga"><div class="carga" aria-hidden="true"><span id="carga-barra"></span></div><p class="nota" id="carga-texto" aria-live="polite">Carregando o F-16D…</p></div>
       <button class="decolar" id="decolar" type="button">Decolar</button>
+    </footer>
+  </div>
+</div>
+
+<!-- Jogar online: o nome, onde jogar (sala aberta, criar uma ou entrar com um código) e o caça -->
+<div class="tela" id="online" hidden>
+  <div class="janela online">
+    <header class="janela-topo"><button class="voltar" type="button" data-voltar aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Jogar online</h2><p class="on-aviso" id="on-aviso" aria-live="polite"></p></header>
+    <div class="janela-corpo on-corpo">
+      <section>
+        <h3>Seu nome</h3>
+        <input class="campo" id="on-nome" type="text" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Escreva aqui" aria-label="Seu nome, que os outros vão ver">
+      </section>
+      <section>
+        <h3>Onde jogar</h3>
+        <div class="modos" role="group" aria-label="Onde jogar">
+          <button class="modo" type="button" id="on-aberta"><span>Sala aberta</span><small>Com quem estiver jogando agora. Todos contra todos.</small></button>
+          <button class="modo" type="button" id="on-criar"><span>Criar sala</span><small>Com seus amigos: você manda o código para eles.</small></button>
+        </div>
+        <form class="on-codigo" id="on-form"><label for="on-codigo">Recebeu um código?</label><input class="campo codigo" id="on-codigo" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD"><button class="secundario" type="submit">Entrar</button></form>
+      </section>
+      <section class="on-direita">
+        <h3>Seu caça</h3>
+        <div class="cacas" id="on-cacas" role="group" aria-label="Escolha o caça">
+          <button class="caca" type="button" data-caca="f16" aria-pressed="false"><img src="modelos/f16_9.jpg" alt=""><span>F-16D</span></button>
+          <button class="caca" type="button" data-caca="f14" aria-pressed="false"><img src="modelos/f14_9.jpg" alt=""><span>F-14</span></button>
+          <button class="caca" type="button" data-caca="f18" aria-pressed="false"><img src="modelos/f18_9.jpg" alt=""><span>F/A-18F</span></button>
+          <button class="caca" type="button" data-caca="viper" aria-pressed="false"><img src="modelos/viper_9.jpg" alt=""><span>F-16C</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- A sala: o código, quem está nela e como vai ser a partida -->
+<div class="tela" id="sala" hidden>
+  <div class="janela online">
+    <header class="janela-topo"><button class="voltar" type="button" data-voltar aria-label="Sair da sala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="sala-titulo">Sala</h2><span class="sala-conta" id="sala-conta"></span></header>
+    <div class="janela-corpo on-corpo">
+      <section id="sala-convite">
+        <h3>Chame os amigos</h3>
+        <div class="sala-chamar"><p class="sala-codigo" id="sala-codigo" aria-label="Código da sala"></p><a class="principal" id="sala-zap" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><button class="secundario" id="sala-copiar" type="button">Copiar</button></div>
+      </section>
+      <section>
+        <h3>Quem está aqui</h3>
+        <ul class="sala-gente" id="sala-gente"></ul>
+        <h3>Seu caça</h3>
+        <div class="etiquetas" id="sala-caca" role="group" aria-label="Seu caça">
+          <button type="button" data-valor="f16" aria-pressed="false">F-16D</button><button type="button" data-valor="f14" aria-pressed="false">F-14</button><button type="button" data-valor="f18" aria-pressed="false">F/A-18F</button><button type="button" data-valor="viper" aria-pressed="false">F-16C</button>
+        </div>
+      </section>
+      <section class="on-direita">
+        <h3>A partida</h3>
+        <div class="segmentos dois" id="sala-modo" role="group" aria-label="Modo">
+          <button type="button" data-valor="todos" aria-pressed="false"><span>Todos contra todos</span><small>Cada um por si</small></button>
+          <button type="button" data-valor="juntos" aria-pressed="false"><span>Juntos</span><small>Vocês contra os caças do computador</small></button>
+        </div>
+        <div class="etiquetas" id="sala-cenario" role="group" aria-label="Cenário">
+          <button type="button" data-valor="floresta" aria-pressed="false">Floresta</button><button type="button" data-valor="cidade" aria-pressed="false">Cidade</button><button type="button" data-valor="acores" aria-pressed="false">Açores</button><button type="button" data-valor="litoral" aria-pressed="false">Ilhotas</button>
+        </div>
+        <div class="etiquetas" id="sala-ceu" role="group" aria-label="Céu">
+          <button type="button" data-valor="dia" aria-pressed="false">Dia</button><button type="button" data-valor="amanhecer" aria-pressed="false">Amanhecer</button><button type="button" data-valor="entardecer" aria-pressed="false">Entardecer</button><button type="button" data-valor="noite" aria-pressed="false">Noite</button><button type="button" data-valor="nublado" aria-pressed="false">Nublado</button><button type="button" data-valor="neblina" aria-pressed="false">Neblina</button><button type="button" data-valor="tempestade" aria-pressed="false">Tempestade</button>
+        </div>
+        <p class="sala-texto" id="sala-texto"></p>
+      </section>
+    </div>
+    <footer class="janela-pe">
+      <p class="on-aviso" id="sala-estado" aria-live="polite"></p>
+      <button class="decolar" id="sala-comecar" type="button">Começar</button>
     </footer>
   </div>
 </div>
@@ -1111,7 +1257,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 <div class="tela centro" id="pausa" hidden>
   <div class="painel cartao">
     <h2 class="titulo-tela">Pausado</h2>
-    <p class="sub">O avião espera você voltar.</p>
+    <p class="sub" id="pausa-sub">O avião espera você voltar.</p>
     <div class="fim-placar" id="pausa-placar" hidden></div>
     <nav class="menu-itens compacto" aria-label="Pausa">
       <button class="menu-item destaque" id="continuar" type="button">Continuar</button>
@@ -1150,12 +1296,15 @@ a.secundario { display: inline-block; text-decoration: none; }
 
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
-<script src="valores.js?v=9.5"></script>
+<script src="valores.js?v=10.0"></script>
 <script>
 (() => {
   'use strict';
 
   const $ = (id) => document.getElementById(id);
+  // Jogar online: "rede" só existe durante uma partida (ver "jogar online", perto do fim); prefOnline guarda o modo, o cenário e o céu que
+  // a pessoa tinha escolhido antes de entrar numa sala.
+  let rede = null, prefOnline = null;
   // Todos os valores de referência vêm de valores.js: os padrões, mais o que foi mudado na tabela de ajustes (ajustes.html).
   // Cada jogo tem os seus e, na sobrevivência, cada nível tem os dele: usarValores troca todos de uma vez.
   const RAD = Math.PI / 180;
@@ -1188,8 +1337,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   // fechada no último segundo faz ele passar direto.
   let VEL_MISSIL, VEL_FOGUETE, ACEL_MISSIL, ACEL_FOGUETE, GIRO_MISSIL, VIDA_GUIADO, VIDA_FOGUETE;   // m/s, m/s², rad/s e segundos no ar
   let ALCANCE_RADAR;
-  function usarValores(jogoDe, nivel) {
-    V = VOO_TABELA.valores(jogoDe, nivel);
+  function usarValores(jogoDe, nivel, mudancas) {
+    V = VOO_TABELA.valores(jogoDe, nivel, mudancas);
     VEL_PADRAO = V.velNormal / 3.6;
     VEL_MAXIMA = V.velMaxima / 3.6;
     VEL_MINIMA = V.velMinima / 3.6;
@@ -2106,8 +2255,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   // Preferências da tela Jogar (modo, caça, cenário e céu) ficam guardadas neste navegador.
   function salvarPreferencias() {
     // nas missões, o cenário e o céu guardados são os que o jogador tinha escolhido para os outros modos
-    const livre = modo === 'missoes' && escolhaLivre ? escolhaLivre : { cenario: cenarioEscolhido, ceu: ceuEscolhido };
-    try { localStorage.setItem('voo-livre-pref', JSON.stringify({ cenario: livre.cenario, ceu: livre.ceu, modo, caca: cacaEscolhido, missao: missaoEscolhida })); } catch (e) { /* sem armazenamento */ }
+    const livre = prefOnline || (modo === 'missoes' && escolhaLivre ? escolhaLivre : { cenario: cenarioEscolhido, ceu: ceuEscolhido });
+    try { localStorage.setItem('voo-livre-pref', JSON.stringify({ cenario: livre.cenario, ceu: livre.ceu, modo: prefOnline ? prefOnline.modo : modo, caca: cacaEscolhido, missao: missaoEscolhida })); } catch (e) { /* sem armazenamento */ }
   }
   function lerPreferencias() {
     try { return JSON.parse(localStorage.getItem('voo-livre-pref')) || {}; } catch (e) { return {}; }
@@ -6652,7 +6801,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   const toque = { arfagem: 0, rolagem: 0, atirando: false, tras: false, acelerar: false, frear: false };
   function posicionarNoInicio() {
     // no mata-mata, na vaga do jogador na base da equipe 1
-    const i = estado !== 'inicio' && modo === 'missoes' ? MISSOES[missaoEscolhida - 1].inicio() : modo === 'equipe' && estado !== 'inicio' ? (() => { const l = lugarDeNascer(0, 0); return { x: l.pos.x, y: l.pos.y, z: l.pos.z, rumo: l.rumo }; })() : inicioCenario();
+    const i = estado !== 'inicio' && modo === 'missoes' ? MISSOES[missaoEscolhida - 1].inicio() : modo === 'equipe' && estado !== 'inicio' ? (() => { const l = rede ? lugarNaRede(fichaJogador) : lugarDeNascer(0, 0); return { x: l.pos.x, y: l.pos.y, z: l.pos.z, rumo: l.rumo }; })() : inicioCenario();
     aviao.pos.set(i.x, i.y, i.z);
     aviao.quat.setFromAxisAngle(EIXO_Y, -THREE.MathUtils.degToRad(i.rumo));
     aviao.vel = estado === 'inicio' ? INICIO.vel : VEL_PADRAO;
@@ -7066,6 +7215,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   function sairDoVoo(tela) {
     if (estado !== 'pausado' && estado !== 'fim') return;
     estado = 'inicio';
+    if (online.sala && tela !== 'sala') { sairDaSala(); tela = 'online'; }      // (online, "Sair" deixa a sala)
+    rede = null;
     limparCombate();
     elPausa.hidden = true;
     $('fim').hidden = true;
@@ -7073,7 +7224,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     mostrarTela(tela);
     posicionarNoInicio();
   }
-  function trocarCaca() { sairDoVoo('inicio'); }
+  function trocarCaca() { sairDoVoo(online.sala ? 'sala' : 'inicio'); }
   function pausar() {
     if (estado !== 'voando') return;
     estado = 'pausado';
@@ -7086,8 +7237,13 @@ a.secundario { display: inline-block; text-decoration: none; }
     elPausa.classList.toggle('equipes', modo === 'equipe');
     $('pausa-recomecar').hidden = !nasMissoes;
     $('trocar').textContent = nasMissoes ? 'Trocar caça ou missão' : 'Trocar caça ou cenário';
+    // online o jogo não para: o seu caça sai do ar até você voltar
+    $('trocar').hidden = !!rede;
+    $('pausa-menu').textContent = rede ? 'Sair da partida' : 'Menu principal';
+    $('pausa-sub').textContent = rede ? 'A partida continua. Seu caça volta quando você voltar.' : 'O avião espera você voltar.';
+    if (rede) pausarNaRede();
     if (nasMissoes) pp.innerHTML = '<p class="nota"><b>' + missao.D.nome + '.</b> ' + missao.D.ordem + '. ' + missao.D.dica + '</p>';
-    if (modo === 'equipe') pp.innerHTML = '<p class="nota">Faltam ' + relogio(jogo.tempo) + '.</p>' + tabelaPlacar(-1);
+    if (modo === 'equipe') pp.innerHTML = '<p class="nota">Faltam ' + relogio(jogo.tempo) + '.' + (rede && rede.gente ? ' A partida continua sem você.' : '') + '</p>' + tabelaPlacar(-1);
     elPausa.hidden = false;
     focarPrimeiro(elPausa);
   }
@@ -7096,6 +7252,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     estado = 'voando';
     elPausa.hidden = true;
     if (telaAtual === 'config') mostrarTela(null);
+    if (rede) voltarDaPausa();
   }
   // Bateu no chão, numa árvore, num prédio ou caiu no mar: o caça explode.
   function baterAviao() {
@@ -7110,6 +7267,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   // R (ou "Tentar de novo"): no voo livre volta ao início; nos combates começa tudo de novo
   function recomecar() {
     if (estado === 'inicio') return;
+    if (online.sala) { if (estado === 'fim') pedirPartida(); return; }
     $('fim').hidden = true;
     elPausa.hidden = true;
     estado = 'voando';
@@ -7139,7 +7297,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   // ---------- capa e menus ----------
   // Capa (a arte do jogo; o primeiro toque ou tecla libera o som) → menu principal → Jogar (modo, caça, cenário e céu),
   // Configurações, Como jogar e Créditos. Atrás da tela Jogar o caça voa sozinho e a câmera passeia em volta dele.
-  const TELAS = ['menu', 'inicio', 'config', 'comojogar', 'creditos'];
+  const TELAS = ['menu', 'inicio', 'online', 'sala', 'config', 'comojogar', 'creditos'];
   let telaAtual = null;                    // capa | uma das TELAS | null (voando)
   let telaVolta = 'menu';                  // para onde a tela de Configurações volta: o menu ou a pausa
   let deslocMenu = 0;                      // nos menus o caça fica deslocado para a direita do centro (px)
@@ -7149,7 +7307,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   function mostrarTela(id) {
     for (const t of TELAS) $(t).hidden = t !== id;
     telaAtual = id;
-    $('fundo-menu').hidden = !(estado === 'inicio' && id && id !== 'inicio');   // na tela Jogar aparecem o caça e o cenário escolhidos
+    $('fundo-menu').hidden = !(estado === 'inicio' && id && id !== 'inicio' && id !== 'sala');   // na tela Jogar (e na da sala) aparecem o caça e o cenário escolhidos
+    if (id === 'online') abrirOnline();
     if (id === 'config') sincronizarConfig();
     if (id === 'menu') mostrarRecorde();
     medirMenu();
@@ -7194,6 +7353,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     // depois de trocar os gráficos o jogo recarrega e volta direto para as Configurações
     let destino = 'menu';
     try { if (sessionStorage.getItem('voo-abrir') === 'config') { destino = 'config'; sessionStorage.removeItem('voo-abrir'); } } catch (e) { /* sem armazenamento */ }
+    if (online.convite) destino = 'online';                       // veio por um convite de sala
     mostrarTela(destino);
   }
   $('capa').addEventListener('click', entrarNoMenu);
@@ -7243,6 +7403,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   }
   function voltarTela() {
     if (telaAtual === 'config' && telaVolta === 'pausa') { mostrarTela(null); elPausa.hidden = false; focarPrimeiro(elPausa); return; }
+    if (telaAtual === 'sala') { sairDaSala(); mostrarTela('online'); return; }
+    if (telaAtual === 'online' && online.ligando) { online.ligando = false; desligar(); }
     mostrarTela('menu');
   }
   document.addEventListener('click', (e) => {
@@ -7759,8 +7921,8 @@ a.secundario { display: inline-block; text-decoration: none; }
   const novasArmas = () => ({ guiados: V.missilQtd, foguetes: V.fogueteQtd, flares: V.flaresQtd, maxGuiados: V.missilQtd, maxFoguetes: V.fogueteQtd, maxFlares: V.flaresQtd, recargaGuiado: 0, recargaFoguete: 0, esperaFlare: 0, cadencia: 0, lado: 1 });
   const armas = novasArmas();
   // troca os valores com o jogo aberto: ao decolar, ao recomeçar e ao passar de nível. Se o máximo de uma arma sobe, a diferença já entra
-  function trocarValores(jogoDe, nivel) {
-    usarValores(jogoDe, nivel);
+  function trocarValores(jogoDe, nivel, mudancas) {
+    usarValores(jogoDe, nivel, mudancas);
     medirCirculo();
     for (const [qtd, max, novo] of [['guiados', 'maxGuiados', V.missilQtd], ['foguetes', 'maxFoguetes', V.fogueteQtd], ['flares', 'maxFlares', V.flaresQtd]]) {
       armas[qtd] = Math.min(novo, armas[qtd] + Math.max(0, novo - armas[max]));
@@ -7798,6 +7960,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   const elPlacarEq = $('placar-equipes');
   const elEq1 = $('eq1-pontos');
   const elEq2 = $('eq2-pontos');
+  const elEq1Nome = $('eq1-nome'), elEq2Nome = $('eq2-nome');
   const elRelogio = $('relogio'), elEqBarra = $('eq-barra');
   const elFeed = $('feed');
   const elOlhandoTras = $('olhando-tras');
@@ -8030,7 +8193,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   }
   // um companheiro vivo, sorteado (menos "fora", se der)
   function companheiro(fora) {
-    const vivos = fichas.filter((f) => !f.jogador && f.time === aviao.time && f.caca && f.caca.vivo && f !== fora);
+    const vivos = fichas.filter((f) => !f.jogador && !f.pessoa && f.time === aviao.time && f.caca && f.caca.vivo && f !== fora);
     return vivos.length ? vivos[Math.floor(Math.random() * vivos.length)] : null;
   }
   function limparRadio() {
@@ -8262,6 +8425,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     t.vel.z += (Math.random() - 0.5) * espalhar;
     t.vida = V.tiroVoo;
     t.dono = dono;
+    dono.atirou = performance.now();                 // (online, os outros veem que ele está atirando)
     t.dir.copy(t.vel).normalize();
     t.boca = tmpA.subVectors(pos, dono.pos).dot(t.dir);     // quantos metros à frente de quem atira fica a boca
     mTmp.lookAt(tmpA.set(0, 0, 0), t.vel, EIXO_Y);
@@ -9371,17 +9535,19 @@ a.secundario { display: inline-block; text-decoration: none; }
     a.esperaFlare = FLARE.espera;
     const s = { dono, restantes: FLARES_POR_SALVA, tempo: 0, lado: 1, flares: [] };
     salvas.push(s);
+    if (rede && !dono.remoto) avisar(['f', dono.num]);
     if (dono.pos.distanceTo(aviao.pos) < 2500 && !somDe('flare', jogador ? 1.6 : 1.1, dono.pos, 2500)) ruido(0.25, 900, 0.8, 0.35);
     // cada míssil que persegue o dono olha para os flares. Em curva fechada: o jogador com o manche mais que meio puxado; o
     // computador, fugindo
     const chance = (jogador ? Math.abs(ctrl.arfagem) > 0.5 : dono.fuga > 0) ? FLARE.chanceCurva : FLARE.chanceReto;
     let enganados = 0, falhou = false, cedo = false;
     for (const m of misseis) {
-      if (m.alvo !== dono || !m.rastreando) continue;
+      if (m.alvo !== dono || !m.rastreando || dono.remoto) continue;      // (online, quem diz se enganou é o aparelho do dono)
       if (m.pos.distanceTo(dono.pos) > FLARE.alcance) { cedo = true; continue; }
       if (Math.random() < chance) {
         m.rastreando = false;
         m.salvaIsca = s;
+        if (rede) avisar(['p', m.num, dono.num]);
         enganados++;
       } else falhou = true;
     }
@@ -9500,6 +9666,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     m.malha.quaternion.copy(m.quat);
     scene.add(m.malha);
     misseis.push(m);
+    if (rede) avisarMissil(m);
     const d = ini.pos.distanceTo(aviao.pos);
     if (d < 3000 && !tocar('missil', 0.55 * clamp(1.3 - d / 3000, 0.2, 1), { pan: panDe(ini.pos), taxa: 0.95 })) somMissil();
   }
@@ -9536,6 +9703,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     m.malha.quaternion.copy(m.quat);
     scene.add(m.malha);
     misseis.push(m);
+    if (rede) avisarMissil(m);
     somMissil();
   }
   // rastro do motor do míssil: brilho no bocal e fumaça branca que fica no ar
@@ -9558,7 +9726,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     m.quat.rotateTowards(qAlvo, giro * dt);
   }
   // chance de um caça do computador soltar flares contra um míssil que chega perto (os mais hábeis soltam mais)
-  const chanceFlare = (p) => (p.dif ? p.dif.flares : 0);
+  const chanceFlare = (p) => (p.dif && !p.remoto ? p.dif.flares : 0);
   // ronco do motor de um míssil que passa perto do jogador: mais alto e mais agudo chegando perto
   function somMissilPerto(m) {
     const d = m.pos.distanceTo(aviao.pos);
@@ -9578,6 +9746,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       const meu = m.dono === aviao;
       m.vel = m.guiado ? Math.min(m.vel + ACEL_MISSIL * dt, VEL_MISSIL) : Math.min(m.vel + ACEL_FOGUETE * dt, VEL_FOGUETE);
       tmpB.set(0, 0, -1).applyQuaternion(m.quat);
+      const travava = m.rastreando;
       if (m.rastreando) {
         const a = m.alvo;
         if (!a || !emJogo(a)) m.rastreando = false;
@@ -9597,7 +9766,7 @@ a.secundario { display: inline-block; text-decoration: none; }
           apontarMissil(m, tmpA, GIRO_MISSIL, dt);
           // perde a trava quando o alvo sai da frente dele (curva fechada) e segue reto
           tmpC.subVectors(a.pos, m.pos).normalize();
-          if (tmpB.dot(tmpC) < 0.25) {
+          if (tmpB.dot(tmpC) < 0.25 && !a.remoto) {      // (online, quem diz que o alvo escapou é o aparelho dele)
             m.rastreando = false;
             if (a === aviao && estado === 'voando') mensagem('Míssil despistado!|Boa manobra', 2, 'bom', 'casco');
             else if (meu) mensagem('Míssil perdido|O inimigo escapou dele', 2, 'aviso', 'missil');
@@ -9608,6 +9777,7 @@ a.secundario { display: inline-block; text-decoration: none; }
         const f = flareAtivo(m.salvaIsca);
         if (f) apontarMissil(m, f.pos, GIRO_MISSIL, dt); else if (!m.salvaIsca.restantes) m.salvaIsca = null;
       }
+      if (rede && travava && !m.rastreando && !m.salvaIsca && m.alvo && !m.alvo.remoto && emJogo(m.alvo)) avisar(['p', m.num, 0]);
       tmpB.set(0, 0, -1).applyQuaternion(m.quat);
       m.ant.copy(m.pos);
       m.pos.addScaledVector(tmpB, m.vel * dt);
@@ -9619,19 +9789,22 @@ a.secundario { display: inline-block; text-decoration: none; }
       if (!meu) somMissilPerto(m);
       // acerta qualquer caça da outra equipe que estiver no caminho
       let acertou = null;
-      if (m.time !== aviao.time && emJogo(aviao) && distSegmento(m.ant, m.pos, aviao.pos) < aviao.raio + (m.guiado ? 10 : 5)) acertou = aviao;
+      if (rede && (m.rastreando || !m.dono || m.dono.remoto)) acertou = acertoNaRede(m);
+      else if (m.time !== aviao.time && emJogo(aviao) && !(rede && m.guiado && m.alvo === aviao) && distSegmento(m.ant, m.pos, aviao.pos) < aviao.raio + (m.guiado ? 10 : 5)) acertou = aviao;
       else {
         for (const ini of inimigos) {
-          if (ini.vivo && ini.time !== m.time && distSegmento(m.ant, m.pos, ini.pos) < ini.raio + (m.guiado ? 10 : 5)) { acertou = ini; break; }
+          if (ini.vivo && ini.time !== m.time && !(rede && m.guiado && m.alvo === ini) && distSegmento(m.ant, m.pos, ini.pos) < ini.raio + (m.guiado ? 10 : 5)) { acertou = ini; break; }
         }
         if (!acertou && m.time === aviao.time && unidades.length) acertou = tocouUnidade(m.ant, m.pos, m.guiado ? 9 : 5);
       }
       // enganado: estoura no flare
       const isca = m.salvaIsca && flareAtivo(m.salvaIsca);
       const noFlare = !acertou && isca && isca.pos.distanceTo(m.pos) < 12;
+      if (rede && acertou) avisar(['x', m.num, acertou.num]);
       if (acertou) ferir(acertou, m.guiado ? DANO_GUIADO : DANO_FOGUETE, m.dono, m.guiado ? 'guiado' : 'foguete');
       if (acertou || noFlare || m.vida <= 0 || m.pos.y < (m.dono && m.dono.unidade ? superficieFixa : superficie)(m.pos.x, m.pos.z)) {
         explodir(m.pos, acertou === aviao ? 1 : acertou ? 0.8 : 0.6, false, meu && acertou ? 9000 : 0);
+        if (rede && !acertou && m.rastreando && m.alvo && !m.alvo.remoto) avisar(['x', m.num, 0]);      // estourou num morro, atrás de mim
         if (meu && unidades.length && m.vida > 0) estouroNosAlvos(m, acertou);
         soltarFita(m.fita);
         scene.remove(m.malha);
@@ -9665,7 +9838,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   function criarCaca(ficha, dif, onde) {
     const ids = Object.keys(cacaCache);
     if (!ids.length) return null;
-    const id = ids[Math.floor(Math.random() * ids.length)];
+    const id = cacaCache[ficha.modelo] ? ficha.modelo : ids[Math.floor(Math.random() * ids.length)];      // (online, o que a pessoa escolheu)
     const base = cacaCache[id];
     const grupo = new THREE.Group();
     const detalhe = base.modelo.clone(), longe = base.longe.clone();
@@ -9676,6 +9849,8 @@ a.secundario { display: inline-block; text-decoration: none; }
     scene.add(grupo);
     const ini = {
       id, grupo, config: base.config, ficha, time: ficha.time, nome: ficha.nome, dif,
+      // online: o número dele na sala, se é de uma pessoa e se quem o move é outro aparelho
+      num: ficha.id || 0, pessoa: !!ficha.pessoa, remoto: !!rede && (!!ficha.pessoa || !souMestre()),
       vivo: true, caindo: 0, vida: 100, danos: new Map(), ultimoAtacante: null, tempoAtaque: 99, invulneravel: 0,
       pos: new THREE.Vector3(), quat: new THREE.Quaternion(), vel: VEL_PADRAO, gasolina: 100, semGasolina: false, armas: novasArmas(),
       alvo: null, tempoAlvo: 0, ronda: Math.random() * 6.283, tempoTiro: 1.5 + Math.random() * 2.5, rajada: 0,
@@ -9705,7 +9880,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     ini.grupo.position.copy(ini.pos);
     ini.grupo.quaternion.copy(ini.quat);
     inimigos.push(ini);
-    ficha.caca = ini;
+    ficha.caca = ficha.ultimo = ini;
     return ini;
   }
   function removerInimigo(ini) {
@@ -9743,7 +9918,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     let atacando = 0;
     for (const o of inimigos) if (o !== ini && o.vivo && o.alvo === aviao) atacando++;
     if (atacando < V.atacantes) ver(aviao);
-    for (const o of inimigos) if (o.vivo) ver(o);
+    for (const o of inimigos) if (o.vivo && !(o.pessoa && cercado(o, ini))) ver(o);
     return melhor;
   }
   // alguém colado atrás dele, apontando para ele, ou um míssil vindo?
@@ -9837,6 +10012,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       return;
     }
     if (ini.escoltado) { voarEscoltado(ini, dt); return; }
+    if (ini.remoto) { voarRemoto(ini, dt); return; }
     ini.tempoAtaque += dt;
     if (ini.invulneravel > 0) ini.invulneravel -= dt;
     recargaDasArmas(ini.armas, dt);
@@ -10038,7 +10214,9 @@ a.secundario { display: inline-block; text-decoration: none; }
   function ferir(alvo, quanto, atacante, arma) {
     if (!emJogo(alvo) || quanto <= 0 || alvo.invulneravel > 0) return;
     if (atacante && atacante.time === alvo.time) return;         // sem fogo amigo
-    if (alvo === aviao && atacante) quanto *= V.danoRecebido / 100;           // os inimigos tiram menos de você do que você deles
+    if (rede && !rede.aplica && foiNaRede(alvo, quanto, atacante, arma)) return;      // online: a vida de cada caça é do aparelho dele
+    // os caças do computador tiram menos de você do que você deles (online, entre pessoas é igual; e a batida no chão é sempre inteira)
+    if (alvo === aviao && atacante && !atacante.pessoa && arma !== 'chao' && arma !== 'agua') quanto *= V.danoRecebido / 100;
     if (alvo.resiste && (alvo.unidade || arma === 'tiro' || arma === 'guiado' || arma === 'foguete')) quanto /= alvo.resiste;      // o ás aguenta mais; os alvos, cada um o seu tanto
     if (atacante === aviao && arma === 'tiro') { numeros.acertos++; quanto *= V.forcaTiro / 100; }      // o seu tiro pode ser mais fraco que o deles (no mata-mata é)
     const tirou = Math.min(quanto, alvo.vida);
@@ -10047,6 +10225,7 @@ a.secundario { display: inline-block; text-decoration: none; }
       const f = atacante.ficha;
       alvo.danos.set(f, (alvo.danos.get(f) || 0) + tirou);
       if (!jogo.acabou) f.pontos += tirou;                     // 1% de vida = 1 ponto
+      if (rede && tirou > 0) { avisar(['l', alvo.num, atacante.num, tirou]); rede.equipes[f.time ? 1 : 0] += tirou; }
       alvo.ultimoAtacante = atacante;
       alvo.tempoAtaque = 0;
       if (arma === 'tiro') alvo.sobFogo = 0.6;                 // s: por esse tempo, um caça do computador pode reagir ao tiro
@@ -10179,16 +10358,19 @@ a.secundario { display: inline-block; text-decoration: none; }
     void p.offsetWidth;
     p.hidden = false;
   }
-  function abater(alvo, atacante, arma) {
+  // vindo (online): a queda chegou pela rede, e diz se foi um derrubado sozinho
+  function abater(alvo, atacante, arma, vindo) {
     if (alvo.unidade) { destruirUnidade(alvo, atacante, arma); return; }
     if (modo === 'missoes' && alvo !== aviao && alvo.time !== aviao.time) cacaDaMissaoCaiu();
     // derrubou sozinho: ninguém mais tirou vida desse caça nesta vida dele
     const quem = [...alvo.danos.keys()];
-    const sozinho = atacante && quem.length === 1 && quem[0] === atacante.ficha ? BONUS_SOZINHO : 0;
+    const sozinho = (vindo === undefined ? atacante && quem.length === 1 && quem[0] === atacante.ficha : vindo) ? BONUS_SOZINHO : 0;
     const bonus = sozinho + (alvo.as && atacante === aviao ? V.asPontos : 0);
     if (!jogo.acabou) {
       if (atacante) { atacante.ficha.pontos += bonus; atacante.ficha.abates++; }
       alvo.ficha.mortes++;
+      if (rede && atacante) rede.equipes[atacante.ficha.time ? 1 : 0] += bonus;
+      if (rede && vindo === undefined) avisar(['c', alvo.num, atacante ? atacante.num : 0, arma, sozinho ? 1 : 0]);
     }
     noticia(alvo, atacante, arma, sozinho);
     if (atacante === aviao && alvo !== aviao) somarAbate(alvo, arma);
@@ -10223,7 +10405,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     }
     if (alvo.escoltado) { perderMissao('O avião de carga caiu.'); return; }
     if (nosso(alvo)) {
-      radio(alvo.ficha, 'caiu', 1);
+      if (!alvo.pessoa) radio(alvo.ficha, 'caiu', 1);
       const c = companheiro(alvo.ficha);
       if (c && Math.random() < 0.3) radio(c, 'perda', 0, 2.2);
       return;
@@ -10231,7 +10413,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     if (atacante === aviao) {
       const c = modo === 'equipe' && Math.random() < 0.55 ? companheiro() : null;
       if (c) radio(c, 'elogio', 1, 0.5); else radio('comando', 'confirmado', 1, 0.6);
-    } else if (nosso(atacante) && atacante.ficha) radio(atacante.ficha, 'abati', 0, 0.3);
+    } else if (nosso(atacante) && atacante.ficha && !atacante.pessoa) radio(atacante.ficha, 'abati', 0, 0.3);
   }
   // Um caça bateu no chão, num prédio ou no mar. O que faltava da vida dele conta para quem o atacou por último (até
   // 15 s antes) ou, se ninguém, para quem ele perseguia: fugir rente aos obstáculos derruba o perseguidor.
@@ -10257,9 +10439,11 @@ a.secundario { display: inline-block; text-decoration: none; }
   function noticia(alvo, quem, arma, bonus) {
     if (window.__quedas) window.__quedas.push([alvo === aviao ? 'eu' : 'ia', arma, Math.round(alvo.pos.y)]);      // (só nos testes)
     if (quem === aviao && alvo !== aviao) mostrarAbate(alvo, bonus);
-    if (modo !== 'equipe' || !config.avisos) return;
-    feed.unshift({ quem: quem && quem.ficha, alvo: alvo.ficha, arma, time: quem ? quem.time : 1 - alvo.time, ate: performance.now() + 7000 });
-    if (feed.length > 5) feed.length = 5;
+    // online, as quedas com gente no meio aparecem também na tela limpa: duas linhas, por menos tempo
+    const gente = !!rede && !config.avisos && (alvo === aviao || alvo.pessoa || (!!quem && (quem === aviao || quem.pessoa)));
+    if (modo !== 'equipe' || !(config.avisos || gente)) return;
+    feed.unshift({ quem: quem && quem.ficha, alvo: alvo.ficha, arma, time: quem ? quem.time : 1 - alvo.time, ate: performance.now() + (gente ? 4500 : 7000) });
+    if (feed.length > (gente ? 2 : 5)) feed.length = gente ? 2 : 5;
     desenharFeed();
   }
   function desenharFeed() {
@@ -10593,7 +10777,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     return { pos: new THREE.Vector3(x, Math.max(b.y + (vaga % 3) * 25, superficie(x, z) + 200), z), rumo: b.rumo || 0 };
   }
   function nascer(f) {
-    if (criarCaca(f, jogo.dif, lugarDeNascer(f.time, f.vaga))) f.volta = 0;
+    if (criarCaca(f, jogo.dif, rede ? lugarNaRede(f) : lugarDeNascer(f.time, f.vaga))) f.volta = 0;
     else f.volta = 1;                            // nenhum modelo carregou ainda: tenta de novo daqui a pouco
   }
   // o jogador volta para a base da equipe depois de cair (mata-mata)
@@ -10606,20 +10790,22 @@ a.secundario { display: inline-block; text-decoration: none; }
     recarregarArmas();
     estado = 'voando';
     mensagem('De volta ao combate|Armas cheias' + (V.renascerProtecao >= 1 ? ' e ' + Math.floor(V.renascerProtecao) + ' s sem levar dano' : ''), 2.4, 'bom', 'caca');
-    radio('comando', 'liderVolta', 1, 0.6);
+    if (!rede || rede.modo === 'juntos') radio('comando', 'liderVolta', 1, 0.6);
   }
   const porPontos = (a, b) => b.pontos - a.pontos || b.abates - a.abates || a.mortes - b.mortes;
   function pontosEquipes() {
+    if (rede) return pontosNaRede();
     let a = 0, b = 0;
     for (const f of fichas) { if (f.time === 0) a += f.pontos; else b += f.pontos; }
     return [a, b];
   }
   // As duas equipes, cada uma do melhor para o pior. Os 3 primeiros da equipe que venceu ganham medalha.
   function tabelaPlacar(venceu) {
+    if (rede && rede.modo === 'todos') return tabelaTodos(false);
     let html = '';
     for (const t of venceu === 1 ? [1, 0] : [0, 1]) {
       const lista = fichas.filter((f) => f.time === t).sort(porPontos);
-      const total = lista.reduce((s, f) => s + f.pontos, 0);
+      const total = rede ? rede.equipes[t] : lista.reduce((s, f) => s + f.pontos, 0);
       html += '<table class="placar ' + (t === 0 ? 'eq1' : 'eq2') + '"><caption>Equipe ' + (t + 1) + (t === 0 ? ' (a sua)' : '') + ' · ' + fmtPontos(total) + ' pontos</caption>'
         + '<thead><tr><th>#</th><th>Piloto</th><th>Pontos</th><th>Derrubou</th><th>Caiu</th></tr></thead><tbody>';
       lista.forEach((f, i) => {
@@ -10669,14 +10855,15 @@ a.secundario { display: inline-block; text-decoration: none; }
 
     // mata-mata: relógio e volta dos caças do computador que caíram
     if (modo === 'equipe' && !jogo.acabou && (estado === 'voando' || estado === 'batido')) {
-      for (const f of fichas) if (!f.jogador && !f.caca) { f.volta -= dt; if (f.volta <= 0) { nascer(f); } }
-      jogo.tempo -= dt;
+      // (online, só o aparelho que move os caças do computador os traz de volta, e o relógio é o do servidor)
+      for (const f of fichas) if (!f.jogador && !f.caca) { f.volta -= dt; if (f.volta <= 0 && (!rede || (!f.pessoa && souMestre()))) { nascer(f); } }
+      jogo.tempo = rede ? tempoNaRede() : jogo.tempo - dt;
       if (jogo.tempo <= 60 && !jogo.avisouMinuto && jogo.tempo > 20) {
         jogo.avisouMinuto = true;
         const [nos, eles] = pontosEquipes();
         radio('comando', 'umMinuto', 2);
       }
-      if (jogo.tempo <= 0) { jogo.tempo = 0; fimDaPartida(); return; }
+      if (jogo.tempo <= 0 && !rede) { jogo.tempo = 0; fimDaPartida(); return; }
     }
     if (estado !== 'voando') return;
 
@@ -10844,7 +11031,7 @@ a.secundario { display: inline-block; text-decoration: none; }
   // A mira, as marcas dos caças, a seta, de onde vêm os tiros e os mísseis e o radar são desenhados pela placa de vídeo, por cima da
   // cena pronta, numa chamada só. Quando eram peças da página, cada uma mudava a cada quadro e o navegador refazia as contas e a pintura
   // delas: no celular isso levava quase metade do tempo do processador. Medidas em px da página, com y para baixo.
-  const hud = { n: 0, max: 230, medido: false, radar: { x: 0, y: 0, lado: 0 }, circulo: 100, disco: '', tempoDados: 0 };
+  const hud = { n: 0, max: 260, medido: false, radar: { x: 0, y: 0, lado: 0 }, circulo: 100, disco: '', tempoDados: 0 };
   const cenaHud = new THREE.Scene(), camHud = new THREE.Camera();
   // as letras, numa imagem só (44 px cada): vermelho = a letra, verde = a letra com o contorno escuro
   const LETRAS_HUD = '0123456789,%kmNLSO', CEL_LETRA = 64, COL_LETRA = 8, LIN_LETRA = 3, larguraLetra = {};
@@ -10876,6 +11063,37 @@ a.secundario { display: inline-block; text-decoration: none; }
   }
   pintarLetras();
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 44px "Teko"', '0123'), document.fonts.load('700 38px "B612"', 'NLSO')]).then(pintarLetras).catch(() => {});
+  // online: os nomes das pessoas da sala (até 16), um em cada linha, pintados do mesmo jeito das letras
+  const NOME_L = 320, NOME_A = 40, telaNomes = document.createElement('canvas'), texNomes = new THREE.CanvasTexture(telaNomes);
+  telaNomes.width = NOME_L;
+  telaNomes.height = NOME_A * 16;
+  texNomes.flipY = false;
+  texNomes.generateMipmaps = false;
+  texNomes.minFilter = THREE.LinearFilter;
+  let nomesPintados = '';
+  function pintarNomes() {
+    const lista = fichas.filter((f) => f.pessoa && !f.jogador), chave = lista.map((f) => f.id + f.nome).join('|');
+    if (chave === nomesPintados) return;
+    nomesPintados = chave;
+    const c = telaNomes.getContext('2d');
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = '#000';
+    c.fillRect(0, 0, telaNomes.width, telaNomes.height);
+    c.globalCompositeOperation = 'lighter';
+    c.textAlign = 'center';
+    c.lineJoin = 'round';
+    c.lineWidth = 7;
+    c.font = '600 34px ' + getComputedStyle(document.documentElement).getPropertyValue('--fonte-titulo');
+    for (const f of lista) {
+      const y = ((f.id - 1) % 16 + 0.5) * NOME_A + 12;
+      c.strokeStyle = c.fillStyle = '#0f0';
+      c.strokeText(f.nome, NOME_L / 2, y, NOME_L - 12);
+      c.fillText(f.nome, NOME_L / 2, y, NOME_L - 12);
+      c.fillStyle = '#f00';
+      c.fillText(f.nome, NOME_L / 2, y, NOME_L - 12);
+    }
+    texNomes.needsUpdate = true;
+  }
   const bufHud = new THREE.InstancedInterleavedBuffer(new Float32Array(hud.max * 16), 16, 1).setUsage(THREE.DynamicDrawUsage);
   const malhaHud = (() => {
     const base = new THREE.PlaneGeometry(1, 1), g = new THREE.InstancedBufferGeometry();
@@ -10884,7 +11102,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     ['hA', 'hB', 'hC', 'hD'].forEach((n, k) => g.setAttribute(n, new THREE.InterleavedBufferAttribute(bufHud, 4, k * 4)));
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
       transparent: true, depthTest: false, depthWrite: false,
-      uniforms: { janela: { value: new THREE.Vector2(1, 1) }, nitido: { value: 1 }, agora: { value: 0 }, letras: { value: texLetras }, fundo: { value: null } },
+      uniforms: { janela: { value: new THREE.Vector2(1, 1) }, nitido: { value: 1 }, agora: { value: 0 }, letras: { value: texLetras }, nomes: { value: texNomes }, fundo: { value: null } },
       vertexShader: `
         attribute vec4 hA;      // centro e meio tamanho (px)
         attribute vec4 hB;      // desenho, giro e dois números dele
@@ -10910,6 +11128,7 @@ a.secundario { display: inline-block; text-decoration: none; }
         uniform float nitido;      // pontos da tela por px
         uniform float agora;
         uniform sampler2D letras;
+        uniform sampler2D nomes;
         uniform sampler2D fundo;
         varying vec2 vP;
         varying vec2 vMeio;
@@ -10998,6 +11217,11 @@ a.secundario { display: inline-block; text-decoration: none; }
             // anel que se fecha a partir de cima: raio, meia grossura e quanto já fechou
             float u = fract(atan(p.x, -p.y) / VOLTA);
             d = max(abs(r - vD.x) - vD.y, (u - vD.z) * VOLTA * r);
+          } else if (t == 15) {
+            // o nome de uma pessoa: a linha dela na imagem dos nomes
+            vec4 k = texture2D(nomes, vec2(p.x / vMeio.x * 0.5 + 0.5, (vD.x + p.y / vMeio.y * 0.5 + 0.5) / 16.0));
+            gl_FragColor = sobre(vec4(cor.rgb, cor.a * k.r), vec4(0.0, 0.02, 0.035, k.g * 0.7 * cor.a));
+            return;
           } else {
             gl_FragColor = vec4(cor.rgb, cor.a * clamp((length(p / vMeio) * 0.7071 - 0.45) / 0.55, 0.0, 1.0));      // vermelho nas beiradas da tela
             return;
@@ -11009,7 +11233,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     cenaHud.add(m);
     return m;
   })();
-  const DH = { cantos: 0, travado: 1, vida: 2, flecha: 3, bola: 4, aro: 5, losango: 6, letra: 7, radar: 8, circulo: 9, cruz: 10, arco: 11, faixa: 12, anel: 13, beirada: 14 };
+  const DH = { cantos: 0, travado: 1, vida: 2, flecha: 3, bola: 4, aro: 5, losango: 6, letra: 7, radar: 8, circulo: 9, cruz: 10, arco: 11, faixa: 12, anel: 13, beirada: 14, nome: 15 };
   const tinta = (h) => [(h >> 16) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];
   const TINTAS = { hud: tinta(0xb6f7c1), azul: tinta(0x5cc0ff), ambar: tinta(0xffb547), verde: tinta(0x7cff8a), vermelho: tinta(0xff3b30), ciano: tinta(0x74e0ff), perigo: tinta(0xff5a46), amarelo: tinta(0xffd23f), claro: tinta(0xfff3c4), rosa: tinta(0xff8a80), gelo: tinta(0xdcecf7), branco: [1, 1, 1] };
   function risca(tipo, x, y, meiaL, meiaA, giro, cor, alfa, a, b, c, d, p, q) {
@@ -11111,6 +11335,8 @@ a.secundario { display: inline-block; text-decoration: none; }
       }
       const lugar = lugares[postas++];
       lugar[0] = s.x; lugar[1] = hx; lugar[2] = s.y; lugar[3] = hy;
+      // online: o nome de quem é gente
+      if (ini.pessoa && (d < 4000 || travado || travando)) risca(DH.nome, s.x, s.y - hy - (travado ? 20 : 12) - (ini.vida < 100 && !amigo && d < 3500 ? 6 : 0), 68, 8.5, 0, amigo ? TINTAS.verde : TINTAS.branco, 0.95, (ini.num - 1) % 16);
       if (amigo) {
         risca(DH.cantos, s.x, s.y, hx + 4, hy + 4, Math.PI / 4, TINTAS.verde, longe ? 0.55 : 0.8, hx, hy, -1, canto);
         if (ini.escoltado && ini.vida < 100) risca(DH.vida, s.x, s.y - hy - 8, 22, 5, 0, ini.vida <= 35 ? TINTAS.perigo : TINTAS.verde, 1, clamp(ini.vida / 100, 0, 1), 18, 2);
@@ -11193,6 +11419,10 @@ a.secundario { display: inline-block; text-decoration: none; }
       const [a, b] = pontosEquipes();
       escrever(elEq1, 'eq1', fmtPontos(a));
       escrever(elEq2, 'eq2', fmtPontos(b));
+      const cada = !!rede && rede.modo === 'todos';                // todos contra todos: você e o melhor dos outros
+      escrever(elEq1Nome, 'eq1Nome', cada ? 'Você' : 'Equipe 1');
+      escrever(elEq2Nome, 'eq2Nome', cada ? rede.rival : 'Equipe 2');
+      if (cache.cada !== cada) { cache.cada = cada; elPlacarEq.classList.toggle('todos', cada); }
       escrever(elRelogio, 'relogio', relogio(jogo.tempo));
       if (meus) {
         escrever(elMeusPontos, 'meusPontos', fmtPontos(fichaJogador.pontos));
@@ -13114,6 +13344,924 @@ a.secundario { display: inline-block; text-decoration: none; }
     return Promise.resolve(null);
   }
 
+  // ---------- jogar online: o voo ----------
+  // Cada aparelho cuida do próprio caça: conta onde ele está umas 10 vezes por segundo e decide a vida dele. Tiros e foguetes são de quem
+  // atira (acertou na tela dele, acertou); o míssil guiado é do aparelho do alvo, porque é ele quem pode escapar. Os caças do computador voam
+  // no aparelho de um dos jogadores, o "mestre", que o servidor escolhe. Nos outros aparelhos todos esses caças são "remotos": seguem o que
+  // chega pela rede. Quem soma os pontos é o servidor. O desenho dos pacotes é o mesmo de servidor/salas.js.
+  const TAM_ESTADO = 28, PACOTE_CHEIO = 3900;
+  const pacoteSai = new ArrayBuffer(4096), dvSai = new DataView(pacoteSai), bytesSai = new Uint8Array(pacoteSai);
+  const paraBytes = new TextEncoder(), paraTexto = new TextDecoder();
+  const souMestre = () => rede.mestre === rede.eu;
+  const porNum = (id) => (id === rede.eu ? aviao : (rede.porId.get(id) || {}).caca || null);
+  // quem fez alguma coisa: o caça dele ou, se já não está no ar, o último que ele teve
+  function quemFoi(id) {
+    if (!id) return null;
+    if (id === rede.eu) return aviao;
+    const f = rede.porId.get(id);
+    if (!f) return null;
+    return f.caca || f.ultimo || (f.ultimo = { num: id, ficha: f, time: f.time, pessoa: f.pessoa, remoto: true, vivo: false, pos: aviao.pos.clone(), quat: new THREE.Quaternion(), vel: 0, alvo: null });
+  }
+  const tempoNaRede = () => clamp((rede.fim - agoraServidor()) / 1000, 0, rede.duracao * 60);
+  const horaCurta = () => Math.round(agoraServidor()) % 65536;      // a hora do servidor (ms), só os 16 bits de baixo
+
+  // ----- o que este aparelho conta aos outros -----
+  // Acontecimentos: esperam o próximo pacote. Os danos iguais (rajada no mesmo alvo) vão somados.
+  function avisar(e) {
+    if (!rede || rede.acabou) return;
+    if ((e[0] === 'd' && e[4] === 'tiro') || e[0] === 'l') {
+      const q = rede.fila.find((x) => x[0] === e[0] && x[1] === e[1] && x[2] === e[2] && x[4] === e[4]);
+      if (q) { q[3] += e[3]; return; }
+    }
+    if (rede.fila.length < 300) rede.fila.push(e);
+  }
+  function avisarMissil(m) {
+    rede.num = (rede.num + 1) % 10000;
+    m.num = rede.eu * 10000 + rede.num;
+    if (m.dono === aviao && m.guiado) rede.lancados.add(m.num);
+    const r = (x, k) => Math.round(x * k) / k;
+    avisar(['m', m.num, m.dono.num, m.guiado ? 1 : 0, m.alvo ? m.alvo.num : 0, r(m.pos.x, 10), r(m.pos.y, 10), r(m.pos.z, 10), r(m.quat.x, 1e4), r(m.quat.y, 1e4), r(m.quat.z, 1e4), r(m.quat.w, 1e4), Math.round(m.vel)]);
+  }
+  function porEstado(k, p) {
+    const i = 4 + k * TAM_ESTADO, alvo = p === aviao ? alvoSeguido || naMira || candidato : p.alvo;
+    dvSai.setUint8(i, p.num);
+    dvSai.setUint8(i + 1, (performance.now() - (p.atirou || -1e4) < 220 ? 1 : 0) | (p.invulneravel > 0 ? 8 : 0));
+    dvSai.setUint8(i + 2, Math.ceil(clamp(p.vida, 0, 100) * 2));
+    dvSai.setUint8(i + 3, (alvo && alvo.num) || 0);
+    dvSai.setUint16(i + 4, 0);
+    dvSai.setFloat32(i + 6, p.pos.x, true);
+    dvSai.setFloat32(i + 10, p.pos.y, true);
+    dvSai.setFloat32(i + 14, p.pos.z, true);
+    dvSai.setInt16(i + 18, Math.round(p.quat.x * 32767), true);
+    dvSai.setInt16(i + 20, Math.round(p.quat.y * 32767), true);
+    dvSai.setInt16(i + 22, Math.round(p.quat.z * 32767), true);
+    dvSai.setInt16(i + 24, Math.round(p.quat.w * 32767), true);
+    dvSai.setUint16(i + 26, clamp(Math.round(p.vel * 20), 0, 65535), true);
+  }
+  // a cada quadro: manda o pacote quando chega a hora
+  function passoDaRede() {
+    if (rede.acabou || estado === 'pausado' || !ligado()) return;
+    const agora = performance.now(), noAr = emJogo(aviao), dirijo = souMestre();
+    // sem mais ninguém no ar não há para quem mandar: basta um sinal por segundo, com os pontos feitos
+    const ritmo = rede.gente && (noAr || dirijo || rede.fila.length) ? rede.ritmo : 1000, passou = agora - rede.ultimo;
+    if (passou < ritmo || online.ws.bufferedAmount > 16000) return;        // (internet entupida: espera sair o que já foi)
+    rede.ultimo = passou < ritmo * 1.6 ? rede.ultimo + ritmo : agora;      // mantém a média mesmo com poucos quadros por segundo
+    let n = 0;
+    if (noAr) porEstado(n++, aviao);
+    if (dirijo) for (const i of inimigos) if (i.vivo && !i.remoto && n < 24) porEstado(n++, i);
+    let tam = 4 + n * TAM_ESTADO;
+    bytesSai[0] = 1;
+    bytesSai[1] = n;
+    dvSai.setUint16(2, horaCurta(), true);
+    if (rede.fila.length) {
+      // (o que não couber vai no próximo)
+      let k = Math.min(60, rede.fila.length), t = null;
+      for (;;) {
+        t = paraBytes.encode(JSON.stringify(rede.fila.slice(0, k).map((e) => (e[0] === 'd' || e[0] === 'l' ? [e[0], e[1], e[2], Math.round(e[3] * 100) / 100, ...e.slice(4)] : e))));
+        if (tam + t.length <= PACOTE_CHEIO || k <= 1) break;
+        k = Math.ceil(k / 2);
+      }
+      rede.fila.splice(0, k);
+      if (tam + t.length <= 4096) { bytesSai.set(t, tam); tam += t.length; }
+    }
+    online.ws.send(bytesSai.slice(0, tam));
+    rede.mandados++;
+  }
+
+  // ----- o que chega dos outros -----
+  function chegouPacote(buf) {
+    if (!rede || rede.acabou || estado === 'pausado') return;
+    const d = new DataView(buf);
+    if (!d.byteLength || d.getUint8(0) !== 2) return;
+    for (let i = 1; i + 3 <= d.byteLength;) {
+      const de = d.getUint8(i), tam = d.getUint16(i + 1, true);
+      i += 3;
+      if (de !== rede.eu && i + tam <= d.byteLength) {
+        try { lerPacote(de, d, i, tam); } catch (e) { if (NESTE_PC) { online.erros.push(String(e && e.stack || e).slice(0, 400)); console.error(e); } }      // (um pacote estragado não derruba o jogo)
+      }
+      i += tam;
+    }
+  }
+  function lerPacote(de, d, i, tam) {
+    const n = d.getUint8(i);
+    // há quanto tempo (ms) foi mandado; a hora curta dá a volta a cada 65 s
+    let idade = (horaCurta() - d.getUint16(i + 1, true) + 131072) % 65536;
+    if (idade > 32768) idade = 0;
+    rede.idade += (idade - rede.idade) * 0.05;
+    idade = Math.min(idade, 1500);
+    let p = i + 3;
+    for (let k = 0; k < n; k++, p += TAM_ESTADO) {
+      const f = rede.porId.get(d.getUint8(p));
+      if (f && !f.jogador && !f.fora && (f.pessoa ? f.id === de : !souMestre())) chegouEstado(f, d, p, idade);
+    }
+    const resto = i + tam - p;
+    if (resto > 1) for (const e of JSON.parse(paraTexto.decode(new Uint8Array(d.buffer, p, resto)))) aconteceu(e, idade);
+  }
+  const redePos = new THREE.Vector3(), redePos2 = new THREE.Vector3(), redeQuat = new THREE.Quaternion(), redeQuat2 = new THREE.Quaternion(), redeGiro = new THREE.Quaternion(), redeFrente = new THREE.Vector3();
+  const novaRota = () => ({ t: 0, pos: new THREE.Vector3(), quat: new THREE.Quaternion(), vel: 0, acel: 0, giro: new THREE.Vector3(), erro: new THREE.Vector3() });
+  // o giro (rad/s em cada eixo do caça) durante um tempo
+  function girado(giro, t) {
+    const v = giro.length(), a = v * t / 2;
+    if (v < 1e-5) return redeGiro.identity();
+    const s = Math.sin(a) / v;
+    return redeGiro.set(giro.x * s, giro.y * s, giro.z * s, Math.cos(a));
+  }
+  // onde ele deve estar agora, se continuou o que fazia quando mandou a posição. Curva só por meio segundo; depois, reto
+  function prever(r, agora, pos, quat) {
+    const a = Math.max(0, (agora - r.t) / 1000), g = Math.min(a, 0.5);
+    redeFrente.set(0, 0, -1).applyQuaternion(quat.copy(r.quat).multiply(girado(r.giro, g / 2)));      // o rumo no meio do caminho
+    pos.copy(r.pos).addScaledVector(redeFrente, Math.max(0, r.vel + r.acel * g / 2) * g);
+    quat.copy(r.quat).multiply(girado(r.giro, g));
+    if (a > g) pos.addScaledVector(redeFrente.set(0, 0, -1).applyQuaternion(quat), r.vel * (a - g));
+  }
+  function chegouEstado(f, d, p, idade) {
+    const agora = performance.now(), t = agora - idade;
+    redePos.set(d.getFloat32(p + 6, true), d.getFloat32(p + 10, true), d.getFloat32(p + 14, true));
+    redeQuat.set(d.getInt16(p + 18, true), d.getInt16(p + 20, true), d.getInt16(p + 22, true), d.getInt16(p + 24, true)).normalize();
+    if (!(Math.abs(redePos.x) + Math.abs(redePos.y) + Math.abs(redePos.z) < 1e6)) return;
+    const vel = d.getUint16(p + 26, true) / 20;
+    let c = f.caca;
+    if (c && !c.vivo) { removerInimigo(c); c = null; }             // ele já voltou, e aqui o destroço ainda caía
+    if (!c) {
+      c = criarCaca(f, jogo.dif, { pos: redePos, rumo: 0 });
+      if (!c) return;                                              // nenhum modelo de caça carregou ainda
+      c.quat.copy(redeQuat);
+      c.vel = vel;
+    }
+    const r = c.rota || (c.rota = novaRota());
+    if (r.t) {
+      const dt = (t - r.t) / 1000;
+      if (dt <= 0.004) return;                                     // chegou junto com o de antes, ou mais velho
+      prever(r, agora, redePos2, redeQuat2);
+      r.erro.add(redePos2);                                        // onde ele aparece agora na tela
+      // quanto ele girou desde o de antes, por segundo
+      redeQuat2.copy(r.quat).conjugate().multiply(redeQuat);
+      if (redeQuat2.w < 0) redeQuat2.set(-redeQuat2.x, -redeQuat2.y, -redeQuat2.z, -redeQuat2.w);
+      const s = Math.sqrt(Math.max(0, 1 - redeQuat2.w * redeQuat2.w)), ang = 2 * Math.acos(Math.min(1, redeQuat2.w));
+      if (s < 1e-4 || dt > 0.7) r.giro.set(0, 0, 0); else r.giro.set(redeQuat2.x, redeQuat2.y, redeQuat2.z).multiplyScalar(Math.min(ang / dt, 5) / s);
+      r.acel = dt > 0.7 ? 0 : clamp((vel - r.vel) / dt, -250, 200);
+    }
+    const antes = r.t;
+    r.t = t;
+    r.pos.copy(redePos);
+    r.quat.copy(redeQuat);
+    r.vel = vel;
+    if (antes) {
+      // a diferença entre onde ele aparecia e onde devia estar some aos poucos (voarRemoto); grande demais, ele pula
+      prever(r, agora, redePos2, redeQuat2);
+      r.erro.sub(redePos2);
+      if (r.erro.lengthSq() > 160000) { r.erro.set(0, 0, 0); c.quat.copy(redeQuat2); }
+    }
+    c.sinais = d.getUint8(p + 1);
+    c.vida = Math.max(0.5, d.getUint8(p + 2) / 2);
+    c.alvo = porNum(d.getUint8(p + 3));
+    c.invulneravel = c.sinais & 8 ? 0.4 : 0;
+  }
+  function voarRemoto(ini, dt) {
+    const r = ini.rota, agora = performance.now();
+    ini.tempoAtaque += dt;
+    if (ini.invulneravel > 0) ini.invulneravel -= dt;
+    if (!r || !r.t) return;
+    if (agora - r.t > 6000) { sumir(ini); return; }                // parou de mandar
+    prever(r, agora, ini.pos, redeQuat);
+    ini.pos.add(r.erro.multiplyScalar(Math.exp(-7 * dt)));
+    ini.quat.slerp(redeQuat, 1 - Math.exp(-14 * dt));
+    ini.vel = r.vel;
+    iFrente.set(0, 0, -1).applyQuaternion(ini.quat);
+    somPassagem(ini, iFrente, dt);
+    // (o caça de uma pessoa já vem inclinado; o do computador inclina conforme a curva, só para a vista)
+    ini.inclinacao = aproximar(ini.inclinacao, ini.pessoa ? 0 : clamp(r.giro.y * 1.6, -1.25, 1.25), 3, dt);
+    qVis.setFromAxisAngle(EIXO_Z, ini.inclinacao);
+    ini.grupo.position.copy(ini.pos);
+    ini.grupo.quaternion.copy(ini.quat).multiply(qVis);
+    const perto = ini.pos.distanceToSquared(camera.position) < (LONGE_CACA * camera.zoom) ** 2;
+    if (ini.detalhe.visible !== perto) { ini.detalhe.visible = perto; ini.longe.visible = !perto; }
+    // os tiros dele, só para ver e ouvir: quem diz se acertaram é o aparelho dele
+    ini.tempoTiro = Math.max(0, ini.tempoTiro - dt);
+    if (ini.sinais & 1 && agora - r.t < 700 && ini.tempoTiro <= 0) {
+      ini.tempoTiro = CADENCIA;
+      const dj = ini.pos.distanceTo(aviao.pos);
+      if (dj < 3500 && tiros.reduce((n, t) => n + (t.vida > 0 ? 1 : 0), 0) < tiros.length - 60) {
+        // apontados para onde o alvo dele vai estar, como na tela dele
+        iTmp.copy(iFrente);
+        if (ini.alvo && emJogo(ini.alvo)) {
+          const q = ini.alvo, t = q.pos.distanceTo(ini.pos) / (ini.vel + VEL_TIRO);
+          iMira.set(0, 0, -1).applyQuaternion(q.quat).multiplyScalar(q.vel * t).add(q.pos).sub(ini.pos).normalize();
+          if (iFrente.dot(iMira) > 0.98) iTmp.copy(iMira);
+        }
+        atirar(iTmp2.copy(ini.pos).addScaledVector(iFrente, 9), iTmp, ini.vel, ini, ESPALHA_TIRO);
+        if (dj < 900) tocar('tiro', 0.3 * (1 - dj / 900), { taxa: 0.82 + Math.random() * 0.08, pan: panDe(ini.pos) });
+      }
+    }
+    // trombada: quem percebe tira a sua parte e avisa o outro
+    if (ini.time !== aviao.time && emJogo(aviao) && aviao.invulneravel <= 0 && ini.pos.distanceToSquared(aviao.pos) < (ini.raio + 7) ** 2 && agora > (ini.ficha.trombou || 0)) {
+      ini.ficha.trombou = agora + 2000;
+      avisar(['d', rede.eu, ini.num, ini.pessoa ? 60 : 100, 'trombada']);
+      rede.aplica = true;
+      ferir(aviao, 60, ini, 'trombada');
+      rede.aplica = false;
+    }
+  }
+  // tira um caça do ar sem explosão (a pessoa saiu, pausou ou perdeu a conexão)
+  function sumir(ini) {
+    ini.vivo = false;
+    removerInimigo(ini);
+  }
+  // já tem caças do computador demais atrás dessa pessoa?
+  function cercado(p, menos) {
+    let n = 0;
+    for (const o of inimigos) if (o !== menos && o.vivo && !o.pessoa && o.alvo === p) n++;
+    return n >= V.atacantes;
+  }
+
+  // ----- dano, mísseis e quedas entre aparelhos -----
+  // Devolve true quando este aparelho não deve tirar a vida do alvo: ou quem decide é outro, ou o aviso já foi mandado.
+  function foiNaRede(alvo, quanto, atacante, arma) {
+    if (rede.acabou) return true;
+    if (!alvo.remoto) return !!atacante && atacante.remoto && (arma === 'tiro' || arma === 'foguete');      // esses quem decide é quem atirou
+    if (atacante && !atacante.remoto) {
+      if (atacante === aviao && arma === 'tiro') { numeros.acertos++; quanto *= V.forcaTiro / 100; }
+      avisar(['d', atacante.num, alvo.num, quanto, arma]);
+      if (atacante === aviao) { marcarAcerto(false); mostrarDano(alvo, quanto); somAcerto(); }
+      if (alvo.pos.distanceToSquared(camera.position) < 9e6) explodir(alvo.pos, 0.35);
+    }
+    return true;
+  }
+  // Míssil guiado, ou míssil de outro aparelho: quem ele acertou aqui? O guiado só vale para o próprio alvo, e só no aparelho dele. Nos
+  // outros, ao encostar ele fica junto do alvo até a resposta chegar: estourou ('x') ou foi atrás dos flares ('p').
+  function acertoNaRede(m) {
+    const a = m.alvo;
+    if (!m.rastreando || !a || !emJogo(a) || distSegmento(m.ant, m.pos, a.pos) >= a.raio + 10) return null;
+    if (!a.remoto) return a;
+    const agora = performance.now();
+    if (!m.preso) { m.preso = agora + 700; m.malha.visible = false; }
+    if (agora > m.preso) m.vida = 0; else m.pos.copy(a.pos);
+    return null;
+  }
+  function estourarMissil(m, alvo) {
+    explodir(alvo ? alvo.pos : m.pos, alvo ? 0.8 : 0.6, false, m.dono === aviao && alvo ? 9000 : 0);
+    soltarFita(m.fita);
+    scene.remove(m.malha);
+    pararSom(m.som, 0.3);
+    misseis.splice(misseis.indexOf(m), 1);
+  }
+  function missilNaRede(e, idade) {
+    const [, num, de, guiado, em, x, y, z, qx, qy, qz, qw, vel] = e, dono = quemFoi(de);
+    if (!dono || !dono.remoto || misseis.length > 60 || misseis.some((q) => q.num === num)) return;
+    const m = criarMissil(!!guiado, dono.time);
+    m.num = num;
+    m.dono = dono;
+    m.vida = (guiado ? VIDA_GUIADO : VIDA_FOGUETE) - idade / 1000;
+    m.alvo = guiado ? porNum(em) : null;
+    m.rastreando = !!m.alvo;
+    m.quat.set(qx, qy, qz, qw).normalize();
+    // o que ele já andou desde que saiu, acelerando
+    const v0 = clamp(vel, 0, 3000), acel = guiado ? ACEL_MISSIL : ACEL_FOGUETE, teto = Math.max(v0, guiado ? VEL_MISSIL : VEL_FOGUETE), t = idade / 1000, ta = Math.min(t, (teto - v0) / acel);
+    m.vel = v0 + acel * ta;
+    m.pos.set(x, y, z).addScaledVector(redeFrente.set(0, 0, -1).applyQuaternion(m.quat), v0 * ta + acel * ta * ta / 2 + teto * (t - ta));
+    m.ant.copy(m.pos);
+    m.malha.position.copy(m.pos);
+    m.malha.quaternion.copy(m.quat);
+    scene.add(m.malha);
+    misseis.push(m);
+    const d = dono.pos.distanceTo(aviao.pos);
+    if (d < 3000 && !tocar('missil', 0.55 * clamp(1.3 - d / 3000, 0.2, 1), { pan: panDe(dono.pos), taxa: 0.95 })) somMissil();
+  }
+  function aconteceu(e, idade) {
+    const [t, a, b, c, d] = e;
+    if (t === 'd') {
+      // acertaram um caça meu
+      const alvo = porNum(b), quem = quemFoi(a);
+      if (!alvo || alvo.remoto || !quem || !emJogo(alvo)) return;
+      if (d === 'trombada') {
+        if (alvo === aviao) { if (performance.now() < (quem.ficha.trombou || 0)) return; quem.ficha.trombou = performance.now() + 2000; }
+        else alvo.invulneravel = 0;
+      }
+      rede.aplica = true;
+      ferir(alvo, c, quem, d);
+      rede.aplica = false;
+    } else if (t === 'l') {
+      // alguém perdeu vida: os pontos de quem acertou (o placar do servidor confirma daqui a pouco)
+      const f = rede.porId.get(b), alvo = porNum(a);
+      if (f) { f.pontos += c; rede.equipes[f.time ? 1 : 0] += c; }
+      if (b !== rede.eu && alvo && alvo.vivo && alvo !== aviao && alvo.pos.distanceToSquared(camera.position) < 4e6) explodir(alvo.pos, 0.35);
+    } else if (t === 'c') {
+      const alvo = porNum(a), quem = quemFoi(b);
+      if (alvo && alvo.remoto && alvo.vivo) { rede.aplica = true; abater(alvo, quem, c, !!d); rede.aplica = false; }
+      else {
+        // aqui ele nem estava no ar: só a conta
+        const f = rede.porId.get(a), q = rede.porId.get(b), bonus = d ? BONUS_SOZINHO : 0;
+        if (f && f !== fichaJogador) f.mortes++;
+        if (q) { q.abates++; q.pontos += bonus; rede.equipes[q.time ? 1 : 0] += bonus; }
+      }
+    } else if (t === 'm') missilNaRede(e, idade);
+    else if (t === 'x') {
+      // o míssil estourou no alvo (ou, com 0, num morro)
+      const m = misseis.find((q) => q.num === a), alvo = b ? porNum(b) : null;
+      if (m) estourarMissil(m, alvo);
+      if (alvo && rede.lancados.has(a)) { marcarAcerto(false); somAcerto(); }
+      rede.lancados.delete(a);
+    } else if (t === 'p') {
+      const m = misseis.find((q) => q.num === a);
+      if (!m || !m.rastreando) return;
+      m.rastreando = false;
+      m.preso = 0;
+      m.malha.visible = true;
+      const dono = b ? porNum(b) : null;
+      if (dono) for (const s of salvas) if (s.dono === dono) m.salvaIsca = s;
+      if (m.dono === aviao) mensagem('Míssil perdido|' + (dono ? 'O inimigo soltou flares' : 'O inimigo escapou dele'), 2, 'aviso', 'missil');
+    } else if (t === 'f') {
+      const c2 = porNum(a);
+      if (c2 && c2.remoto && c2.vivo) { c2.armas.esperaFlare = 0; c2.armas.flares = 9; soltarFlares(c2); }
+    }
+  }
+
+  // ----- quem está na partida -----
+  function acertarPilotos(d) {
+    // (mestre 0: ninguém no ar. Quem movia os caças do computador continua com eles, para nada sumir durante uma pausa)
+    Object.assign(rede, { mestre: d.mestre || rede.mestre, fim: d.fim, ritmo: d.ritmo, equipes: d.equipes.slice(), gente: 0 });
+    const vistos = new Set();
+    for (const [id, nome, time, vaga, pessoa, caca, pontos, abates, mortes, fora] of d.pilotos) {
+      vistos.add(id);
+      let f = rede.porId.get(id);
+      if (!f) rede.porId.set(id, f = id === rede.eu ? fichaJogador : { id, jogador: false, caca: null, ultimo: null, volta: 0 });
+      Object.assign(f, { id, nome: limparNome(nome), time, vaga, pessoa: !!pessoa, modelo: caca, pontos, abates, mortes, fora: !!fora });
+      if (f.caca) f.caca.nome = f.nome;
+      if (f.fora && f !== fichaJogador && f.caca) sumir(f.caca);
+      if (f.pessoa && !f.fora && f !== fichaJogador) rede.gente++;
+    }
+    for (const [id, f] of rede.porId) if (!vistos.has(id) && f !== fichaJogador) { if (f.caca) sumir(f.caca); rede.porId.delete(id); }
+    fichas = [fichaJogador, ...[...rede.porId.values()].filter((f) => f !== fichaJogador)];
+    // os caças do computador mudaram de mãos: quem assume continua de onde eles estão
+    for (const i of inimigos) {
+      const outro = i.pessoa || !souMestre();
+      if (i.remoto === outro) continue;
+      i.remoto = outro;
+      if (outro) { const r = i.rota = novaRota(); r.t = performance.now(); r.pos.copy(i.pos); r.quat.copy(i.quat); r.vel = i.vel; }
+      else Object.assign(i, { alvo: null, alvoAnt: null, tempoAlvo: 0, seguindo: null, trava: 0, tempoMira: 0, fuga: 0, desvio: 0, evita: 0, rajada: 0, tempoTiro: 0.6 + Math.random(), gasolina: 100 });
+    }
+    if (rede.gente) rede.viuGente = true;
+    pintarNomes();
+  }
+  function placarNaRede(d) {
+    rede.fim = d.fim;
+    rede.equipes = d.equipes.slice();
+    for (const [id, pontos, abates, mortes] of d.p) { const f = rede.porId.get(id); if (f) Object.assign(f, { pontos, abates, mortes }); }
+  }
+  // De onde cada um sai. Juntos: a base da equipe. Todos contra todos: 16 pontos num círculo, todos virados para o meio; quem volta depois
+  // de cair sai do ponto mais longe dos outros.
+  function lugarNaRede(f) {
+    if (rede.modo !== 'todos') return lugarDeNascer(f.time ? 1 : 0, f.vaga);
+    const c = CENARIOS[cenario], a = c.inicio || INICIO, b = c.inicio2 || a, mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, raio = clamp(Math.hypot(a.x - b.x, a.z - b.z) / 2, 3000, 5000);
+    const ponto = (k) => { const t = k / 8 * Math.PI; return [mx + Math.sin(t) * raio, mz - Math.cos(t) * raio]; };
+    let k = f.vaga * 7 % 16;
+    if (f.mortes || agoraServidor() > rede.inicio + 6000) {
+      const outros = inimigos.filter((i) => i.vivo && i.ficha !== f);
+      if (f !== fichaJogador && emJogo(aviao)) outros.push(aviao);
+      let melhor = -1;
+      for (let q = 0; q < 16; q++) {
+        const [x, z] = ponto(q), perto = outros.reduce((m, o) => Math.min(m, Math.hypot(o.pos.x - x, o.pos.z - z)), 2e4) * (0.85 + Math.random() * 0.3);
+        if (perto > melhor) { melhor = perto; k = q; }
+      }
+    }
+    const [x, z] = ponto(k);
+    return { pos: new THREE.Vector3(x, Math.max((a.y + b.y) / 2 + (f.vaga % 4) * 30, superficie(x, z) + 260), z), rumo: THREE.MathUtils.radToDeg(Math.atan2(mx - x, z - mz)) };
+  }
+  // o placar de cima: juntos, as duas equipes; todos contra todos, você e o melhor dos outros
+  function pontosNaRede() {
+    if (rede.modo !== 'todos') return rede.equipes;
+    let melhor = null;
+    for (const f of fichas) if (f !== fichaJogador && (!melhor || f.pontos > melhor.pontos)) melhor = f;
+    rede.rival = melhor ? melhor.nome : '';
+    return [fichaJogador.pontos, melhor ? melhor.pontos : 0];
+  }
+  // do melhor para o pior; empatados ficam na mesma ordem em todos os aparelhos
+  const naOrdem = () => fichas.slice().sort((a, b) => porPontos(a, b) || a.id - b.id);
+  // a tabela de todos contra todos, dividida em duas para caber na tela do celular
+  function tabelaTodos(fim) {
+    const ordem = naOrdem(), meio = Math.ceil(ordem.length / 2);
+    const linha = (f, i) => '<tr' + (f.jogador ? ' class="eu"' : '') + '><td>' + (fim && i < 3 && f.pontos ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</td><td>' + f.nome + (f.pessoa ? '' : ' <span class="pc">(computador)</span>') + '</td><td>' + fmtPontos(f.pontos) + '</td><td>' + f.abates + '</td><td>' + f.mortes + '</td></tr>';
+    const tabela = (titulo, linhas) => '<table class="placar todos"><caption>' + titulo + '</caption><thead><tr><th>#</th><th>Piloto</th><th>Pontos</th><th>Derrubou</th><th>Caiu</th></tr></thead><tbody>' + linhas.join('') + '</tbody></table>';
+    const linhas = ordem.map(linha);
+    return tabela('Todos contra todos', linhas.slice(0, meio)) + tabela('&nbsp;', linhas.slice(meio));
+  }
+
+  // ----- a partida -----
+  function comecarNaRede(d) {
+    if (estado !== 'inicio') { estado = 'inicio'; $('fim').hidden = true; elPausa.hidden = true; }
+    $('capa').hidden = true;
+    rede = {
+      n: d.n, eu: d.eu, modo: d.modo, duracao: d.duracao, inicio: d.inicio, fim: d.fim, mestre: d.mestre, ritmo: d.ritmo, equipes: [0, 0], porId: new Map(), gente: 0, rival: '',
+      fila: [], ultimo: 0, num: Math.floor(Math.random() * 9000), lancados: new Set(), aplica: false, acabou: false, idade: 100, mandados: 0,
+    };
+    modo = 'equipe';
+    estado = 'voando';
+    mostrarTela(null);
+    elHud.hidden = false;
+    trocarValores('equipe', 1, d.mudancas || {});
+    limparCombate();
+    zerarJogador();
+    acertarPilotos(d);
+    Object.assign(aviao, { time: fichaJogador.time, num: d.eu, pessoa: true, remoto: false });
+    jogo.dif = pilotoDe(V);
+    jogo.tempo = tempoNaRede();
+    jogo.avisouMinuto = jogo.tempo < 70;
+    posicionarNoInicio();
+    aviao.invulneravel = V.renascerProtecao;
+    sondarTela();
+    abrirAjuda();
+    limparRadio();
+    if (rede.modo === 'juntos') radio('comando', 'inicioEquipe', 1, 1.5);
+    const n = fichas.filter((f) => f.pessoa).length;
+    bandeira(rede.modo === 'todos' ? 'Todos contra todos' : 'Juntos', n > 1 ? n + ' pessoas na partida' : 'Contra os caças do computador', 'nivel');
+    if (document.hidden) pausar(); else avisarFora(false);
+  }
+  function pausarNaRede() {
+    rede.viuGente = rede.gente > 0;
+    avisarFora(true);
+  }
+  // Voltou da pausa. Se havia mais gente, a partida andou e o caça ficou fora do ar: ele sai de novo da base, com a vida e as armas que
+  // tinha. Sozinho, tudo ficou parado (até o relógio do servidor), e o voo continua de onde estava.
+  function voltarDaPausa() {
+    if (!rede.viuGente) { avisarFora(false); return; }
+    for (const i of inimigos.slice()) if (i.remoto) sumir(i);
+    for (const m of misseis.slice()) { soltarFita(m.fita); scene.remove(m.malha); pararSom(m.som, 0.2); }
+    misseis.length = 0;
+    alvoTravado = candidato = noCentro = naMira = alvoSeguido = candidatoMira = null;
+    tempoTrava = tempoMira = 0;
+    rede.fila.length = 0;
+    posicionarNoInicio();
+    aviao.invulneravel = V.renascerProtecao;
+    avisarFora(false);
+  }
+  function fimNaRede(d) {
+    acertarPilotos({ ...d, mestre: 0, fim: rede.fim, ritmo: rede.ritmo });
+    rede.acabou = jogo.acabou = true;
+    jogo.tempo = 0;
+    // o lugar é o número de quem foi melhor, mais um: empatados ficam no mesmo
+    const todos = rede.modo === 'todos', turma = todos ? fichas : fichas.filter((f) => f.time === 0), lugar = turma.filter((f) => porPontos(f, fichaJogador) < 0).length + 1, [a, b] = rede.equipes;
+    const junto = turma.some((f) => f !== fichaJogador && !porPontos(f, fichaJogador)), melhor = naOrdem()[0], pontos = fmtPontos(fichaJogador.pontos) + ' pontos';
+    const venceu = todos ? (lugar > 1 ? 1 : junto ? -1 : 0) : a > b ? 0 : b > a ? 1 : -1;
+    RADIO.fila.length = 0;
+    if (!todos || venceu === 0) radio('comando', venceu === 0 ? 'vitoria' : venceu === 1 ? 'derrota' : 'empate', 2, 0.4);
+    estado = 'fim';
+    if (telaAtual) mostrarTela(null);
+    elPausa.hidden = true;
+    tirarBandeira();
+    teclas.clear();
+    soltarToques();
+    $('fim').className = 'tela centro equipes' + (venceu === 0 ? ' venceu' : venceu === 1 ? ' perdeu' : '');
+    $('fim-olho').textContent = 'Fim da partida';
+    $('fim-titulo').textContent = venceu < 0 ? 'Empate' : venceu === 0 ? 'Vitória!' : todos ? lugar + 'º lugar' : 'Derrota';
+    $('fim-texto').textContent = todos ? (venceu < 0 ? 'Você empatou em primeiro, com ' + pontos + '.' : venceu === 0 ? 'Você ganhou de todos, com ' + pontos + '.' : 'Quem ganhou foi ' + melhor.nome + ', com ' + fmtPontos(melhor.pontos) + '. Você fez ' + pontos + '.')
+      : (venceu === 0 ? 'Vocês ganharam do computador. ' : venceu === 1 ? 'O computador ganhou. ' : '') + 'Você fez ' + pontos + ' e ficou em ' + lugar + 'º lugar na equipe.';
+    $('fim-placar').innerHTML = (todos ? tabelaTodos(true) : tabelaPlacar(venceu)) + tabelaNumeros();
+    $('fim-placar').hidden = false;
+    $('fim-recorde').hidden = true;
+    botoesDoFim(false);
+    botoesDaSala();
+    $('fim').hidden = false;
+    focarPrimeiro($('fim'));
+    // atrás do painel os caças do computador continuam voando, por conta deste aparelho; os das pessoas vão embora
+    for (const i of inimigos.slice()) if (i.pessoa) sumir(i); else { i.remoto = false; i.alvo = null; }
+    if (!document.hidden) avisarFora(false);
+  }
+
+  // ---------- jogar online: a conexão, a sala e as telas ----------
+  // O servidor das salas fica fora do site (servidor/, com as instruções). Sem endereço aqui, o botão "Jogar online" não aparece.
+  const SERVIDOR_SALAS = 'wss://voo-livre-salas.ferr-10-0.workers.dev';
+  const NESTE_PC = ['localhost', '127.0.0.1'].includes(location.hostname);      // nos testes, o mesmo servidor manda o jogo e as salas
+  const ENDERECO_SALAS = NESTE_PC ? 'ws://' + location.host : SERVIDOR_SALAS;
+  const PROTOCOLO = 1;                     // o mesmo número de servidor/salas.js: muda quando a conversa entre os dois muda
+  const online = {
+    ws: null, eu: 0, sala: null, codigo: '', aberta: false, caminho: '', ligando: false, voltando: 0, tentativa: 0, espera: 0, motivo: '',
+    ajuste: 0, amostras: [], ultima: 0, conferido: 0, partida: null, convite: '', volta: false, acordado: null, erros: [],
+    chave: '', gente: '',
+    limite: { voando: 180000, sala: 600000, escondido: 180000 },      // ms sem mexer em nada (ou com o jogo escondido) até sair da sala
+  };
+  const guardado = (onde, k) => { try { return onde().getItem(k) || ''; } catch (e) { return ''; } };
+  const guardar = (onde, k, v) => { try { if (v) onde().setItem(k, v); else onde().removeItem(k); } catch (e) { /* sem armazenamento */ } };
+  const daJanela = () => sessionStorage, doJogo = () => localStorage;
+  // o que identifica este aparelho na sala: com a mesma chave, quem perdeu a conexão volta para o mesmo lugar
+  online.chave = guardado(daJanela, 'voo-chave');
+  if (!/^[\w-]{16,64}$/.test(online.chave)) {
+    online.chave = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+    guardar(daJanela, 'voo-chave', online.chave);
+  }
+  // o mesmo filtro do servidor: só letras, números, espaço, ponto, hífen e sublinhado
+  function limparNome(x) {
+    return [...String(x == null ? '' : x).normalize('NFC').slice(0, 60).replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, 12).join('').trim();
+  }
+
+  // ----- o relógio: a hora do servidor, para todos começarem e acabarem juntos -----
+  const agoraServidor = () => performance.now() + online.ajuste;
+  const ligado = () => !!online.ws && online.ws.readyState === 1;
+  const mandar = (d) => { if (ligado()) online.ws.send(JSON.stringify(d)); };
+  const pedirHora = () => mandar({ t: 'hora', c: performance.now() });
+  function acertarHora(d) {
+    // vale a resposta que foi e voltou mais depressa
+    const agora = performance.now(), ida = agora - d.c;
+    if (!(ida >= 0 && ida < 5000)) return;
+    online.amostras.push([ida, d.s + ida / 2 - agora]);
+    if (online.amostras.length > 14) online.amostras.shift();
+    online.ajuste = online.amostras.reduce((a, b) => (b[0] < a[0] ? b : a))[1];
+    online.ida = ida;
+  }
+
+  // ----- a conexão -----
+  function ligar(caminho, cfg) {
+    desligar();
+    let ws = null;
+    try { ws = new WebSocket(ENDERECO_SALAS + caminho); } catch (e) { caiu(); return; }
+    ws.binaryType = 'arraybuffer';
+    Object.assign(online, { ws, motivo: '', amostras: [], ultima: performance.now(), conferido: performance.now() });
+    ws.onopen = () => {
+      if (online.ws !== ws) return;
+      online.ultima = performance.now();
+      mandar({ t: 'entrar', v: PROTOCOLO, nome: guardado(doJogo, 'voo-nome'), chave: online.chave, caca: cacaEscolhido, cfg });
+      for (let k = 0; k < 5; k++) setTimeout(() => { if (online.ws === ws) pedirHora(); }, k * 250);
+    };
+    ws.onmessage = (e) => {
+      if (online.ws !== ws) return;
+      online.ultima = performance.now();
+      if (typeof e.data !== 'string') { chegouPacote(e.data); return; }
+      let d = null;
+      try { d = JSON.parse(e.data); } catch (erro) { return; }
+      chegouRecado(d);
+    };
+    ws.onclose = () => { if (online.ws === ws) { online.ws = null; caiu(); } };
+  }
+  function desligar() {
+    clearTimeout(online.espera);
+    const ws = online.ws;
+    online.ws = null;
+    if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) { /* já fechada */ } }
+  }
+  const PORQUE_NAO = {
+    versao: 'Saiu uma versão nova do jogo. No menu, toque em Atualizar versão e tente de novo.',
+    'nao-existe': 'Não achei essa sala. Confira o código com quem mandou.',
+    cheia: 'Essa sala já está cheia. Tente outra ou crie uma.',
+    outra: 'Você entrou nessa sala por outra janela.',
+    parada: 'A sala ficou parada por muito tempo e fechou.',
+    cota: 'O online de hoje já foi todo usado. Ele volta às 21h. Até lá, jogue contra o computador.',      // (a cota grátis da Cloudflare zera à meia-noite de Londres)
+    servidor: 'As salas estão com problema. Tente de novo daqui a pouco.',
+  };
+  // A conexão caiu ou nem abriu. Quem estava numa sala tenta voltar por um minuto e meio; quem estava entrando recebe o aviso.
+  function caiu() {
+    const agora = performance.now();
+    if (online.motivo) { voltarAoOnline(online.sala && online.motivo === 'nao-existe' ? 'Essa sala já acabou.' : PORQUE_NAO[online.motivo] || 'Não deu para entrar. Tente de novo.'); return; }
+    if (!online.sala) { voltarAoOnline('Não deu para entrar agora. Confira a internet e tente de novo.'); return; }
+    if (!online.voltando) { online.voltando = agora; online.tentativa = 0; }
+    if (agora - online.voltando > 90000) { voltarAoOnline('A conexão caiu. Entre de novo.'); return; }
+    if (estado === 'voando' || estado === 'batido') mensagem('Sem conexão|Tentando voltar…', 3.5, 'aviso', 'alerta', 2);
+    clearTimeout(online.espera);
+    online.espera = setTimeout(() => ligar(online.caminho, null), [400, 1000, 2000][online.tentativa++] || 3000);
+    mostrarEspera();
+  }
+  // Quem esquece o jogo aberto não segura a sala, nem gasta a cota grátis do servidor: depois de um tempo sem mexer em nada, sai dela.
+  let mexeuEm = performance.now(), escondeuEm = 0;
+  for (const t of ['pointerdown', 'pointermove', 'touchmove', 'keydown']) window.addEventListener(t, () => { mexeuEm = performance.now(); }, { capture: true, passive: true });
+  function largado(agora) {
+    try { for (const g of navigator.getGamepads()) if (g && g.connected && (g.buttons.some((b) => b.pressed) || g.axes.slice(0, 4).some((x) => Math.abs(x) > 0.3))) mexeuEm = agora; } catch (e) { /* sem controle */ }
+    if (document.hidden) { escondeuEm = escondeuEm || agora; return agora - escondeuEm > online.limite.escondido; }
+    escondeuEm = 0;
+    return agora - mexeuEm > (estado === 'voando' || estado === 'batido' ? online.limite.voando : online.limite.sala);
+  }
+  // De tempos em tempos: mede o atraso e vê se a conexão ainda responde (no celular, trocar de rede às vezes não avisa nada)
+  setInterval(() => {
+    const agora = performance.now(), dormiu = agora - online.conferido > 6000;      // o aparelho ficou parado: dá uma chance antes de desistir
+    online.conferido = agora;
+    if (online.sala && largado(agora)) { voltarAoOnline('Você ficou um tempo sem mexer no jogo e saiu da sala.'); return; }
+    if (!online.ws) return;
+    if (dormiu) online.ultima = agora;
+    if (ligado()) pedirHora();
+    if (agora - online.ultima > 10000) { desligar(); caiu(); }
+  }, 4000);
+  window.addEventListener('offline', () => { if (online.ws && online.sala) { desligar(); caiu(); } });
+
+  // ----- entrar e sair -----
+  function entrarOnline(caminho, cfg) {
+    const nome = limparNome($('on-nome').value);
+    if (online.ligando) return;
+    if (!nome) { avisoOnline('Primeiro escreva seu nome.', true); $('on-nome').focus(); return; }
+    guardar(doJogo, 'voo-nome', nome);
+    $('on-nome').value = nome;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();      // fecha o teclado do celular
+    somCtx();
+    if (TOQUE) telaCheia();
+    online.ligando = true;
+    botoesOnline();
+    avisoOnline('Entrando…');
+    ligar(caminho, cfg);
+  }
+  // os ajustes do mata-mata de quem cria a sala valem para todos dela
+  const meusAjustes = () => ({ duracao: VOO_TABELA.valores('equipe', 1).duracaoPartida, mudancas: VOO_TABELA.ler().equipe[1] });
+  function criarSala() {
+    entrarOnline('/criar', { modo: 'todos', cenario: CENARIOS[cenarioEscolhido] && ['floresta', 'cidade', 'acores', 'litoral'].includes(cenarioEscolhido) ? cenarioEscolhido : 'floresta', ceu: ceuEscolhido, ...meusAjustes() });
+  }
+  function entrarPorCodigo() {
+    const c = $('on-codigo').value.toUpperCase().replace(/[^A-Z]/g, '');
+    if (c.length !== 4) { avisoOnline('O código tem 4 letras.', true); $('on-codigo').focus(); return; }
+    entrarOnline('/sala/' + c, null);
+  }
+  function sairDaSala() {
+    mandar({ t: 'sair' });
+    desligar();
+    Object.assign(online, { sala: null, partida: null, voltando: 0, ligando: false, codigo: '', convite: '', volta: false });
+    guardar(daJanela, 'voo-sala', '');
+    soltarRede();
+    devolverEscolhas();
+    $('denovo').disabled = false;
+    manterAcesa(false);
+  }
+  // volta para a tela de entrar, com um aviso
+  function voltarAoOnline(texto) {
+    online.ligando = false;
+    if (estado !== 'inicio') { estado = 'pausado'; sairDoVoo('online'); }
+    else if (online.sala) { sairDaSala(); mostrarTela('online'); }
+    else botoesOnline();
+    avisoOnline(texto, true);
+  }
+  // Na sala o modo é sempre o mata-mata, e o cenário e o céu são os dela. As escolhas da pessoa ficam guardadas e voltam quando ela sai.
+  function guardarEscolhas() {
+    if (prefOnline) return;
+    const livre = modo === 'missoes' && escolhaLivre ? escolhaLivre : { cenario: cenarioEscolhido, ceu: ceuEscolhido };
+    prefOnline = { modo, cenario: livre.cenario, ceu: livre.ceu };
+    clareiraMissao = null;
+    missaoVindo = null;
+    modo = 'equipe';
+  }
+  function devolverEscolhas() {
+    const p = prefOnline;
+    if (!p) return;
+    prefOnline = null;
+    trazido = '';
+    if (ceuEscolhido !== p.ceu) escolherCeu(p.ceu);
+    if (p.modo === 'missoes') { cenarioEscolhido = p.cenario; escolherModo('missoes'); return; }      // (ela põe o cenário e o céu da missão)
+    if (cenarioEscolhido !== p.cenario || !cenarioPosto()) escolherCenario(p.cenario).catch(() => { elCargaTexto.textContent = 'Não deu para carregar esse cenário. Confira a internet e tente de novo.'; });
+    escolherModo(p.modo);
+  }
+  function soltarRede() {
+    rede = null;
+    fichas = [fichaJogador];
+    Object.assign(fichaJogador, { id: 0, nome: 'Você', time: 0, vaga: 0, pessoa: false, fora: false });
+    Object.assign(aviao, { time: 0, num: 0, pessoa: false, remoto: false });
+  }
+  // a tela não apaga enquanto a pessoa espera na sala
+  async function manterAcesa(sim) {
+    try {
+      if (sim && !online.acordado && navigator.wakeLock && !document.hidden) {
+        const w = online.acordado = await navigator.wakeLock.request('screen');
+        w.addEventListener('release', () => { if (online.acordado === w) online.acordado = null; });
+        if (!online.sala) w.release();
+      } else if (!sim && online.acordado) { online.acordado.release(); online.acordado = null; }
+    } catch (e) { online.acordado = null; }
+  }
+  const avisarFora = (sim) => mandar({ t: sim ? 'fora' : 'voltei' });
+  document.addEventListener('visibilitychange', () => {
+    if (!online.sala) return;
+    if (estado === 'inicio' || estado === 'fim') avisarFora(document.hidden);      // (voando, quem avisa é a pausa)
+    if (!document.hidden) manterAcesa(true);
+  });
+
+  // ----- os recados do servidor -----
+  function chegouRecado(d) {
+    if (d.t === 'hora') acertarHora(d);
+    else if (d.t === 'oi') {
+      const antes = online.sala;
+      Object.assign(online, { eu: d.eu, codigo: d.codigo, aberta: d.aberta, caminho: d.aberta ? '/aberta/' + d.codigo.split('-')[1] : '/sala/' + d.codigo, ligando: false, voltando: 0, convite: '', volta: false });
+      if (!online.amostras.length) online.ajuste = d.s + 50 - performance.now();
+      guardarEscolhas();
+      if (!antes) {
+        online.sala = { codigo: d.codigo, aberta: d.aberta, dono: 0, estado: 'espera', partida: 0, comeca: 0, porque: '', cfg: null, gente: [] };
+        online.gente = '';
+        if (estado === 'inicio') mostrarTela('sala');
+        manterAcesa(true);
+        desenharSala();
+      }
+      if (document.hidden || estado === 'pausado') avisarFora(true);
+    } else if (d.t === 'sala') chegouSala(d);
+    else if (d.t === 'partida') chegouPartida(d);
+    else if (d.t === 'pilotos') {
+      if (rede && rede.n === d.n && !rede.acabou) acertarPilotos(d);
+      else if (online.partida && online.partida.n === d.n) Object.assign(online.partida, { mestre: d.mestre, fim: d.fim, ritmo: d.ritmo, pilotos: d.pilotos, equipes: d.equipes });
+    } else if (d.t === 'placar') { if (rede && !rede.acabou) placarNaRede(d); }
+    else if (d.t === 'fim') {
+      online.partida = null;
+      if (rede && rede.n === d.n && !rede.acabou) fimNaRede(d);
+    } else if (d.t === 'erro') online.motivo = d.c;
+  }
+  function chegouSala(d) {
+    const antes = online.sala;
+    online.sala = d;
+    if (!d.aberta) guardar(daJanela, 'voo-sala', d.codigo + ' ' + Date.now());
+    if (d.estado === 'espera') {
+      online.partida = null;
+      // a partida acabou enquanto a conexão estava caída
+      if (rede && !rede.acabou) { estado = 'pausado'; sairDoVoo('sala'); mensagem('A partida acabou', 2); }
+      adiantar(d.cfg);
+    }
+    // alguém chegou enquanto eu esperava
+    if (antes && antes.gente.length && d.gente.length > antes.gente.length && !document.hidden) bipe(660, 0.12, 0.12);
+    desenharSala();
+    if (estado === 'fim') botoesDaSala();
+  }
+  // o cenário e o céu da próxima partida já vão carregando enquanto as pessoas esperam
+  let trazido = '', trazendo = null, relogioCenario = 0;
+  function trazerCenario(id) {
+    if (trazido === id && trazendo) return trazendo;
+    trazido = id;
+    const p = trazendo = (cenarioEscolhido === id && cenarioPosto() ? Promise.resolve() : escolherCenario(id)).catch((e) => { if (trazendo === p) { trazido = ''; trazendo = null; } throw e; });
+    return p;
+  }
+  function adiantar(cfg) {
+    clearTimeout(relogioCenario);
+    relogioCenario = setTimeout(() => {
+      if (!online.sala || online.partida) return;
+      if (estado !== 'inicio') { carregarCenario(cfg.cenario).catch(() => {}); return; }      // o fim da partida ainda está na tela: só baixa
+      if (ceuEscolhido !== cfg.ceu) escolherCeu(cfg.ceu);
+      trazerCenario(cfg.cenario).catch(() => {});
+    }, 500);
+  }
+  function chegouPartida(d) {
+    // voltou de uma queda da conexão, e a partida é a mesma
+    if (rede && !rede.acabou && rede.inicio === d.inicio && rede.eu === d.eu) {
+      acertarPilotos(d);
+      if (estado === 'pausado') avisarFora(true);
+      else mensagem('Conexão de volta', 1.6, 'bom');
+      return;
+    }
+    online.partida = d;
+    prepararPartida(d).then(() => {
+      if (online.partida !== d || !online.sala) return;
+      online.partida = null;
+      comecarNaRede(d);
+    }).catch(() => { if (online.partida === d) voltarAoOnline('Não deu para carregar o cenário da partida. Confira a internet e tente de novo.'); });
+  }
+  async function prepararPartida(d) {
+    if (estado !== 'inicio') { estado = 'pausado'; sairDoVoo('sala'); }
+    else if (telaAtual !== 'sala') mostrarTela('sala');
+    mostrarEspera();
+    clearTimeout(relogioCenario);
+    if (ceuEscolhido !== d.ceu) escolherCeu(d.ceu);
+    await Promise.all([
+      cacaAtual && cacaAtual.id === cacaEscolhido ? null : carregando || escolherCaca(cacaEscolhido),
+      trazerCenario(d.cenario),
+    ]);
+    const falta = prepararTudo();
+    if (falta) await falta;
+  }
+  // o dono manda começar (na sala ou no fim da partida)
+  function pedirPartida() {
+    if (!online.sala || online.sala.dono !== online.eu || online.aberta) return;
+    mandar({ t: 'cfg', cfg: meusAjustes() });
+    mandar({ t: 'comecar' });
+  }
+
+  // ----- a tela de entrar -----
+  function avisoOnline(texto, ruim) {
+    $('on-aviso').textContent = texto || '';
+    $('on-aviso').classList.toggle('ruim', !!ruim);
+  }
+  function botoesOnline() {
+    for (const b of document.querySelectorAll('#on-aberta, #on-criar, #on-form button')) b.disabled = online.ligando;
+  }
+  function abrirOnline() {
+    $('on-nome').value = guardado(doJogo, 'voo-nome');
+    if (online.convite) $('on-codigo').value = online.convite;
+    botoesOnline();
+    avisoOnline(!online.convite ? '' : online.volta ? 'Você estava na sala ' + online.convite + '. Toque em Entrar para voltar.' : 'Você foi chamado para a sala ' + online.convite + '. ' + ($('on-nome').value ? 'É só tocar em Entrar.' : 'Escreva seu nome e toque em Entrar.'));
+  }
+  $('on-aberta').addEventListener('click', () => entrarOnline('/aberta', null));
+  $('on-criar').addEventListener('click', criarSala);
+  $('on-form').addEventListener('submit', (e) => { e.preventDefault(); entrarPorCodigo(); });
+  $('on-codigo').addEventListener('input', () => { const c = $('on-codigo').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c !== $('on-codigo').value) $('on-codigo').value = c; });
+  $('on-nome').addEventListener('change', () => { const n = limparNome($('on-nome').value); $('on-nome').value = n; guardar(doJogo, 'voo-nome', n); });
+  $('on-nome').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('on-nome').blur(); });
+  $('on-cacas').addEventListener('click', (e) => { const b = e.target.closest('[data-caca]'); if (b) escolherCaca(b.dataset.caca); });
+
+  // ----- a sala -----
+  const nomeDe = (id) => { const g = online.sala && online.sala.gente.find((x) => x.id === id); return g ? g.nome : 'o dono'; };
+  const textoDe = (lista, v) => { const b = $(lista).querySelector('[data-valor="' + v + '"]'); return b ? b.textContent : ''; };
+  function desenharSala() {
+    const s = online.sala, meu = s.dono === online.eu && !s.aberta;
+    $('sala-titulo').textContent = s.aberta ? 'Sala aberta' : meu ? 'Sua sala' : s.dono ? 'Sala de ' + nomeDe(s.dono) : 'Sala';
+    $('sala-convite').hidden = s.aberta;
+    if (!s.aberta) {
+      $('sala-codigo').textContent = s.codigo;
+      $('sala-zap').href = 'https://wa.me/?text=' + encodeURIComponent(textoConvite());
+    }
+    $('sala-conta').textContent = s.gente.length ? s.gente.length + ' de 16' : '';
+    // (o nome vem de outra pessoa: entra como texto, nunca como HTML)
+    const chave = JSON.stringify([s.gente, s.dono]);
+    if (chave !== online.gente) {
+      online.gente = chave;
+      $('sala-gente').classList.toggle('muitos', s.gente.length > 6);
+      $('sala-gente').replaceChildren(...s.gente.map((g) => {
+        const li = document.createElement('li'), t = document.createElement('span'), i = novoSVG('svg', { 'aria-hidden': 'true' });
+        novoSVG('use', { href: '#i-caca' }, i);
+        t.textContent = g.nome;
+        li.className = [g.id === s.dono ? 'dono' : '', g.id === online.eu ? 'eu' : '', g.fora ? 'fora' : ''].join(' ').trim();
+        li.title = (g.id === s.dono ? 'Dono da sala' : '') + (g.fora ? ' (saiu por um instante)' : '');
+        li.append(i, t);
+        return li;
+      }));
+    }
+    for (const id of ['sala-modo', 'sala-cenario', 'sala-ceu']) {
+      $(id).hidden = !meu || !s.cfg;
+      if (s.cfg) for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.valor === s.cfg[id.slice(5)]));
+    }
+    for (const b of $('sala-caca').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.valor === cacaEscolhido));
+    if (s.cfg) {
+      const min = String(s.cfg.duracao).replace('.', ',') + (s.cfg.duracao === 1 ? ' minuto' : ' minutos');
+      $('sala-texto').textContent = meu ? min + ', com os números da sua tabela de ajustes.'
+        : (s.cfg.modo === 'todos' ? 'Todos contra todos' : 'Juntos, contra os caças do computador') + '. ' + textoDe('sala-cenario', s.cfg.cenario) + ', ' + textoDe('sala-ceu', s.cfg.ceu).toLowerCase() + ', ' + min + '.';
+    }
+    mostrarEspera();
+  }
+  // o recado de baixo e a contagem; também a contagem no painel do fim
+  function mostrarEspera() {
+    const s = online.sala;
+    if (!s) return;
+    const falta = s.comeca ? relogio(Math.max(0, (s.comeca - agoraServidor()) / 1000)) : '', meu = s.dono === online.eu && !s.aberta, n = s.gente.filter((g) => !g.fora).length;
+    const el = $('sala-estado'), b = $('sala-comecar'), b1 = document.createElement('b');
+    b1.textContent = falta;
+    let partes = null;
+    if (online.voltando) partes = ['Sem conexão. Tentando voltar…'];
+    else if (online.partida || s.estado === 'partida') partes = ['Preparando a partida…'];
+    else if (s.porque === 'sozinho') partes = ['Esperando mais gente. Se ninguém entrar, em ', b1, ' você joga contra o computador.'];
+    else if (s.porque === 'junta') partes = ['A partida começa em ', b1, '.'];
+    else if (s.porque === 'proxima') partes = ['A próxima partida começa em ', b1, '.'];
+    else if (meu) partes = [n > 1 ? 'Quando todos chegarem, é só começar.' : s.partida ? 'Chame alguém ou jogue contra o computador.' : 'Esperando seus amigos.'];
+    else if (s.gente.length) partes = ['Esperando ' + nomeDe(s.dono) + ' começar.'];
+    else partes = ['Entrando…'];
+    const texto = partes.map((p) => (typeof p === 'string' ? p : p.textContent)).join('');
+    if (el.textContent !== texto) el.replaceChildren(...partes);
+    b.hidden = !meu || !!online.partida || s.estado === 'partida' || !!online.voltando || (n < 2 && !s.partida);
+    if (estado === 'fim') botoesDaSala();
+  }
+  setInterval(() => { if (online.sala && (telaAtual === 'sala' || estado === 'fim')) mostrarEspera(); }, 250);
+  // os botões do painel do fim, jogando online
+  function botoesDaSala() {
+    const s = online.sala, b = $('denovo');
+    if (!s || !rede) return;
+    const meu = s.dono === online.eu && !s.aberta;
+    b.className = 'principal' + (meu ? '' : ' espera');
+    b.disabled = !meu || !!online.voltando;
+    const texto = online.voltando ? 'Sem conexão…' : meu ? 'Jogar de novo' : s.comeca ? 'Próxima em ' + relogio(Math.max(0, (s.comeca - agoraServidor()) / 1000)) : s.aberta ? 'Próxima partida' : 'Esperando ' + nomeDe(s.dono);
+    if (b.textContent !== texto) b.textContent = texto;
+    $('fim-trocar').textContent = 'Sala';
+    $('fim-menu').textContent = 'Sair';
+  }
+  // só o dono mexe na partida
+  for (const id of ['sala-modo', 'sala-cenario', 'sala-ceu']) {
+    $(id).addEventListener('click', (e) => {
+      const b = e.target.closest('[data-valor]'), s = online.sala;
+      if (!b || !s || !s.cfg || s.dono !== online.eu) return;
+      s.cfg[id.slice(5)] = b.dataset.valor;
+      mandar({ t: 'cfg', cfg: { modo: s.cfg.modo, cenario: s.cfg.cenario, ceu: s.cfg.ceu, ...meusAjustes() } });
+      desenharSala();
+    });
+  }
+  $('sala-caca').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-valor]');
+    if (!b || !online.sala) return;
+    escolherCaca(b.dataset.valor);
+    mandar({ t: 'caca', id: b.dataset.valor });
+    desenharSala();
+  });
+  $('sala-comecar').addEventListener('click', pedirPartida);
+  const linkConvite = () => location.origin + location.pathname + '?sala=' + online.codigo;
+  const textoConvite = () => 'Vem jogar Voo Livre comigo! A sala é ' + online.codigo + ': ' + linkConvite();
+  let voltaCopiar = 0;
+  $('sala-copiar').addEventListener('click', async () => {
+    let foi = true;
+    try { await navigator.clipboard.writeText(textoConvite()); } catch (e) {
+      // navegador sem essa permissão: do jeito antigo
+      const t = document.createElement('textarea');
+      t.value = textoConvite();
+      t.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(t);
+      t.select();
+      try { foi = document.execCommand('copy'); } catch (e2) { foi = false; }
+      t.remove();
+    }
+    $('sala-copiar').textContent = foi ? 'Copiado' : 'Não deu';
+    clearTimeout(voltaCopiar);
+    voltaCopiar = setTimeout(() => { $('sala-copiar').textContent = 'Copiar'; }, 2500);
+  });
+
+  // veio por um convite (?sala=CÓDIGO), ou a página foi aberta de novo no meio de uma sala
+  if (ENDERECO_SALAS) {
+    $('menu-online').hidden = false;
+    const m = /[?&]sala=([a-z]{4})\b/i.exec(location.search), [cod, quando] = guardado(daJanela, 'voo-sala').split(' ');
+    if (m) {
+      online.convite = m[1].toUpperCase();
+      history.replaceState(null, '', location.pathname);
+    } else if (/^[A-Z]{4}$/.test(cod) && Date.now() - quando < 150000) Object.assign(online, { convite: cod, volta: true });
+  }
+  if (NESTE_PC) window.__vooRede = { online, get rede() { return rede; }, get aviao() { return aviao; }, get inimigos() { return inimigos; }, get misseis() { return misseis; }, get fichas() { return fichas; }, get jogo() { return jogo; }, agoraServidor, ferir: (q, a) => ferir(aviao, q, a || null, 'tiro'), tela: () => telaAtual };
+
   // ---------- laço principal ----------
   function redimensionar() {
     const w = canvas.clientWidth || window.innerWidth;
@@ -13178,6 +14326,7 @@ a.secundario { display: inline-block; text-decoration: none; }
     else if (tipoCenario() === 'campos') bateuArvore = atualizarArvores(aviao.pos.x, aviao.pos.y, aviao.pos.z);
     if (estado === 'voando' && (aviao.pos.y < chaoAqui + 1.4 || bateuArvore)) baterAviao();
     if (estado !== 'pausado' && estado !== 'inicio') atualizarCombate(dt);
+    if (rede) passoDaRede();
     porChamas();
     if (estado !== 'pausado') { atualizarEfeitos(dt); atualizarRastros(dt); }
 
@@ -13262,7 +14411,7 @@ a.secundario { display: inline-block; text-decoration: none; }
 
   // tudo o que o jogo carrega neste aparelho (a página e o manifesto o próprio service worker já guarda)
   function arquivosDoJogo() {
-    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=9.5', 'icones/voo9-192.png', 'icones/voo9-512.png'];
+    const l = ['js/three.min.js', 'js/GLTFLoader.js', 'valores.js?v=10.0', 'icones/voo9-192.png', 'icones/voo9-512.png'];
     for (const id in CACAS) l.push(CACAS[id].arquivo, 'modelos/' + id + '_9.jpg');
     for (const n of ['floresta.json', 'floresta.glb', 'chao.jpg', 'chao_relevo.jpg', 'arvores.webp', 'casca.jpg', 'serra.bin']) l.push('cenarios/floresta/' + n);
     for (const id in CENARIOS) {

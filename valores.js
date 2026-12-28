@@ -516,11 +516,13 @@ window.VOO_TABELA = (() => {
   const temMudancas = () => Object.values(ler()).some((m) => Object.values(m).some((n) => Object.keys(n).length));
   // os valores de um jogo e nível: os padrões, mais o que foi mudado, mais as regras que não deixam o jogo quebrar.
   // Depois do último nível, vale o que está nele.
-  function valores(modo, nivel) {
+  // mudancas (jogando online): o que quem criou a sala mudou na tabela dele; vale no lugar do que foi mudado neste navegador.
+  function valores(modo, nivel, mudancas) {
     const m = dadosDe(modo), n = Math.min(m.niveis, Math.max(1, nivel || 1));
     const r = {};
     for (const i of ITENS) r[i.id] = padraoDe(i, m.id, n);
-    Object.assign(r, ler()[m.id][n]);
+    if (mudancas) { for (const i of ITENS) { const x = mudancas[i.id]; if (Number.isFinite(x) && x >= i.min && x <= i.max && !(i.niveis && !i.niveis.includes(n))) r[i.id] = x; } }
+    else Object.assign(r, ler()[m.id][n]);
     r.velNormal = Math.max(r.velNormal, r.velMinima + 10);
     r.velMaxima = Math.max(r.velMaxima, r.velNormal + 10);
     r.circuloComAlvo = Math.max(r.circuloComAlvo, r.circuloVazio);
