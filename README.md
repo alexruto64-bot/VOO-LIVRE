@@ -134,6 +134,9 @@ a cidade e as vilas estão no dobro do tamanho original do modelo, o aeroporto e
 
 ## Visual
 
+- **Versão 10.1**, no mata-mata a trava de mira do jogador passa de 55% para 40%, o tiro dele de 80% para 75%, e quem leva tiro foge
+  um pouco mais cedo (25% para 30%). Os três valores passam a valer também nas missões com caças (a 4 e a 6), só contra os
+  caças: o tiro nos alvos do chão e do mar não mudou. O jogo online usa os valores do mata-mata, então mudou junto.
 - **Versão 10.0**, o jogo online, em salas de até 16 pessoas (ver Jogar online). Sem internet, e em todos os outros jogos, nada mudou.
 - **Versão 9.5**, no mata-mata os caças fogem dos tiros: quem é acertado quebra a curva com força, ora para um lado, ora
   para o outro, e dá uma arrancada. E a trava de mira do jogador gruda menos (55% da força de antes). Os mísseis, os foguetes, a
@@ -282,9 +285,9 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
 ## Vida e pontos
 
 - Todos os caças têm vida de 100%. Um míssil guiado tira 50%; um foguete (o míssil sem guia), 60%; a metralhadora
-  acertando sem parar acaba com a vida em 5 segundos (1,5% por tiro). No mata-mata, o tiro do jogador tira 1,2%, e leva uns
-  6 segundos (Força do seu tiro, na tabela de ajustes). Bater no chão, num prédio ou no mar derruba na hora; uma trombada
-  tira 60%.
+  acertando sem parar acaba com a vida em 5 segundos (1,5% por tiro). No mata-mata e nas missões com caças, o tiro do jogador
+  tira 1,1% de um caça, e leva uns 7 segundos (Força do seu tiro, na tabela de ajustes). Bater no chão, num prédio ou no mar
+  derruba na hora; uma trombada tira 60%.
 - Cada 1% de vida tirado de um adversário vale 1 ponto (derrubar um caça inteiro, 100 pontos). Quem derruba um caça
   sozinho, sem ninguém mais ter acertado nele, ganha mais 30 pontos.
 - Um caça que bate no chão ou num prédio dá os pontos que faltavam para quem o atacou por último ou, se ninguém, para
@@ -296,9 +299,10 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
   aviso MÍSSIL, com a distância. Uma curva bem fechada no último segundo faz o míssil passar direto, e os flares enganam,
   com as regras abaixo. Os caças do computador também lançam foguetes e, atrás de você, travam a mira como você trava.
   Em qualquer nível, eles evitam bater em outro caça, seja o seu ou o de qualquer equipe: olham 1,2 s à frente e, se alguém
-  vai passar a menos de 100 m, quebram a curva para longe, usando toda a curva do caça. No mata-mata (versão 9.5), quem leva
-  tiro quebra a curva com força, usando 90% dela, por volta de 1,6 s, ora para um lado, ora para o outro, enquanto
-  os tiros acertarem, e acelera por 0,6 s em cada fuga. Com um míssil ou um foguete chegando, o piloto voa como antes.
+  vai passar a menos de 100 m, quebram a curva para longe, usando toda a curva do caça. No mata-mata (versão 9.5) e nas
+  missões (versão 10.1), quem leva tiro quebra a curva com força, usando 90% dela, por volta de 1,6 s, ora para um lado, ora
+  para o outro, enquanto os tiros acertarem, e acelera por 0,6 s em cada fuga. Com um míssil ou um foguete chegando, o piloto
+  voa como antes.
 
 ## Armas
 
