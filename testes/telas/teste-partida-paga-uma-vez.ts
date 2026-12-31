@@ -18,7 +18,8 @@ await teste(async () => {
     confere("mata-mata: a carteira recebeu o que a tela mostrou", r.ganhou.moedas > 0 && soma(r.tela.linhas) === r.ganhou.moedas, r);
     confere("mata-mata: tem a linha da vitória, com o prêmio do lugar", r.tela.linhas.some((l: any) => l[0] === `Vitória, ${r.lugar}º lugar` && l[1] === [500, 400, 300, 200, 200][r.lugar - 1]), r);
     confere("mata-mata: contou uma partida e deu a caixa", r.ganhou.partidas === 1 && r.ganhou.caixas >= 1, r.ganhou);
-    confere("mata-mata: 5 abates seguidos dão medalhas, que valem pontos e não moedas", r.tela.medalhas >= 2 && r.tela.pontosDasMedalhas > 0 && r.ganhou.xp > r.pontos && !r.tela.linhas.some((l: any) => /medalha/i.test(l[0])), r);
+    // (28/12/2026, 12.2: as medalhas pagam moedas; antes valiam só pontos)
+    confere("mata-mata: 5 abates seguidos dão medalhas, que valem moedas e pontos", r.tela.medalhas >= 2 && r.tela.pontosDasMedalhas > 0 && r.ganhou.xp > r.pontos && r.tela.linhas.some((l: any) => l[0] === "Medalhas" && l[1] === r.tela.pontosDasMedalhas), r);
     // de novo: a partida nova começa do zero e a de antes não é paga outra vez
     const d = await p.voo(`${carteira} ${conta} document.querySelector('#denovo').click(); passa(2); return { ganhou: conta(), estado: __voo.estado, abates: T.combate().abates };`);
     confere('"Jogar de novo" não paga outra vez', d.ganhou.moedas === 0 && d.ganhou.partidas === 0 && d.estado === "voando", d);

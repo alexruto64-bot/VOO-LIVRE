@@ -1,6 +1,6 @@
 // A chegada do piloto (versão 12.0): a história com o comandante Duarte, o treino no ar e o passeio pela base.
 // O jogo chama VOO_TOUR(jogo) uma vez, com o que este arquivo precisa dele, e recebe de volta as funções do fim. Toda fala tem o texto aqui e
-// a voz em radio/vozes_treino_12.bin (a mesma voz do rádio do jogo, a M2 do Supertonic 3); sem a voz, o texto aparece do mesmo jeito.
+// a voz em radio/vozes_treino_122.bin (a mesma voz do rádio do jogo, a M2 do Supertonic 3); sem a voz, o texto aparece do mesmo jeito.
 // Ordem: capa → história (4 cenas) → treino (o modo 'treino' do jogo, com o F-16 de fábrica) → presente → passeio pela base. Cada parte
 // pode ser pulada. No perfil: historia = 1 (já viu) e treino = 1 (já terminou e recebeu o prêmio, uma vez só).
 // Ao mudar este arquivo, suba o ?v= dele no index.html.
@@ -43,7 +43,7 @@ globalThis.VOO_TOUR = (jogo) => {
     b5: 'Quer voar com os amigos? É só entrar no online.',
     b6: 'E aqui começa a batalha. Boa caça, aspirante!',
   };
-  const ARQ = ['radio/falas_treino_12.json', 'radio/vozes_treino_12.bin'];
+  const ARQ = ['radio/falas_treino_122.json', 'radio/vozes_treino_122.bin'];      // (122: a voz 15% mais rápida, sem mudar o tom)
   let vozes = null, carga = null;
   function buscarVozes() {
     if (carga) return carga;

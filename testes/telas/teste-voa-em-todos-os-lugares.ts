@@ -1,7 +1,7 @@
 // NOME: Voo: decola em todos os modos e cenários
-// O QUE CONFERE: Decola no voo livre, na sobrevivência, no mata-mata e nas missões, e em cada um dos quatro cenários, voa alguns
+// O QUE CONFERE: Decola no voo livre, na sobrevivência, no mata-mata e nas missões, e em cada um dos cinco cenários, voa alguns
 //   segundos e vê se o caça está no ar, andando, com os botões na tela e sem nenhum erro.
-// DE ONDE VEM: O jogo inteiro. É a primeira coisa que não pode quebrar em nenhuma versão (28/12/2026).
+// DE ONDE VEM: O jogo inteiro. É a primeira coisa que não pode quebrar em nenhuma versão (28/12/2026; montanhas, 29/12/2026).
 //
 import { teste, confere, abreJogo } from "./apoio/jogo.js";
 
@@ -10,6 +10,8 @@ const VOOS = [
   { modo: "sobrevivencia", cenario: "cidade", ceu: "entardecer" },
   { modo: "equipe", cenario: "acores", ceu: "noite" },
   { modo: "equipe", cenario: "litoral", ceu: "nublado" },
+  { modo: "equipe", cenario: "montanhas", ceu: "amanhecer" },
+  { modo: "sobrevivencia", cenario: "montanhas", ceu: "tempestade" },
   { modo: "missoes", missao: 1 },
 ];
 await teste(async () => {

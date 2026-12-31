@@ -135,9 +135,6 @@ globalThis.VOO_HANGAR = (jogo) => {
     $('diz-caixas').textContent = base.pode ? 'Chegou uma da base' : cx ? plural(cx, 'para abrir', 'para abrir') : 'Da base em ' + faltaTempo(base.falta);
     $('diz-premios').textContent = dia ? 'Pegue o de hoje' : feitos === 3 ? 'Desafios feitos' : feitos + ' de 3 desafios';
     $('diz-perfil').textContent = prontas ? plural(prontas, 'conquista pronta', 'conquistas prontas') : 'Carreira e conquistas';
-    const s = perfil.serie, e = $('casa-serie');
-    e.hidden = s < 1;
-    if (s) e.innerHTML = ic('chama') + '<span>' + (s > 1 ? s + ' seguidas' : 'Vença de novo') + ': <b>+' + Math.min(P.serieTeto, s * P.serieBonus) + '%</b></span>';
     mostrarQuase(true);
   }
 
@@ -201,7 +198,7 @@ globalThis.VOO_HANGAR = (jogo) => {
   const emUso = () => (perfil.cacas[jogo.cacaEscolhido()] ? jogo.cacaEscolhido() : LISTA[0]);
   let visto = LISTA[0], aba = 'forca', provando = null;
   const podeComprar = (id) => { const q = E.precoDe(perfil, id, P); return !q.meu && perfil.moedas >= q.preco && (q.noNivel || q.preco === 0); };
-  const fotoCaca = (id) => 'modelos/' + id + '_12.webp';
+  const fotoCaca = (id) => 'modelos/' + id + '_123.webp';
   function pintarHangar() {
     const F = E.FICHAS[visto], q = E.precoDe(perfil, visto, P), usando = visto === emUso();
     $('hg-nome').innerHTML = '<h3>' + F.nome + '</h3><p>' + F.pais + ' · geração ' + String(F.geracao).replace('.', ',') + (q.meu ? usando ? ' · <b>em uso</b>' : ' · <b>é seu</b>' : '') + '</p><p class="hg-texto">' + F.texto + '</p>';
@@ -547,10 +544,10 @@ globalThis.VOO_HANGAR = (jogo) => {
     let html = '<section class="fp-moedas chapa"><h3>Moedas</h3><ul>' + linhas.map(([nome, n], k) => '<li' + atraso(T0 + k * TL) + '><span>' + nome + '</span><b>+' + fmt(n) + '</b></li>').join('') + (linhas.length ? '' : '<li' + atraso(T0) + '><span>' + m.semMoedas + '</span></li>') + '</ul><p>' + ic('moeda') + '<b id="fp-moedas">0</b></p></section>';
     let soma = 0;
     linhas.forEach(([, n], k) => { soma += n; const ate = soma; passos.push([T0 + k * TL, (pulou) => { contar(ate); if (!pulou) jogo.bipe(nota(7 + Math.min(14, k * 2)), 0.05, 0.045, 0); }]); });
-    // as medalhas da batalha (nas missões, as estrelas)
+    // as medalhas da batalha (nas missões, as estrelas). Com duas fileiras delas não cabe quantos derrubou e quantas vezes caiu: está em Números
     const l = r.medalhas.slice().sort((a, b) => b.pontos - a.pontos), mostra = l.slice(0, 6), TM = 150;
-    html += '<section class="fp-feitos chapa">' + (m.destaque || (l.length ? '<h3>Medalhas <small>+' + fmt(r.dasMedalhas) + ' pontos</small></h3><div class="fp-medalhas' + (mostra.length > 3 ? ' muitas' : '') + '">' + mostra.map((x, k) => '<div' + atraso(T1 + k * TM) + '>' + medalha(x.id) + (x.n > 1 ? '<em>×' + x.n + '</em>' : '') + '<small>' + x.nome + '</small></div>').join('') + '</div>' : '<h3>Medalhas</h3><p class="fp-dica">Derrube dois caças em até ' + fmt(P.medJanela) + ' segundos para ganhar a primeira.</p>'))
-      + (m.destaque || m.abates === undefined ? '' : '<p class="fp-conta"><span>Derrubou <b>' + fmt(m.abates) + '</b></span>' + (m.caiu >= 0 ? '<span>Caiu <b>' + fmt(m.caiu) + '</b></span>' : '') + (r.serie > 1 && r.vitoria ? '<span class="fp-serie">' + ic('chama') + '<b>' + r.serie + '</b> seguidas</span>' : '') + '</p>') + '</section>';
+    html += '<section class="fp-feitos chapa">' + (m.destaque || (l.length ? '<h3>Medalhas <small>+' + fmt(r.moedasMedalhas || r.dasMedalhas) + (!r.moedasMedalhas ? ' pontos' : r.medalhasNoTeto ? ' (máximo)' : ' moedas') + '</small></h3><div class="fp-medalhas' + (mostra.length > 3 ? ' muitas' : '') + '">' + mostra.map((x, k) => '<div' + atraso(T1 + k * TM) + '>' + medalha(x.id) + (x.n > 1 ? '<em>×' + x.n + '</em>' : '') + '<small>' + x.nome + ' <b>+' + x.pontos + '</b></small></div>').join('') + '</div>' : '<h3>Medalhas</h3><p class="fp-dica">Derrube dois caças em até ' + fmt(P.medJanela) + ' segundos para ganhar a primeira.</p>'))
+      + (m.destaque || m.abates === undefined || mostra.length > 3 ? '' : '<p class="fp-conta"><span>Derrubou <b>' + fmt(m.abates) + '</b></span>' + (m.caiu >= 0 ? '<span>Caiu <b>' + fmt(m.caiu) + '</b></span>' : '') + '</p>') + '</section>';
     if (!m.destaque) mostra.forEach((x, k) => passos.push([T1 + k * TM, (pulou) => { if (!pulou) { jogo.bipe(nota(12 + k * 2), 0.06, 0.06, 0); jogo.bipe(nota(19 + k * 2), 0.1, 0.05, 0.05); jogo.vibrar(12); } }]));
     // o nível
     const T2 = T1 + (m.destaque ? 200 : mostra.length * TM) + 150, T3 = T2 + (sobe ? 950 : 750);
@@ -1233,6 +1230,6 @@ globalThis.VOO_HANGAR = (jogo) => {
     },
     nivel: () => nivel().nivel, patente: () => patente().nome,
     // para os testes
-teste: { E, get P() { return P; }, get exposto() { return exposto; }, get pedido() { return pedido; }, get guincho() { return guincho; }, get olho() { return olho; }, get sala() { return S; }, get pronta() { return salaPronta; }, virar: (r, a) => { giro = r; solto = 0; alturaExtra = a || 0; }, get bau() { return bau; }, VISTAS, TINTAS, provar: (id) => pintarExposto(id) },
+teste: { E, get P() { return P; }, get exposto() { return exposto; }, get pedido() { return pedido; }, get guincho() { return guincho; }, get olho() { return olho; }, get sala() { return S; }, get pronta() { return salaPronta; }, virar: (r, a) => { giro = r; solto = 0; alturaExtra = a || 0; }, get bau() { return bau; }, VISTAS, TINTAS, provar: (id) => pintarExposto(id), faixa: (q) => faixaQuase(q) },
   };
 };

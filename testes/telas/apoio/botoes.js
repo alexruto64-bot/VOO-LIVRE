@@ -10,6 +10,8 @@ const OLHA = (dentro) => `(() => {
   const redondo = (e) => { const r = e.getBoundingClientRect(); return Math.abs(r.width - r.height) < 2 && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= (/%/.test(getComputedStyle(e).borderTopLeftRadius) ? 50 : r.width / 2 - 1); };      // (dos redondos, vale o círculo)
   // o pedaço que aparece: o retângulo cortado por quem o contém
   const corte = (e) => { let r = e.getBoundingClientRect(), c = { l: r.left, t: r.top, r: r.right, b: r.bottom }; for (let p = e.parentElement; p; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll|hidden|clip/.test(s.overflowX + s.overflowY)) { const q = p.getBoundingClientRect(); c = { l: Math.max(c.l, q.left), t: Math.max(c.t, q.top), r: Math.min(c.r, q.right), b: Math.min(c.b, q.bottom) }; } } return c; };
+  // o brilho que passa pelos botões sai pela beirada deles de tempos em tempos e parecia texto cortado: aqui ele fica parado
+  const semBrilho = document.createElement('style'); semBrilho.textContent = '*::before, *::after { animation: none !important; }'; document.head.append(semBrilho);
   if (document.documentElement.scrollWidth > W + 1 || document.documentElement.scrollHeight > H + 1) ruins.push('a página ficou maior que a tela');
   const todos = [...(document.querySelector('${dentro}') || document).querySelectorAll('button, a[href], input:not([type=checkbox]):not([type=radio]), select, label')].filter(vis).filter((e) => e.tagName !== "A" || getComputedStyle(e).display !== "inline").filter((e) => e.tagName !== 'LABEL' || e.querySelector('input'));
   // some? O dedo acerta nele, mas a pessoa não o vê
@@ -47,6 +49,7 @@ const OLHA = (dentro) => `(() => {
     if (Math.min(r.width, r.height) < 26) ruins.push('pequeno para o dedo: ' + nome(e) + ' ' + Math.round(r.width) + ' por ' + Math.round(r.height));
     for (const t of [e, ...e.querySelectorAll('span, b, small')]) { if (!t.childNodes.length || !vis(t) || t.children.length > 0 && t !== e) continue; const s = getComputedStyle(t); if (t.scrollWidth > t.clientWidth + 2 && t.clientWidth > 0 && s.overflowX !== 'visible' && s.display !== 'inline') ruins.push('texto cortado: ' + nome(t)); }
   }
+  semBrilho.remove();
   return { quantos: todos.length, ruins: [...new Set(ruins)] };
 })()`;
 // a tela já entrou: tem botão aparecendo e nenhuma animação com fim ainda andando neste pedaço (as que não param nunca não contam)

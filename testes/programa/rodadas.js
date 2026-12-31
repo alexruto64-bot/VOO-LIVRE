@@ -15,7 +15,7 @@ const RODANDO = path.join(HISTORICO, 'rodando.json'), RESULTADOS = path.join(HIS
 const JUNTOS = 1, PRAZO = 10 * 60000, ESQUECIDA = 60 * 60000;
 export const ORIGENS = { botao: 'você, pelo botão', claude: 'Claude', subida: 'antes de subir' };
 /** As áreas, na ordem em que aparecem na janela. É a primeira frase do DE ONDE VEM de cada teste. */
-export const AREAS = ['O jogo inteiro', 'Voo e controles', 'Armas', 'Telas e menus', 'Hangar, moedas e prêmios', 'História e treino', 'Jogar online', 'Tabela de ajustes', 'Publicação'];
+export const AREAS = ['O jogo inteiro', 'Voo e controles', 'Armas', 'Telas e menus', 'Hangar, moedas e prêmios', 'História e treino', 'Jogar online', 'Números do jogo', 'Publicação'];
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const lerJson = (arq) => { try { return JSON.parse(fs.readFileSync(arq, 'utf8')); } catch (e) { return null; } };

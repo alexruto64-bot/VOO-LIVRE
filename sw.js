@@ -1,5 +1,5 @@
 // Service worker do Voo Livre: guarda o jogo no aparelho para ele abrir e rodar sem internet.
-// - As páginas (o jogo e a tabela de ajustes) e o manifesto (nome e ícone do app) vêm da rede quando dá (para pegar a
+// - A página do jogo e o manifesto (nome e ícone do app) vêm da rede quando dá (para pegar a
 //   versão nova); sem rede, ou com a rede lenta, vêm da cópia guardada.
 // - Os outros arquivos do jogo (modelos, texturas, sons) vêm da cópia guardada; o que ainda não estiver guardado vem
 //   da rede e fica guardado. O botão "Baixar tudo" da tela de início guarda de uma vez o que falta.
@@ -12,7 +12,7 @@ const FONTES = 'voo-fontes-1';
 const NOSSOS = [PAGINA, ARQUIVOS, FONTES];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(PAGINA).then((c) => c.addAll(['./', 'ajustes.html', 'manifest.webmanifest'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(PAGINA).then((c) => Promise.all([c.addAll(['./', 'manifest.webmanifest']), c.delete('ajustes.html')])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (e) => {
 async function pagina(req, e) {
   const cache = await caches.open(PAGINA);
   const caminho = new URL(req.url).pathname;
-  const chave = caminho.endsWith('/ajustes.html') ? 'ajustes.html' : caminho.endsWith('.webmanifest') ? 'manifest.webmanifest' : './';
+  const chave = caminho.endsWith('.webmanifest') ? 'manifest.webmanifest' : './';
   const rede = fetch(new Request(req, { cache: 'no-cache' })).then((r) => {
     if (r.ok && !r.redirected) cache.put(chave, r.clone());
     return r;

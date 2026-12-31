@@ -1,5 +1,5 @@
 // A "assinatura" de cada foto da folha de fotos de perfil: a cor média de 4 por 4 pedaços. Serve para saber se alguém trocou uma foto.
-//   const l = await p.roda(ASSINA("texturas/fotos_12.webp", 20));      // [[48 números], …]
+//   const l = await p.roda(ASSINA("texturas/fotos_123.webp", 20));      // [[48 números], …]
 export const ASSINA = (arquivo, quantas, porLinha = 6) => `
   const im = new Image(); im.src = '${arquivo}'; await im.decode();
   const lado = im.naturalWidth / ${porLinha}, c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;

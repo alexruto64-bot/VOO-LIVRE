@@ -1,8 +1,8 @@
 // NOME: Pausa, fim de partida e sala: os botões cabem e dão para tocar
 // O QUE CONFERE: Nas telas que só aparecem jogando (botões do voo, pausa, fim com prêmio e com números, sala do online), em três celulares:
-//   todo botão cabe, nada fica por cima dele, um não encosta no outro, o texto não é cortado e o fim não mostra o voo por trás. Na sobrevivência e
-//   nas missões, os números do fim enchem a tela em cartões grandes.
-// DE ONDE VEM: Telas e menus. Dezembro de 2026: botões que saíam da tela ou ficavam atrás de outra coisa.
+//   todo botão cabe, nada fica por cima dele, um não encosta no outro, o texto não é cortado e o fim não mostra o voo por trás. Com o máximo de
+//   medalhas, nada sai de dentro das caixas do prêmio. Na sobrevivência e nas missões, os números do fim enchem a tela.
+// DE ONDE VEM: Telas e menus. Dezembro de 2026: botões que saíam da tela ou ficavam atrás de outra coisa, e a conta das medalhas fora da caixa.
 //
 import { teste, confere } from "./apoio/jogo.js";
 import { olhaBotoes } from "./apoio/botoes.js";
@@ -17,9 +17,12 @@ await teste(async () => {
     await p.voo("for (let k = 0; k < 6; k++) { a.vida = 100; a.invulneravel = 3; const c = R.inimigos.findIndex((i) => i.vivo && i.time !== a.time); if (c >= 0) { R.inimigos[c].invulneravel = 0; T.ferirK(c, 1000); } passa(0.4); } return 1"); await p.solta();
     await p.pausa(); await p.ate("!document.getElementById('pausa').hidden", 10); await olha("pausa", "#pausa");
     await p.toca("#continuar"); await p.ate("__voo.estado === 'voando'", 10);
-    await p.roda("__vooTeste.pontuar(0, 900); __vooTeste.tempoPartida(0.3); return 1");
+    // o pior caso para a tela do fim: seis medalhas, repetidas e de nome comprido, no máximo de moedas
+    await p.roda("const n = __vooTeste.numeros().numeros; n.tempo = 91; Object.assign(n.medalhas, { multiplo: 4, seq5: 2, triplo: 2, dobra: 2, melhor: 1 }); __vooTeste.pontuar(0, 900); __vooTeste.tempoPartida(0.3); return 1");
     confere(`${tela}: a partida acabou`, await p.ate("!document.getElementById('fim').hidden", 15));
     await p.ate("document.querySelector('#fim-premio .fp-nivel')", 10); await p.roda("document.getElementById('fim-premio').click(); return 1"); await olha("fim, prêmio");
+    const fora = await p.roda("const l = []; for (const s of document.querySelectorAll('#fim-premio .chapa')) { const r = s.getBoundingClientRect(); for (const e of s.querySelectorAll('h3, p, b, small, em, svg, button')) { if (!e.getClientRects().length || e.closest('ul')) continue; const q = e.getBoundingClientRect(); if (q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.left < r.left - 1) l.push((e.textContent.trim() || e.tagName).slice(0, 30) + ' (' + Math.round(q.bottom - r.bottom) + ')'); } } return { fora: l, medalhas: document.querySelectorAll('#fim-premio .fp-medalhas > div').length }");
+    confere(`${tela}: com seis medalhas, nada sai de dentro das caixas do prêmio`, fora.medalhas === 6 && !fora.fora.length, fora);
     confere(`${tela}: os mostradores do voo não aparecem atrás do fim`, await p.roda("const h = document.getElementById('hud'); return !h || h.hidden || getComputedStyle(h).display === 'none'"));
     await p.toca("#fim-abas [data-fim=numeros]"); await olha("fim, números");
     await p.toca("#fim-menu"); await p.ate("__vooTeste.tela() === 'menu'", 10);

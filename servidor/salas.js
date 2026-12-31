@@ -8,7 +8,7 @@
 // Quem abre a pausa continua movendo o próprio caça, que segue reto. Quem sai do jogo (outro aplicativo, a tela apagada) não consegue: o
 // aparelho para tudo. Ele avisa ("fora", com ar: 1), e o caça continua no ar com o mestre ("auto") até a pessoa voltar ou ser derrubada.
 
-export const PROTOCOLO = 2;                // muda quando a conversa entre o jogo e o servidor muda: quem está com outro número precisa atualizar
+export const PROTOCOLO = 3;                // muda quando a conversa entre o jogo e o servidor muda: quem está com outro número precisa atualizar
 export const REGRAS = {
   maximo: 16,                              // pessoas por sala; deu isso, a sala aberta seguinte é outra
   esperaSozinho: 60,                       // s: na sala aberta, sem ninguém para jogar junto, a partida começa contra o computador
@@ -26,7 +26,7 @@ export const REGRAS = {
   equipe: 5,                               // juntos: a equipe das pessoas é completada até isto, contra pelo menos isto do outro lado
   inimigosMax: 8,                          // juntos: no máximo isto de caças do outro lado
   bonusSozinho: 30,                        // pontos a mais por derrubar um caça que ninguém mais acertou
-  minutosAberta: 5,                        // min: a partida da sala aberta (na sala por código vale a tabela de ajustes do dono)
+  minutosAberta: 5,                        // min: a partida da sala aberta (a da sala por código dura o mesmo que a do mata-mata; quem diz é o aparelho do dono)
 };
 // de quanto em quanto tempo cada aparelho manda a posição (ms). Com mais gente na sala, um pouco menos vezes: economiza a cota grátis
 export const ritmoDe = (n) => (n <= 4 ? 100 : n <= 8 ? 120 : n <= 12 ? 140 : 160);
@@ -36,8 +36,8 @@ const MODOS = ['todos', 'juntos'], CACAS = ['f16', 'f5', 'f4', 'viper', 'gripen'
 const CEUS = ['dia', 'amanhecer', 'entardecer', 'noite', 'nublado', 'neblina', 'tempestade'];
 const ARMAS = ['tiro', 'guiado', 'foguete', 'trombada', 'chao', 'agua'];
 const NOMES = ['Falcão', 'Tigre', 'Lobo', 'Raio', 'Cobra', 'Águia', 'Trovão', 'Fantasma', 'Vulcão', 'Tufão', 'Corisco', 'Gavião', 'Pantera', 'Sombra'];
-// a sala aberta troca de lugar e de céu a cada partida
-const RODIZIO = [['floresta', 'dia'], ['cidade', 'entardecer'], ['litoral', 'dia'], ['acores', 'amanhecer'], ['cidade', 'dia'], ['floresta', 'entardecer'], ['litoral', 'nublado'], ['acores', 'dia']];
+// a sala aberta sorteia o lugar e o céu de cada partida (até a 12.1 era uma lista em ordem, que começava sempre pela floresta)
+const CEUS_ABERTA = ['dia', 'amanhecer', 'entardecer', 'nublado'];      // (os que deixam enxergar bem de longe)
 const BOT0 = 40, BOT1 = 249;               // os números dos caças do computador; os das pessoas vão de 1 a 16
 const PACOTE_MAX = 4096, TEXTO_MAX = 6144;
 
@@ -55,16 +55,11 @@ export function limparNome(x) {
 function limparConfig(c, antes) {
   c = c && typeof c === 'object' ? c : {};
   antes = antes || {};
-  const m = {};
-  if (c.mudancas && typeof c.mudancas === 'object') {
-    for (const [k, v] of Object.entries(c.mudancas).slice(0, 120)) if (/^[a-zA-Z]{2,30}$/.test(k) && typeof v === 'number' && Number.isFinite(v)) m[k] = v;
-  }
   return {
     modo: umDe(c.modo, MODOS, antes.modo || 'todos'),
     cenario: umDe(c.cenario, CENARIOS, antes.cenario || 'floresta'),
     ceu: umDe(c.ceu, CEUS, antes.ceu || 'dia'),
     duracao: numero(c.duracao, 1, 30, antes.duracao || 5),
-    mudancas: c.mudancas ? m : antes.mudancas || {},      // o que o dono mudou na tabela de ajustes do mata-mata
     pcs: Math.round(numero(c.pcs, -1, REGRAS.maximo - 1, antes.pcs === undefined || antes.pcs === null ? -1 : antes.pcs)),      // caças do computador que o dono escolheu (-1: sem escolha)
   };
 }
@@ -86,6 +81,7 @@ export class Sala {
     this.dono = 0;
     this.estado = 'espera';                // espera | partida
     this.partida = 0;                      // quantas partidas a sala já teve
+    this.sorteada = -1;                    // na sala aberta: para qual partida o lugar já foi sorteado
     this.inicio = this.fim = 0;
     this.comeca = 0;                       // quando a partida começa sozinha (0 = só quando o dono mandar)
     this.porque = '';                      // sozinho | junta | proxima
@@ -267,9 +263,14 @@ export class Sala {
     return this.cfg.modo === 'todos' ? Math.min(this.cfg.pcs, cabem) : Math.max(1, Math.min(this.cfg.pcs, cabem));
   }
   temComQuem() { return this.gente.size > 1 || this.cfg.pcs < 0 || this.quantosPcs() > 0; }
+  // a próxima partida da sala aberta: um lugar sorteado, que nunca é o da anterior. O sorteio de cada partida é um só: o que a sala mostrou na
+  // espera (e os celulares já foram carregando) é o que vale
   proximaAberta() {
-    const [cenario, ceu] = RODIZIO[this.partida % RODIZIO.length];
-    return limparConfig({ modo: 'todos', cenario, ceu, duracao: REGRAS.minutosAberta, mudancas: {} });
+    if (this.sorteada === this.partida) return this.cfg;
+    const antes = this.sorteada < 0 ? null : this.cfg.cenario, l = CENARIOS.filter((c) => c !== antes);
+    const sorteia = (x) => x[Math.floor(this.sorte() * x.length)];
+    this.sorteada = this.partida;
+    return limparConfig({ modo: 'todos', cenario: sorteia(l), ceu: sorteia(CEUS_ABERTA), duracao: REGRAS.minutosAberta });
   }
   mandarSala() {
     const s = {
@@ -351,7 +352,7 @@ export class Sala {
     return [...this.gente.values()].map(linha).concat([...this.bots.values()].map(linha));
   }
   mandarPartida(j) {
-    this.mandar(j.con, { t: 'partida', n: this.partida, eu: j.id, modo: this.cfg.modo, cenario: this.cfg.cenario, ceu: this.cfg.ceu, duracao: this.cfg.duracao, mudancas: this.cfg.mudancas,
+    this.mandar(j.con, { t: 'partida', n: this.partida, eu: j.id, modo: this.cfg.modo, cenario: this.cfg.cenario, ceu: this.cfg.ceu, duracao: this.cfg.duracao,
       s: this.hora(), inicio: this.inicio, fim: this.fim, mestre: this.mestre, ritmo: ritmoDe(this.gente.size), pilotos: this.listaPilotos(), equipes: this.equipes.map(Math.round) });
   }
   mandarPilotos() {
@@ -515,14 +516,14 @@ export class Sala {
   resumo() {
     const p = (x) => ({ id: x.id, nome: x.nome, caca: x.caca, pontos: x.pontos, abates: x.abates, mortes: x.mortes, time: x.time, vaga: x.vaga, pessoa: x.pessoa });
     return {
-      criada: this.criada, cfg: this.cfg, dono: this.dono, estado: this.estado, partida: this.partida, inicio: this.inicio, fim: this.fim, acabouEm: this.acabouEm, equipes: this.equipes, proximoBot: this.proximoBot,
+      criada: this.criada, cfg: this.cfg, dono: this.dono, estado: this.estado, partida: this.partida, sorteada: this.sorteada, inicio: this.inicio, fim: this.fim, acabouEm: this.acabouEm, equipes: this.equipes, proximoBot: this.proximoBot,
       vaziaDesde: this.vaziaDesde, gente: [...this.gente.values()].map((j) => ({ ...p(j), chave: j.chave, entrou: j.entrou, caiuEm: j.con ? 0 : j.caiuEm })), bots: [...this.bots.values()].map(p), em: this.hora(),
     };
   }
   restaurar(r) {
     if (!r || !r.criada) return;
     const agora = this.hora();
-    Object.assign(this, { criada: true, cfg: limparConfig(r.cfg), dono: r.dono, estado: r.estado, partida: r.partida, inicio: r.inicio, fim: r.fim, acabouEm: r.acabouEm, equipes: r.equipes, proximoBot: r.proximoBot, vaziaDesde: r.vaziaDesde });
+    Object.assign(this, { criada: true, cfg: limparConfig(r.cfg), dono: r.dono, estado: r.estado, partida: r.partida, sorteada: Number.isInteger(r.sorteada) ? r.sorteada : -1, inicio: r.inicio, fim: r.fim, acabouEm: r.acabouEm, equipes: r.equipes, proximoBot: r.proximoBot, vaziaDesde: r.vaziaDesde });
     for (const j of r.gente) this.gente.set(j.id, { ...j, con: null, fora: true, caiuEm: j.caiuEm || r.em, foraEm: r.em, visto: agora });
     for (const b of r.bots) this.bots.set(b.id, b);
     if (this.estado === 'partida') this.paradaDesde = r.em;      // o tempo que ficou desligada não conta

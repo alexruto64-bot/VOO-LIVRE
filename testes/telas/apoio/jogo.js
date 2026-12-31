@@ -205,8 +205,12 @@ export async function abreJogo(opc = {}) {
       await p.roda('const n = document.querySelector("#novidade"); if (n && !n.hidden) [...n.querySelectorAll("button")].pop().click(); return 1');
       return ok;
     },
-    /** Decola: { modo: 'livre' | 'sobrevivencia' | 'equipe' | 'missoes', cenario, ceu, caca, missao } e devolve true quando está voando. */
-    async voa({ modo = 'livre', cenario = 'floresta', ceu, caca, missao = 1 } = {}) {
+    /**
+     * Começa um voo: { modo: 'livre' | 'sobrevivencia' | 'equipe' | 'missoes', cenario, ceu, caca, missao } e devolve true quando está voando.
+     * Nas montanhas a partida começa com os caças parados nos hangares; aqui eles já surgem no ar, em cima deles, para o teste ir direto ao
+     * que interessa. Com decola: true, fica como é para a pessoa.
+     */
+    async voa({ modo = 'livre', cenario = 'floresta', ceu, caca, missao = 1, decola = false } = {}) {
       if (await p.roda('return __voo.estado === "voando"')) { await p.roda('window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyP", key: "p" })); return 1'); await p.ate('__voo.estado === "pausado"', 10); }
       if (await p.roda('return ["pausado", "fim"].includes(__voo.estado)')) { await p.roda('document.getElementById("trocar").click(); return 1'); await p.ate('__voo.estado === "inicio"', 10); }
       if (await p.roda('return __vooTeste.tela() !== "inicio"')) { await p.roda('__vooTeste.mostrar("inicio"); return 1'); await p.ate('__vooTeste.tela() === "inicio"', 10); }      // a tela "Preparar voo"
@@ -220,7 +224,9 @@ export async function abreJogo(opc = {}) {
       }
       await p.ate('/pronto/i.test(document.getElementById("carga-texto").textContent)', 40);
       await p.roda('__vooTeste.decolar(); return 1');
-      return !!await p.ate('__voo.estado === "voando"', 40);
+      const voou = !!await p.ate('__voo.estado === "voando"', 40);
+      if (voou && !decola) await p.roda('if (__vooTeste.semDecolagem) __vooTeste.semDecolagem(); return 1');
+      return voou;
     },
     async fecha() { paginas.splice(paginas.indexOf(p), 1); await nav.envia('Target.disposeBrowserContext', { browserContextId }); },
   };

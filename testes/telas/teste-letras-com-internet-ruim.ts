@@ -1,5 +1,5 @@
 // NOME: Internet ruim: o jogo abre logo, e tudo cabe sem as letras de fora
-// O QUE CONFERE: As letras do jogo vêm do site do Google. Com esse site travado (nunca responde), o jogo e a tabela de ajustes têm que abrir do
+// O QUE CONFERE: As letras do jogo vêm do site do Google. Com esse site travado (nunca responde), o jogo tem que abrir do
 //   mesmo jeito, em poucos segundos. Sem ele, com as letras do próprio celular, nada pode sair da tela, encostar ou ficar cortado.
 // DE ONDE VEM: O jogo inteiro. Erro achado pelos testes em 28/12/2026: a internet demorou e o jogo ficou mais de um minuto sem abrir.
 //
@@ -14,7 +14,7 @@ await teste(async () => {
     const p = await abreJogo({ nome, letras: "travadas", caminho }), t0 = Date.now(), abriu = await p.ate(aberta, 25), s = (Date.now() - t0) / 1000;
     confere(`${nome}: abre com o site das letras travado`, abriu, `${s.toFixed(0)} s`); await p.fecha();
   };
-  await Promise.all([travado("/", "o jogo", "window.__vooTeste && !document.getElementById('capa').hidden && document.getElementById('capa').getClientRects().length"), travado("/ajustes.html#equipe", "a tabela de ajustes", "document.querySelectorAll('.linha input').length > 3")]);
+  await Promise.all([travado("/", "o jogo", "window.__vooTeste && !document.getElementById('capa').hidden && document.getElementById('capa').getClientRects().length")]);
   // sem as letras de fora: as telas com mais texto continuam cabendo
   const cabe = async (tela: string) => {
     const p = await abreJogo({ nome: tela + " sem as letras", tela, letras: "cortadas", perfil: PERFIL }), olha = (nome: string) => olhaBotoes(p, `${tela} sem as letras, ${nome}`, "", 250);

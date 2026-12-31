@@ -3,8 +3,8 @@ MELHOR JOGO DE AVIAO
 
 **Jogar agora:** https://alexruto64-bot.github.io/VOO-LIVRE/
 
-Jogo de avião em 3D para o celular deitado (controles na tela). Treze caças, quatro cenários (floresta com serra e rio, uma cidade
-grande, os Açores com ilhas de verdade e um mar com ilhotas), sete céus (do amanhecer à tempestade) e quatro modos: voo livre,
+Jogo de avião em 3D para o celular deitado (controles na tela). Treze caças, cinco cenários (montanhas com lagos e túneis, floresta com serra
+e rio, uma cidade grande, os Açores com ilhas de verdade e um mar com ilhotas), sete céus (do amanhecer à tempestade) e quatro modos: voo livre,
 sobrevivência (você contra ondas de caças), mata-mata 5 × 5 em equipe e seis missões contra alvos no chão e no mar. E dá para jogar
 online, em salas de até 16 pessoas. Quem entra pela primeira vez conhece o comandante Duarte, a base e o esquadrão, e aprende a voar
 num treino de verdade. Os caças se compram, se melhoram e se pintam com as moedas que cada partida paga. Abre numa capa, como um jogo
@@ -71,8 +71,28 @@ As moedas de cada partida vêm do resultado:
 | Sobrevivência | 15 por nível passado |
 | Missões | 20, 25, 30, 35, 40 e 50, da mais fácil à mais difícil |
 
-No mata-mata e no online, a primeira vitória do dia paga em dobro, e cada vitória seguida, um pouco mais. Os pontos e as medalhas do
-combate (dois abates seguidos, abate de longe, vingança…) não pagam moedas: fazem o piloto subir de nível. Há também caixas, uma da base
+No mata-mata e no online, a primeira vitória do dia paga em dobro. Vitória seguida não paga nada a mais (versão 12.2). Os pontos do combate
+não viram moedas: fazem o piloto subir de nível.
+
+As medalhas da partida pagam moedas, e o mesmo tanto em pontos, ganhe ou perca (versão 12.2):
+
+| Medalha | Como se ganha | Moedas |
+|---|---|---|
+| Primeiro abate | O primeiro da partida | 10 |
+| Vingança | Derrubar quem derrubou você | 10 |
+| Abate duplo | 2 abates em 12 segundos | 15 |
+| Na mosca | Abate com foguete | 15 |
+| Em chamas | 3 abates sem cair | 20 |
+| Dose dupla | 2 abates duplos na mesma partida | 25 |
+| Abate triplo | 3 abates, cada um até 12 segundos depois do outro | 30 |
+| Casco de ferro | Terminar a partida sem cair | 30 |
+| Imparável | 5 abates sem cair | 40 |
+| Abate múltiplo | 4 abates ou mais, cada um até 12 segundos depois do outro | 50 |
+| Melhor da partida | Mais pontos que todos | 50 |
+| Nenhum dano | Terminar a partida sem levar dano nenhum | 60 |
+
+Casco de ferro e Nenhum dano só valem para quem derrubou alguém e voou mais de um minuto e meio. O máximo em medalhas é 150 moedas por
+partida, e 60 na sobrevivência; nas missões elas valem só pontos. Quem sai no meio não recebe as moedas delas. Há também caixas, uma da base
 que fica pronta a cada 4 horas, e conquistas de carreira. Tudo sai de jogar: não há prêmio por tempo de tela, faltar um dia não tira
 nada, e caixa não é vendida (Lei 15.211/2025). Quem sai no meio fica só com os pontos do que fez e com os níveis que já passou. O voo
 livre não paga. **No jogo online as forças dos caças e as melhorias não valem:** todos voam iguais, e lá o que muda é só a aparência.
@@ -80,12 +100,11 @@ livre não paga. **No jogo online as forças dos caças e as melhorias não vale
 Quem já jogava começa no nível da patente que tinha, com moedas pelo que fez, e fica com o caça que estava usando.
 
 As regras ficam em `economia.js` (sem tela e sem 3D, dá para testar no Node), as telas e o hangar em `hangar.js` e o visual em
-`hangar.css`. Todos os números estão no `valores.js`, no modo `progresso`, e podem ser vistos e testados em
-`ajustes.html#progresso` (a aba só aparece por esse endereço). O que a pessoa tem fica guardado no navegador (`localStorage`
+`hangar.css`. Todos os números estão no `valores.js`, no modo `progresso`. O que a pessoa tem fica guardado no navegador (`localStorage`
 `voo-perfil`).
 
 O hangar é todo do jogo: a sala, a pista lá fora e as luzes ficam em `hangar3d.js` e `modelos/hangar_12.bin`, o trem de pouso de cada
-caça em `trem.js` e as texturas em `texturas/hangar_*_12.webp`. Os capacetes das fotos de perfil (`texturas/fotos_12.webp`) foram
+caça em `trem.js` e as texturas em `texturas/hangar_*_12.webp`. Os capacetes das fotos de perfil (`texturas/fotos_123.webp`) foram
 desenhados para o jogo; os emblemas e os céus das artes dos modos (`modos/*_12.webp`) foram gerados com o FLUX.1 schnell (licença
 Apache 2.0), e a cena do navio das Missões, com o
 [HiDream-O1-Image](https://huggingface.co/HiDream-ai/HiDream-O1-Image-Dev-2604) (licença MIT). Os caças dessas artes são os modelos do
@@ -100,22 +119,18 @@ virar no controle básico, virar no profissional, escolher entre os dois, invert
 teleguiado (e de que distância ele trava) e flares contra um míssil de verdade. O alvo voa reto e não atira. No fim, um passeio pelas
 telas da base. **Já sei jogar** pula o treino, cada lição pode ser pulada, e em Como jogar dá para treinar de novo.
 
-As falas ficam em `radio/vozes_treino_12.bin` e `radio/falas_treino_12.json` (a mesma voz do rádio) e a lógica em `tour.js` e `tour.css`.
+As falas ficam em `radio/vozes_treino_122.bin` e `radio/falas_treino_122.json` (a mesma voz do rádio, 15% mais rápida desde a versão
+12.2, sem mudar o tom) e a lógica em `tour.js` e `tour.css`.
 
-## Tabela de ajustes
+## Os números do jogo
 
-Em Configurações, **Abrir a tabela** leva à página `ajustes.html`, com todos os valores do jogo. Cada jogo tem a sua página
-(Sobrevivência, Mata-mata, Missões e Voo livre). Na Sobrevivência cada nível, de 1 a 15, tem os seus valores (depois do 15, o
-jogo segue com os do 15); nas Missões, cada uma das seis tem os seus. Dentro de cada página, os valores ficam por categoria: Caça, Mira e assistência, Tiro, Míssil teleguiado,
-Míssil normal, Flares e nuvens, Pilotos do computador, Ondas de inimigos ou Partida, Caixas e ases, Missão, Defesas do chão, Rádio dos pilotos e Radar.
+Todos os números (velocidade, força do tiro, tempo da trava, flares, prêmios, decolagem) ficam numa lista só, em `valores.js`, com o nome, a
+unidade e os limites de cada um. Cada jogo (Sobrevivência, Mata-mata, Missões e Voo livre) tem os seus. Na Sobrevivência cada nível, de 1 a 15,
+também tem os seus (depois do 15, o jogo segue com os do 15); nas Missões, cada uma das seis. Os caças do computador usam os mesmos números do
+caça da pessoa.
 
-O que você muda lá fica guardado neste navegador (`localStorage` `voo-ajustes`) e vale a partir do próximo voo; o menu avisa
-quando há valores mudados. Para valer para todos os jogadores, é preciso mudar os padrões em `valores.js`, que é a lista única
-de valores que o jogo e a tabela usam. **Copiar valores** copia o que foi mudado, para isso.
-
-Cada valor da tabela explica como funciona, o que acontece ao aumentar e ao diminuir, para que lado ele fica melhor e, quando
-ajuda, dá um exemplo feito com os valores atuais. Os caças do computador têm os mesmos valores do seu: uma arma mais forte fica
-mais forte para você e para eles.
+São iguais para todo mundo. A página `ajustes.html`, em que cada um mudava os seus, saiu do jogo em 31/12/2026, e o que ela guardou no
+aparelho (`localStorage` `voo-ajustes`) não vale mais.
 
 ## Os caças
 
@@ -123,13 +138,11 @@ Na tela Jogar você escolhe com qual dos seus caças voar; os outros se compram 
 licença CC BY 4.0 (uso livre com crédito ao autor), menos onde está escrito outra coisa. **Só a forma é deles:** nos dez marcados com ★ a
 pintura foi refeita para o jogo, porque a original usava fotos e desenhos de outras pessoas.
 
-- **F-16D** — [General Dynamics F-16D Block 60](https://sketchfab.com/3d-models/general-dynamics-f-16d-block-60-ea8edb08d79e4eafa9c794c581f88cf3), por Muhamad Mirza Arrafi.
+- **F-16D**, **F-16C Viper** e **F-14** — feitos por nós (29 e 30/12/2026). A forma do corpo saiu do Tripo AI (plano pago), de fotos da NASA em domínio público; asas, caudas, bocais, cabine e pintura são nossas.
 - **F-5E** ★ — [Northrop F-5E Tiger II](https://sketchfab.com/3d-models/northrop-f-5e-tiger-ii-cdf665a536b34879b3b56026ce4ae962), por mgg8 (CC0).
 - **F-4** ★ — [McDonnell Douglas F-4 Phantom II](https://sketchfab.com/3d-models/mcdonnell-douglas-f-4-phantom-ii-1ea38a66a59048529d27b24a570c5e07), por andertan.
-- **F-16C Viper** — tirado do arquivo `Jet and flame fire with material.blend` (origem e licença a confirmar).
 - **Gripen** ★ — [JAS 39 Gripen](https://sketchfab.com/3d-models/jas39-gripen-a2b70c2f92af45d18d95f02b60621dbf), por helijah.
 - **F/A-18F** ★ — [Boeing F/A-18E/F "Super Hornet"](https://sketchfab.com/3d-models/boeing-fa-18ef-super-hornet-f71e9fea01e24fea9b1b380161d21d38), por andertan.
-- **F-14** — [F-14 Tomcat Top Gun (Gear Up)](https://sketchfab.com/3d-models/f-14-tomcat-top-gun-gear-up-downloadable-9d2d0c87539046aa8c2198fcc47cdcf8), por dwsd.
 - **Rafale** ★ — [Dassault Rafale](https://sketchfab.com/3d-models/dassault-rafale-fabb8472bc2e413282c80406b13ff1a7), por andertan.
 - **Typhoon** ★ — [Eurofighter Typhoon EF-2000](https://sketchfab.com/3d-models/eurofighter-typhoon-ef-2000-84c33660f1824d14babc9267967af865), por andertan.
 - **F-15** ★ — [F-15 model](https://sketchfab.com/3d-models/f-15-model-f945dc1fc12e4fd9a3c88a9676ff60a0), por AConnorB.
@@ -137,12 +150,12 @@ pintura foi refeita para o jogo, porque a original usava fotos e desenhos de out
 - **F-22** ★ — [Lockheed Martin F-22 Raptor](https://sketchfab.com/3d-models/lockheed-martin-f-22-raptor-7e7b3c372e374dda98e70208d09cfdcf), por andertan.
 - **Su-57** ★ — [Sukhoi Su-57 Felon](https://sketchfab.com/3d-models/sukhoi-su-57-felon-09d546b4355c4fa6882ca46e05069bee), por andertan.
 
-**Mísseis de cada caça:** cada um leva o seu, com nome, forma, velocidade e distância de trava próprios (`armas3d.js` e a tabela). Eles
+**Mísseis de cada caça:** cada um leva o seu, com nome, forma, velocidade e distância de trava próprios (`armas3d.js` e `valores.js`). Eles
 ficam pendurados nas asas, soltam, caem um pouco, acendem e vão; o que foi lançado some da asa. A distância da trava cresce com a
 melhoria Míssil, no hangar. No jogo online todos travam da mesma distância.
 
-Os arquivos ficam em `modelos/` (formato glTF binário) e são carregados só quando o caça é escolhido: `<caça>_12.glb` no
-gráfico alto e `<caça>_12_peq.glb` (mais leve) no médio e no baixo, com a miniatura em `<caça>_12.webp`. Foram refeitos a partir dos modelos: já na
+Os arquivos ficam em `modelos/` (formato glTF binário) e são carregados só quando o caça é escolhido: `<caça>_123.glb` no
+gráfico alto e `<caça>_123_peq.glb` (mais leve) no médio e no baixo, com a miniatura em `<caça>_123.webp`. Foram refeitos a partir dos modelos: já na
 posição do jogo (nariz em -Z, centro na origem, em metros), texturas em WebP, vidro da cabine que reflete o céu e dois nós,
 "perto" (o caça completo) e "longe" (simples, para quem está distante). O F-16D perdeu o trem de pouso baixado e ganhou os
 dois pilotos.
@@ -155,6 +168,25 @@ pontos claros em fila dos jatos de verdade), versão 9.0. Inimigos e mísseis us
 
 Escolhidos na tela Jogar. A escolha (e a do céu) fica guardada no navegador.
 
+- **Montanhas** (dezembro de 2026): vales, lagos, floresta de pinheiros de até 50 m, picos de até 3.692 m e, no meio, uma cidade de
+  150 km² em que 60% das construções são prédios grandes. O mapa tem 49 km de lado e se repete sem fim, com três túneis de 114 m de largura e
+  84 m de altura para atravessar voando. Tudo feito para o jogo, sem modelo nem foto de ninguém: o relevo, os lagos, os túneis e as ruas
+  (`cenarios/montanhas/relevo.js`), as árvores (`arvores.js` e `mata.js`), a mata baixa e o capim (`mato.js`) e a cidade, os bairros,
+  o aeroporto e os hangares (`cidade.js`). As figuras das folhas, do capim, da rocha e do chão foram geradas com o
+  [HiDream-O1-Image](https://huggingface.co/HiDream-ai/HiDream-O1-Image-Dev-2604) (licença MIT). Os programas e os dados só são baixados por
+  quem escolhe o mapa. No jogo:
+  - o chão, os lagos, as árvores, os prédios, as casas e a parede dos túneis são duros: param o caça, o míssil, o foguete e os tiros, e a
+    trava não atravessa. Dentro de um túnel, a altura na tela é até o piso dele;
+  - em volta da cidade há 10 hangares, cada um com a sua pista de 1.200 × 45 m virada para o centro. É de dentro deles que os caças
+    decolam (veja Decolagem), cada equipe de um lado, sorteado a cada partida; no voo livre e na sobrevivência também se sai de um deles;
+  - o radar mostra o mapa do lugar embaixo dos caças;
+  - os prédios, as casas e as árvores de perto vão até 4 km (as árvores de copa redonda vão ficando menos a partir de 400 m e, depois de uns
+    2 km, viram grupos);
+  - quem aponta para a boca de um túnel ganha uma ajuda para entrar alinhado, e lá dentro ela afasta da parede, do teto e do piso. Quem puxa
+    para fora da boca passa por cima do morro. Ela vale com a ajuda do chão ligada, no controle fácil. Dos prédios nada desvia o caça da pessoa;
+  - os caças do computador calculam a tempo a subida que passa por cima do paredão, desviam dos prédios e, nas curvas, descem, para a briga
+    ficar entre os morros. As nuvens ficam 2.350 m mais altas do que nos outros mapas;
+  - ele ainda não está nas salas online.
 - **Floresta:** mata fechada sem fim, com serra, um rio e três vilas na beira da água. O chão tem duas camadas. A de baixo é
   um quadro de floresta de uns 395 m (modelo [a forest (3) with a road at night for game](https://sketchfab.com/3d-models/a-forest-3-with-a-road-at-night-for-game-61f8c7817fe6457fb26e4814cfc48a3f),
   por dasy444, CC BY 4.0, em `cenarios/floresta/`) repetido lado a lado e espelhado a cada quadro, para o relevo e a
@@ -342,10 +374,10 @@ Na versão 10.0. No menu principal, **Jogar online**: a pessoa escreve o nome (a
 caça e onde jogar:
 
 - **Criar sala:** para jogar com amigos. A sala tem um código de 4 letras, que vai pelo WhatsApp com um link que já entra nela. Quem
-  cria escolhe o jogo, quantos caças do computador entram, o cenário e o céu, e toca em Começar. Valem os números da tabela de
-  ajustes dele.
-- **Sala aberta:** com quem estiver jogando agora. É sempre todos contra todos, por 5 minutos, com a tabela padrão, e o cenário e o
-  céu mudam a cada partida. São 16 por sala; deu 16, quem chega vai para outra.
+  cria escolhe o jogo, quantos caças do computador entram, o cenário e o céu, e toca em Começar. Os números do jogo
+  são os mesmos para todos.
+- **Sala aberta:** com quem estiver jogando agora. É sempre todos contra todos, por 5 minutos. O cenário e o céu
+  de cada partida são sorteados, e o cenário nunca repete o da partida anterior (versão 12.2). São 16 por sala; deu 16, quem chega vai para outra.
 
 | Jogo | Como é |
 | --- | --- |
@@ -381,7 +413,7 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
 - Todos os caças têm vida de 100%. Um míssil guiado tira 50%; um foguete (o míssil sem guia), 60%; a metralhadora
   acertando sem parar acaba com a vida em 5 segundos (1,5% por tiro). No mata-mata e nas missões com caças, o tiro do jogador
   tira 1,1% de um caça, e leva uns 7 segundos; na sobrevivência, chega a isso aos poucos, do nível 1 ao 10 (Força do seu
-  tiro, na tabela de ajustes). Bater no chão, num prédio ou no mar
+  tiro, no `valores.js`). Bater no chão, num prédio ou no mar
   derruba na hora; uma trombada tira 60%.
 - Cada 1% de vida tirado de um adversário vale 1 ponto (derrubar um caça inteiro, 100 pontos). Quem derruba um caça
   sozinho, sem ninguém mais ter acertado nele, ganha mais 30 pontos.
@@ -389,8 +421,12 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
   quem ele perseguia: fugir rente aos obstáculos derruba quem vem atrás.
 - **Dano em você** (versão 9.1): o que os inimigos acertam tira só parte da vida: 40% do dano no nível 1 da sobrevivência,
   subindo até 60% no nível 10, e 50% no mata-mata.
+- **Onde cada um nasce** (versão 12.2): longe dos inimigos, em lugares sorteados em volta do meio do mapa, e cada caça virado para um
+  lado, para ninguém começar de frente para ninguém. No mata-mata, as duas equipes saem de lados opostos, e o lado muda a cada partida; quem
+  cai volta de um lugar longe dos inimigos. No online, todos contra todos, são 16 lugares em dois círculos. Na sobrevivência, os
+  inimigos chegam de qualquer lado. Nas missões não mudou nada.
 - **Caças do computador:** são iguais ao seu: mesma velocidade, gasolina, curva, travas, armas e munição. Um caça do
-  computador que deixa você 1,2 s dentro do círculo dele, a até 2 km no nível 1 da sobrevivência (3 km no 10, 2,5 km nos outros
+  computador que deixa você 2 s dentro do círculo dele, a até 2 km no nível 1 da sobrevivência (3 km no 10, 2,5 km nos outros
   jogos), lança um míssil guiado. Toca um bipe e aparece o
   aviso MÍSSIL, com a distância. Uma curva bem fechada no último segundo faz o míssil passar direto, e os flares enganam,
   com as regras abaixo. Os caças do computador também lançam foguetes e, atrás de você, travam a mira como você trava.
@@ -404,16 +440,19 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
 ## Armas
 
 - **Metralhadora** (Z): tiros infinitos, 13 por segundo, que saem 3.420 km/h mais rápidos que o caça. Atirando, a câmera dá um zoom de 50%. Fique atrás de um
-  inimigo, a até 2.500 m, com a cruz da mira em cima dele por 1,25 segundo: o anel laranja se fecha, a mira trava e o caça
-  segue o inimigo sozinho. Com um inimigo a até 5° da cruz, o tiro já sai para o ponto onde ele vai estar, e na conta do seu
+  inimigo, a até 2.500 m, com a cruz da mira em cima dele por 1,25 segundo: o ponto no meio da cruz cresce, a mira trava (a cruz
+  fica âmbar) e, enquanto você atira, o caça segue o inimigo sozinho. Com um inimigo a até 5° da cruz, o tiro já sai para o ponto onde ele vai estar, e na conta do seu
   tiro o inimigo é 50% maior do que parece (versão 9.1).
-- **Míssil guiado** (Espaço): 4 por vez. Só lança com alvo travado: o inimigo precisa ficar 1,2 segundo dentro do círculo
+- **Míssil guiado** (Espaço): 4 por vez, com 3 s de espera entre um e outro (versão 12.2). Só lança com alvo travado: o inimigo precisa ficar 2 segundos dentro do círculo
   tracejado (uns 14° em volta da cruz), na distância do míssil do caça que você usa (versão 12.0): de 2 km no F-16D a 3,5 km no
-  Su-57, e até 5 km com a melhoria Míssil no máximo. No online, 3,5 km para todos. Com alguém dentro, o círculo cresce. Depois do tempo, o círculo e a
-  caixa dele ficam vermelhos. Se ele sair do círculo, a trava cai. Voa a 5.000 km/h e curva 120° por segundo (o
+  Su-57, e até 5 km com a melhoria Míssil no máximo. No online, 3,5 km para todos. Com alguém dentro, o círculo cresce. Depois do tempo, o círculo e o anel
+  no inimigo ficam vermelhos. Se ele sair do círculo, a trava cai e a conta recomeça. Numa curva de até 12° por segundo ele continua
+  travado; numa curva mais fechada o círculo vai apertando, até 35% do tamanho a 28° por segundo, e a trava solta se ele não estiver bem
+  no centro. Um som acompanha: ronca e sobe durante os 2 segundos, apita quando travou e cala quando soltou. Voa a 5.000 km/h e curva 120° por segundo (o
   dos caças melhores é até 30% mais rápido, e a curva cresce junto); se o alvo sai da frente dele, perde a trava e segue reto. Um míssil
   novo volta a cada 20 s. Nas missões, só trava em caças.
-- **Foguete** (X): 12 por vez, voa reto, a 5.000 km/h, por 8 s. Um foguete novo volta a cada 6 s. Nas missões, um
+- **Foguete** (X): 12 por vez, com 3 s de espera entre um e outro (versão 12.2; as duas armas esperam em separado, e o botão mostra a
+  espera), voa reto, a 5.000 km/h, por 8 s. Um foguete novo volta a cada 6 s. Nas missões, um
   anel de 5° em volta da cruz fica vermelho com um alvo do chão ou do mar dentro dele, a até 2.500 m, e aí o foguete já sai
   apontado para esse alvo; a explosão de foguetes e mísseis pega também o que está em volta, a até 40 m.
 - **Flares** (F): solta uma salva de 6 chamarizes de calor atrás do avião. Só funcionam com o míssil a menos de 2 km:
@@ -423,7 +462,7 @@ pessoas, repassa as posições e soma os pontos. Ele roda na Cloudflare, no plan
 
 - **Pontaria do seu míssil** (versão 10.3): o míssil guiado mirava sempre 0,4 s de voo à frente do alvo; de perto é demais, e ele passava
   ao lado de quem fazia curva. O do jogador (e o das pessoas, no jogo online) agora puxa para o ponto certo do encontro, conforme
-  a Pontaria do seu míssil, na tabela de ajustes. O dos caças do computador continua como era.
+  a Pontaria do seu míssil, no `valores.js`. O dos caças do computador continua como era.
 - **Nuvens** (versão 9.0): entrando numa nuvem com um míssil atrás, há 70% de chance de ele perder o rumo (um sorteio por
   míssil).
 
@@ -432,13 +471,14 @@ No mata-mata, quem cai volta na base com todas as armas e o tanque cheios.
 Na tela (refeita na 9.0 e limpa na 9.1): a mira é uma cruz pequena que mostra para onde o nariz aponta e fica vermelha quando
 há um inimigo embaixo dela. Em volta dela fica o círculo tracejado do míssil: verde vazio, laranja travando e vermelho travado (nas missões, só com um
 caça inimigo no ar).
-Assim que um inimigo entra no círculo, a assistência suave vai levando o nariz até ele, até 25° por segundo, sem precisar de
-trava; o manche manda mais que ela. O arco à esquerda da mira é o casco (verde, amarelo, vermelho) e o da direita, a
+Desde a versão 12.2 o nariz quase não vai mais sozinho atrás do inimigo: sem atirar, a ajuda dentro do círculo é de até 8° por segundo e some
+nas curvas fechadas; atirando, vai até 17,5° por segundo. O manche manda mais que ela. O arco à esquerda da mira é o casco (verde, amarelo, vermelho) e o da direita, a
 gasolina; a velocidade e a altitude ficam embaixo do radar. Cada arma tem um botão redondo com um anel: um pedaço por míssil, foguete ou
 salva, e o que está voltando vai enchendo. As marcas azuis acompanham os inimigos; a barra de vida aparece em quem já
-levou dano, e a distância, em quem está na mira do míssil; com o míssil travado, a marca fica vermelha e redonda. Com a mira travada (1,25 s
-atrás do inimigo, o anel laranja fechado), a assistência leva o nariz até o ponto onde os tiros vão encontrar o inimigo, até
-90° por segundo (36 no mata-mata, nas missões com caças e do nível 10 da sobrevivência em diante: Força da sua trava, na tabela de ajustes). Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
+levou dano, e a distância, em quem está na mira do míssil; quem o míssil está travando ganha um anel fino de 0,42 cm, laranja
+enquanto conta e vermelho quando travou. Com a mira travada (1,25 s atrás do inimigo) e o tiro apertado, a assistência leva o nariz até o
+ponto onde os tiros vão encontrar o inimigo, até 63° por segundo no começo da sobrevivência e 25 no mata-mata, nas missões com caças e do
+nível 10 da sobrevivência em diante (Força da sua trava, no `valores.js`; era 30% mais forte até a 12.1). Para sair, puxe o manche para o lado contrário. A trava também solta se o nariz desvia mais de 17° desse
 ponto, se o inimigo fica de lado ou passa de 3.000 m. A seta na borda aponta para o inimigo mais perto quando ele está fora da
 tela. Um míssil inimigo aparece numa placa vermelha com a distância, e um triângulo em volta da mira mostra de que lado ele
 vem.
@@ -446,7 +486,10 @@ vem.
 Os avisos são poucos e curtos. Quem quiser ver também a legenda do rádio, quem derrubou quem, os números de dano, os seus pontos
 e as explicações liga **Mostrar mais avisos** em Configurações.
 
-**Radar:** no canto de cima, à esquerda, nos combates. Você é o triângulo branco no centro, com a frente do caça para
+O caça fica embaixo da mira, perto da borda da tela, e os botões das armas e do acelerador são transparentes: só aparecem inteiros quando
+apertados, com o míssil travado ou na hora dos flares (versão 12.2; em Configurações, Força dos botões).
+
+**Radar:** no canto de cima, à esquerda, nos combates, com 37% da altura da tela (versão 12.2). Você é o triângulo branco no centro, com a frente do caça para
 cima; vermelho é inimigo, verde é companheiro, laranja é um ás, amarelo é a caixa de suprimento, e cada triângulo aponta para onde aquele caça voa. Nas missões,
 losango amarelo é alvo e losango vermelho é defesa. O círculo de dentro
 marca a distância em que o míssil do seu caça trava; quem está a mais de 10 km fica na borda, mais apagado.
@@ -473,7 +516,8 @@ Os sons ficam em `SONS/`.
 - **Caça passando perto:** o jogo calcula quando e a que distância cada inimigo vai passar e começa o som adiantado,
   para o pico cair na passagem. Até 100 m toca o rasante (`PASSANDO LADO RAPIDO.mp3`); até 280 m, a passagem mais longe
   (`AVIAO PASSANDO 1.mp3`). O som vem do lado em que o caça está.
-- **Míssil vindo:** os bipes de `MISSEL CHEGANDO.mp3` repetem enquanto um míssil persegue você e ficam mais agudos
+- **Míssil vindo:** os bipes de `alarme_missil.mp3` (feito por nós na versão 12.3, mais forte no alto-falante do celular)
+  repetem enquanto um míssil persegue você e ficam mais agudos
   quando ele chega perto.
 - **Explosões:** no ar, no chão (com destroços caindo) e na água. O míssil explodindo (versão 9.1) tem três sons que se revezam,
   `missil_explode_1.mp3`, `_2` e `_3`, montados pelo computador a partir das gravações abaixo: um estalo seco, a pancada e o ronco
@@ -507,7 +551,7 @@ falam os companheiros e o Comando; na sobrevivência, só o Comando. Momentos em
 | A cada 3 níveis da sobrevivência | Comando | "Cuidado, líder. Vem gente boa por aí." |
 | Último minuto e fim da partida | Comando | "Falta um minuto. Deem tudo!" |
 
-Depois de uma fala, o rádio fica quieto por 20 s (dá para mudar na tabela de ajustes, categoria Rádio dos pilotos); só as
+Depois de uma fala, o rádio fica quieto por 20 s (no `valores.js`, categoria Rádio dos pilotos); só as
 urgentes furam esse silêncio. Cada tipo de fala tem também um intervalo mínimo, para não repetir. Não há aviso falado de míssil:
 para isso existem a sirene e a placa vermelha. O volume fica em Configurações (em 0 o rádio desliga), e a legenda, em Mostrar mais
 avisos.
@@ -604,10 +648,17 @@ resto vem da cópia guardada, e o que o jogo carregar com internet também fica 
 app instalado, o jogo tira da cópia guardada os arquivos que as versões novas não usam mais (`limparCopiasVelhas()`).
 
 O botão **Atualizar versão**, no menu principal, compara a versão do aparelho com a publicada e, se houver uma nova, instala e
-recarrega o jogo. Os valores mudados na tabela de ajustes continuam guardados.
+recarrega o jogo.
 
 ## Como o voo funciona
 
+- **Decolagem** (dezembro de 2026, por enquanto só nas montanhas): o voo começa com o caça parado dentro de um hangar, com as rodas no chão.
+  Segurando Acelera ele corre na pista e, a 270 km/h, a placa manda subir: é levar o manche para o lado que ela diz. Ele sai do chão perto dos
+  300 km/h, uns 350 a 450 m depois da porta, as rodas recolhem e o voo passa a ser da pessoa. Quem fica parado 15 s decola sozinho. Quem
+  acelera e não sobe passa do fim da pista, bate e volta ao mesmo hangar em 3 s, sem acabar a partida nem dar ponto a ninguém. Quem para no
+  fim da pista sai do hangar de novo. No chão as armas ficam guardadas e ninguém ataca quem está na pista; os caças do computador saem sozinhos
+  dos hangares deles, e na sobrevivência o primeiro nível só começa quando a pessoa sobe. Depois de subir, quem cai no mata-mata
+  volta voando, e no voo livre sai de um hangar outra vez. Os números ficam no `valores.js`, categoria Decolagem.
 - **Velocidade:** sem acelerar nem frear, o caça fica nos 1.000 km/h (subindo perde um pouco, mergulhando ganha).
   Acelerar (W ou o botão de cima) leva a 2.500 km/h em uns 4,5 s. Frear (S ou o botão de baixo) não gasta nada: o caça cai
   rápido até 250 km/h (de 1.500 km/h, em 2 s) e, segurando, fica nisso.
@@ -658,7 +709,7 @@ aparece no endereço acima em cerca de um minuto, e só depois de passar pela tr
 
 | Arquivo | O que é |
 | --- | --- |
-| `valores.js` | A lista de valores. A tabela de ajustes (`ajustes.html`) também usa |
+| `valores.js` | A lista única dos números do jogo |
 | `economia.js` | As regras de moedas, peças, caixas, níveis, medalhas e melhorias |
 | `hangar.js`, `hangar.css` | As telas do hangar, das caixas, dos prêmios, do perfil e do fim da partida |
 | `hangar3d.js`, `trem.js` | O hangar em 3D e o trem de pouso dos caças |
@@ -672,11 +723,14 @@ espera por elas e, sem elas, ele usa as do aparelho.
 Se um arquivo do jogo mudar mantendo o mesmo nome (um modelo, uma textura, um som), aumente o número do cache em
 `sw.js` (`ARQUIVOS`) e em `index.html` (`CACHE_ARQUIVOS`): assim quem baixou o jogo recebe o arquivo novo. Arquivo novo,
 com nome novo, não precisa disso; só precisa entrar na lista de `arquivosDoJogo()` no `index.html`, para o "Baixar
-tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares) e no `ajustes.html`; ao mudar qualquer outro
+tudo" pegar. Ao mudar o `valores.js`, suba o número de `?v=` no `index.html` (nos dois lugares); ao mudar qualquer outro
 da tabela acima, o dele no `index.html` (nos dois lugares). Se alguém esquecer, o teste "Versão nova: o arquivo que mudou chega a quem já tem o jogo" acusa.
 
-**Arquivos sem uso desde a versão 12.0:** `modelos/*_9.glb`, `modelos/*_91_peq.glb` e `modelos/*_11.webp` (agora são `*_12.glb`,
-`*_12_peq.glb` e `*_12.webp`), `texturas/fotos.webp`, `texturas/hangar.webp`, `texturas/hangar_peq.webp` e as miniaturas
+**Saíram na versão 12.3:** os modelos e as fotos dos caças com nome `*_12` e `texturas/fotos_12.webp`. Os do F-16D, do F-16C e do F-14 tinham origem duvidosa; os
+novos são nossos. Quem já tem o jogo no aparelho perde essas cópias sozinho.
+
+**Arquivos sem uso desde a versão 12.0:** `modelos/*_9.glb`, `modelos/*_91_peq.glb` e `modelos/*_11.webp` (agora são `*_123.glb`,
+`*_123_peq.glb` e `*_123.webp`), `texturas/fotos.webp`, `texturas/hangar.webp`, `texturas/hangar_peq.webp` e as miniaturas
 `cenarios/*_mini9.jpg` (agora são `*_12.webp`). Quem já tem o jogo no aparelho perde essas cópias sozinho.
 
 **Arquivos sem uso desde a versão 11.0:** as fotos `modelos/*_9.jpg`; agora são `modelos/*_11.webp`.

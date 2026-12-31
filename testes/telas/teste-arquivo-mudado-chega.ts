@@ -16,11 +16,11 @@ const TEXTO = /\.(html|js|css|json|md|txt|webmanifest|svg)$/;
 // a assinatura que o repositório dá a um arquivo (com o fim de linha dele)
 const assina = (rel: string) => { let b = fs.readFileSync(onde(rel)); if (TEXTO.test(rel)) b = Buffer.from(b.toString("utf8").replace(/\r\n/g, "\n")); return createHash("sha1").update(`blob ${b.length}\0`).update(b).digest("hex"); };
 // a página, o manifesto e o próprio guardador vêm sempre da internet; o servidor, os testes e o leia-me não vão para o aparelho
-const SEMPRE_NOVO = /^(index\.html|ajustes\.html|manifest\.webmanifest|sw\.js|README\.md|\.[\w.]+|servidor\/.*|testes\/.*)$/;
+const SEMPRE_NOVO = /^(index\.html|manifest\.webmanifest|sw\.js|README\.md|\.[\w.]+|servidor\/.*|testes\/.*)$/;
 await teste(async () => {
   const noAr = new Map(git("ls-tree", "-r", "origin/main").split("\n").filter(Boolean).map((l) => { const [dados, nome] = l.split("\t"); return [nome, dados.split(" ")[2]] as [string, string]; }));
   // o número de cada arquivo (nome?v=número), em todas as páginas e códigos do jogo
-  const PAGINAS = ["index.html", "ajustes.html", "hangar.js", "hangar3d.js", "tour.js", "armas3d.js", "trem.js", "economia.js", "valores.js", "sw.js"].filter((a) => fs.existsSync(onde(a)));
+  const PAGINAS = ["index.html", "hangar.js", "hangar3d.js", "tour.js", "armas3d.js", "trem.js", "economia.js", "valores.js", "sw.js"].filter((a) => fs.existsSync(onde(a)));
   const numeros = (texto: string) => [...texto.matchAll(/([\w.-]+\.(?:js|css))\?v=([\w.]+)/g)].map((m) => [m[1], m[2]]), agora: Record<string, Set<string>> = {};
   for (const a of PAGINAS) for (const [nome, v] of numeros(ler(a))) (agora[nome] = agora[nome] || new Set()).add(v);
   for (const nome in agora) confere(`${nome}: o mesmo número em todas as páginas`, agora[nome].size === 1, [...agora[nome]]);

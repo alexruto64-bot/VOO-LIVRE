@@ -14,7 +14,7 @@ const PASTA = path.join(RAIZ, "testes/telas"), TECNICAS = /\b(rls|rpc|trigger|mi
 const campo = (t: string, nome: string) => { const l = t.split("\n"), i = l.findIndex((x) => x.startsWith(`// ${nome}: `)); if (i < 0) return ""; let r = l[i].slice(nome.length + 5); for (let k = i + 1; /^\/\/ {2,}\S/.test(l[k] || ""); k++) r += " " + l[k].replace(/^\/\/\s+/, ""); return r.trim(); };
 await teste(async () => {
   const lista = fs.readdirSync(PASTA).filter((n) => n.endsWith(".ts"));
-  confere("nenhum teste sumiu da pasta", lista.length >= 37, lista.length);      // (teste novo: suba este número)
+  confere("nenhum teste sumiu da pasta", lista.length >= 64, lista.length);      // (teste novo: suba este número)
   const nomes = new Set<string>();
   for (const n of lista) {
     const t = fs.readFileSync(path.join(PASTA, n), "utf8"), nome = campo(t, "NOME"), oque = campo(t, "O QUE CONFERE"), deonde = campo(t, "DE ONDE VEM"), ruins: string[] = [];

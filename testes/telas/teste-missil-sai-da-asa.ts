@@ -15,9 +15,9 @@ await teste(async () => {
       if (!R.inimigos.length) T.inimigoAtras(1000); const i = R.inimigos[0], V3 = a.pos.constructor; i.dif = Object.assign({}, i.dif, { fogeTiro: 0, flares: 0 });
       const la = () => { a.vida = 100; a.pos.y = 1500; for (const o of R.inimigos) { o.tempoMissil = o.tempoFoguete = o.tempoTiro = 999; if (o !== i) o.pos.y = 9000; } i.vivo = true; i.vida = 100; i.pos.copy(T.aFrente(1400)); i.quat.copy(a.quat); i.vel = a.vel; };
       const doCaca = (q) => { const v = q.clone().sub(a.pos).applyQuaternion(a.quat.clone().invert()); return [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)]; };
-      const max = T.armas({}).maxGuiados, l = []; passa(1.7, la);
+      const max = T.armas({}).maxGuiados, l = []; passa(2.4, la);      // (12.2: a trava leva 2 segundos)
       for (let n = max; n > 0; n--) {
-        passa(1.4, la); R.misseis.length = 0; T.armas({ guiados: n }); passa(0.05, la); const antes = T.penduradas(), certo = VOO_ARMAS.saida('${id}', max, n);
+        passa(1.4, la); R.misseis.length = 0; T.armas({ guiados: n, esperaGuiado: 0 }); passa(0.05, la); const antes = T.penduradas(), certo = VOO_ARMAS.saida('${id}', max, n);
         tecla('Space'); const m = R.misseis.find((x) => x.guiado && x.dono === a); if (!m) { l.push({ n, nada: true, travado: T.combate().travado }); continue; }
         const saiu = doCaca(m.pos), solta = m.solta; let baixo = 0, acendeu = -1; passa(0.6, (t) => { la(); if (m.solta) baixo = Math.min(baixo, doCaca(m.pos)[1]); else if (acendeu < 0) { acendeu = t; } });
         l.push({ n, saiu, certo: certo.slice(0, 3).map((x) => +x.toFixed(2)), direto: !!certo[3], solta: +solta.toFixed(2), caiu: +(saiu[1] - baixo).toFixed(2), acendeu: +acendeu.toFixed(2), depois: doCaca(m.pos), vida: Math.round(a.vida), sumiu: antes.pontos - T.penduradas().pontos });

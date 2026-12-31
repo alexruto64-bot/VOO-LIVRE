@@ -1,12 +1,12 @@
 // NOME: Prêmio certo: pelo lugar na equipe, por nível e por missão
 // O QUE CONFERE: No 5 × 5, a equipe que vence recebe 500, 400, 300 e, do 4º lugar em diante, 200; a que perde, 50 para todos. Na sobrevivência,
-//   15 por nível; nas missões, de 20 a 50. Confere na tela do fim, na carteira, nos avisos do voo e nos cartões de escolher o modo.
+//   15 por nível e até 60 em medalhas; nas missões, de 20 a 50. Confere na tela do fim, na carteira, nos avisos do voo e nos cartões de escolher o modo.
 // DE ONDE VEM: Hangar, moedas e prêmios. Pedido de 28/12/2026 ("sobrevivência 15 moedas por nível, missões 20 até 50, 5x5 500, 400, 300, 200 e 50 para quem perdeu").
 //
 import { teste, confere, abreJogo } from "./apoio/jogo.js";
 
 await teste(async () => {
-  // nível alto e desafios pagos: só o prêmio da partida entra na conta. A primeira vitória do dia já foi, e a sequência volta ao zero a cada partida
+  // nível alto e desafios pagos: só o prêmio da partida entra na conta. A primeira vitória do dia já foi
   const prepara = "const q = T.hangar.perfil, dia = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); const prepara = () => { q.serie = 0; q.dia = { data: dia, caixas: 0, vitoria: true }; q.desafios.lista.forEach((d) => { d.pago = true; }); q.desafios.extra = true; return q.moedas; };";
   const linhas = "const linhas = () => { document.querySelector('#fim-premio').click(); return [...document.querySelectorAll('#fim-premio .fp-moedas li')].map((l) => l.textContent); };";
   const mm = async () => {
@@ -28,11 +28,11 @@ await teste(async () => {
       confere(`5 × 5, ${nome}: ${certo} moedas`, v.estado === "fim" && v.moedas === certo && v.linhas.length === 1 && v.linhas[0].endsWith("+" + certo), v);
       confere(`5 × 5, ${nome}: a tela diz o mesmo lugar`, (vence <= 0 || v.linhas[0].includes(lugar + "º lugar")) && v.texto.includes(lugar + "º na sua equipe"), v);
     });
-    // a primeira vitória do dia continua valendo o dobro, e a segunda seguida paga um pouco mais: as duas aparecem escritas
+    // a primeira vitória do dia continua valendo o dobro, escrita na tela. Vitória seguida não paga mais nada a mais (28/12/2026, 12.2)
     const d = await p.voo(`${prepara} ${linhas} const veio = []; prepara(); q.dia.vitoria = false;
       for (let k = 0; k < 2; k++) { const antes = q.moedas; a.invulneravel = 99; T.tempoPartida(0.2); R.fichas.forEach((f) => { f.pontos = f.jogador ? 500 : 0; }); for (let n = 0; n < 40 && __voo.estado !== 'fim'; n++) passa(0.05); veio.push([q.moedas - antes, linhas()]); document.querySelector('#denovo').click(); passa(1); } return veio;`);
     confere("primeira vitória do dia em dobro, escrita na tela", d[0][0] === 1000 && d[0][1].some((x: string) => /Primeira vitória do dia\+500/.test(x)), d);
-    confere("segunda seguida: 10% a mais, escrito na tela", d[1][0] === 550 && d[1][1].some((x: string) => /2 vitórias seguidas\+50/.test(x)), d);
+    confere("segunda vitória seguida: paga 500, sem bônus nenhum", d[1][0] === 500 && d[1][1].length === 1 && !/seguida/i.test(d[1][1].join()), d);
   };
   const outros = async () => {
     const p = await abreJogo({ nome: "outros modos", perfil: { xp: 86000 } });
@@ -50,7 +50,8 @@ await teste(async () => {
         if (k >= 0) { R.inimigos[k].invulneravel = 0; T.ferirK(k, 1000); if (!g.hidden) avisos.abate = g.className + ' ' + g.textContent; }
         passa(0.25); if (T.combate().nivel > n && !g.hidden) avisos.nivel = g.className + ' ' + g.textContent; }
       const nivel = T.combate().nivel; a.invulneravel = 0; T.morrer(); passa(5); return { nivel, estado: __voo.estado, moedas: q.moedas - antes, linhas: linhas(), avisos };`);
-    confere("sobrevivência: 3 níveis passados pagam 45 moedas, e nada mais", s.nivel === 4 && s.estado === "fim" && s.moedas === 45 && s.linhas.length === 1 && /3 níveis passados\+45/.test(s.linhas[0]), s);
+    // (mudou de propósito em 28/12/2026: as medalhas pagam moedas; na sobrevivência, no máximo 60 por partida)
+    confere("sobrevivência: 3 níveis passados pagam 45 moedas, e as medalhas no máximo 60", s.nivel === 4 && s.estado === "fim" && s.moedas === 45 + 60 && s.linhas.length === 2 && /3 níveis passados\+45/.test(s.linhas[0]) && /Medalhas\+60/.test(s.linhas[1]), s);
     confere("no voo, o abate mostra pontos", /^em-pontos \+\d+$/.test(s.avisos.abate), s.avisos);
     confere("no voo, passar de nível mostra 15 moedas", s.avisos.nivel.trim() === "+15", s.avisos);
     await p.solta(); confere("missão 5: decolou", await p.voa({ modo: "missoes", missao: 5 }));

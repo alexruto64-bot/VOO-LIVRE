@@ -1,5 +1,5 @@
 // NOME: Moedas: partidas, caixas, prêmios e compras pagam o certo
-// O QUE CONFERE: Todas as contas do dinheiro: o que cada partida paga, primeira vitória do dia, vitórias seguidas, medalhas, desafios,
+// O QUE CONFERE: Todas as contas do dinheiro: o que cada partida paga, primeira vitória do dia, medalhas (pagam até para quem perde), desafios,
 //   caixas (20 mil de cada tipo), prêmio do dia, caixa da base, presente do treino, compra de caça, melhorias e pinturas, e o progresso
 //   guardado com defeito.
 // DE ONDE VEM: Hangar, moedas e prêmios. Pedidos de 27/12 e 28/12/2026.
@@ -119,7 +119,7 @@ await teste(async () => {
     const p = E.novoPerfil(1); p.desafios = { data: D, lista: [], extra: false };
     let r = jogo(p, { pontos: 900, resultado: 1 });
     ok('primeira vitória em dobro', r.moedas === P.ecoVitoria * P.ecoPrimeira && r.primeira && r.caixas.comum === 1 && p.xp === 900, r);
-    r = jogo(p, { pontos: 100, resultado: 1 }); ok('segunda, com o bônus da segunda seguida (e sobe de nível)', r.moedas === Math.round(P.ecoVitoria * (1 + P.serieBonus / 100)) && !r.primeira && r.serie === 2 && r.subiu.length === 1 && r.moedasNivel === P.ecoSubir * 2 && r.caixas.comum === 2, r);
+    r = jogo(p, { pontos: 100, resultado: 1 }); ok('segunda seguida: paga o mesmo de sempre (e sobe de nível)', r.moedas === P.ecoVitoria && !r.primeira && r.serie === 2 && r.subiu.length === 1 && r.moedasNivel === P.ecoSubir * 2 && r.caixas.comum === 2, r);
     r = jogo(p, { pontos: 100, resultado: 0 }); ok('empate não zera a sequência', r.moedas === P.ecoEmpate && r.caixas.comum === 0 && r.serie === 2);
     r = jogo(p, { pontos: 0, resultado: -1 }); ok('derrota zera a sequência', r.moedas === P.ecoDerrota && r.serie === 0 && r.serieAntes === 2);
     r = jogo(p, { pontos: 700, resultado: 1, saiu: true }); ok('saiu no meio: só os pontos', r.moedas === 0 && r.pontos === 700 && r.caixas.comum + r.caixas.rara === r.subiu.length && p.numeros.partidas === 4, r);
@@ -148,11 +148,11 @@ await teste(async () => {
     }
     const p = E.novoPerfil(1), r = E.chegada(p, {}, P); ok('chegada vazia', !r.jogava && p.moedas === 0 && p.caixas.rara === P.inicioCaixas, r);
   }
-  // ---- vitórias seguidas
+  // ---- vitórias seguidas (28/12/2026, 12.2: "+10% cada, até +50%: tira isso". A conta das seguidas ficou só para a conquista Invencível)
   {
     const p = E.novoPerfil(1), limpa = () => { p.desafios = { data: D, lista: [], extra: false }; }; p.dia = { data: D, caixas: 0, vitoria: true };
     const veio = []; for (let n = 0; n < 9; n++) { limpa(); veio.push(jogo(p, { resultado: 1 }).moedas); }
-    ok('cada vitória seguida soma, até o teto', veio.every((x, k) => x === Math.round(P.ecoVitoria * (1 + Math.min(P.serieTeto, k * P.serieBonus) / 100))), veio);
+    ok('nove vitórias seguidas pagam sempre o mesmo', veio.every((x) => x === P.ecoVitoria), veio);
     ok('melhor sequência fica nos números', p.numeros.melhorSerie === 9);
     limpa(); jogo(p, { saiu: true, pontos: 10 }); ok('sair no meio zera', p.serie === 0 && p.numeros.melhorSerie === 9);
     limpa(); jogo(p, { resultado: 1 }); limpa(); jogo(p, { modo: 'sobrevivencia', niveis: 1 }); ok('sobrevivência curta não mexe', p.serie === 1);
@@ -161,14 +161,22 @@ await teste(async () => {
     const q = E.novoPerfil(1); q.desafios = { data: D, lista: [], extra: false }; const a1 = jogo(q, { modo: 'missoes', missao: 1, cumpriu: true }); q.desafios.lista = []; const a2 = jogo(q, { modo: 'sobrevivencia', niveis: 5 }); q.desafios.lista = [];
     ok('missão e sobrevivência não gastam a primeira vitória do dia', !a1.primeira && !a2.primeira && a1.moedas === P.ecoMissao1 && a2.moedas === 5 * P.ecoNivelSobrev && jogo(q, { resultado: 1 }).primeira);
   }
-  // ---- medalhas
+  // ---- medalhas (28/12/2026, 12.2: "essas medalhas dão bônus em moedas independente de quem ganhou… de 10 até 60")
   {
-    const p = E.novoPerfil(1); p.desafios = { data: D, lista: [], extra: false }; p.dia = { data: D, caixas: 0, vitoria: true };
-    let r = jogo(p, { medalhas: { duplo: 2, triplo: 1, naoexiste: 9, foguete: 0, longe: -3 } });
-    ok('medalhas valem pontos, não moedas', r.moedas === P.ecoEmpate && r.dasMedalhas === 2 * P.medDuplo + P.medTriplo && p.xp === r.dasMedalhas && r.pontos === r.dasMedalhas && r.medalhas.length === 2 && p.numeros.medalhas === 3, r);
-    r = jogo(p, { pontos: 40, medalhas: { multiplo: 500 } }); ok('teto das medalhas', r.moedas === P.ecoEmpate && r.dasMedalhas === P.medTeto && r.pontos === 40 + P.medTeto && p.numeros.medalhas === 503);
+    const p = E.novoPerfil(1), limpa = (vitoria = true) => { p.desafios = { data: D, lista: [], extra: false }; p.dia = { data: D, caixas: 0, vitoria }; };
+    const M = { duplo: 2, triplo: 1, naoexiste: 9, foguete: 0, vinganca: -3 }, certo = 2 * P.medDuplo + P.medTriplo;
+    limpa(); let r = jogo(p, { medalhas: M });
+    ok('medalhas valem moedas e pontos, o mesmo tanto', r.moedas === P.ecoEmpate + certo && r.moedasMedalhas === certo && r.dasMedalhas === certo && p.xp === certo && r.pontos === certo && r.medalhas.length === 2 && p.numeros.medalhas === 3 && r.linhas.some((l) => l[0] === 'Medalhas' && l[1] === certo), r);
+    const veio = [1, 0, -1].map((resultado) => { limpa(); return jogo(p, { resultado, medalhas: M }).moedas; });
+    ok('o bônus é igual para quem vence, empata ou perde', veio.join() === [P.ecoVitoria, P.ecoEmpate, P.ecoDerrota].map((x) => x + certo).join(), veio);
+    limpa(false); r = jogo(p, { resultado: 1, medalhas: M }); ok('a primeira vitória do dia não dobra as medalhas', r.primeira && r.moedas === P.ecoVitoria * P.ecoPrimeira + certo, r.linhas);
+    limpa(); r = jogo(p, { medalhas: M, saiu: true }); ok('quem sai no meio fica com os pontos, sem as moedas', r.moedas === 0 && r.moedasMedalhas === 0 && r.pontos === certo, r);
+    limpa(); r = jogo(p, { pontos: 40, medalhas: { multiplo: 500 } }); ok('o máximo por partida', r.moedas === P.ecoEmpate + P.medTeto && r.medalhasNoTeto && r.dasMedalhas === P.medTeto && r.pontos === 40 + P.medTeto, r);
+    limpa(); r = jogo(p, { modo: 'sobrevivencia', niveis: 2, medalhas: { multiplo: 500 } }); ok('na sobrevivência o máximo é menor', r.moedas === 2 * P.ecoNivelSobrev + P.medTetoSobrev && P.medTetoSobrev < P.medTeto, r.linhas);
+    limpa(); r = jogo(p, { modo: 'missoes', missao: 1, cumpriu: true, medalhas: { duplo: 1 } }); ok('nas missões, só pontos', r.moedas === P.ecoMissao1 && r.moedasMedalhas === 0 && r.dasMedalhas === P.medDuplo, r);
+    limpa(); r = jogo(p, {}); ok('sem medalha não aparece a linha', !r.linhas.some((l) => l[0] === 'Medalhas'), r.linhas);
     for (const x of [null, 5, 'a', []]) { let q = 0; try { jogo(p, { medalhas: x === null ? undefined : x }); } catch (e) { q = 1; } ok('medalhas estranhas: ' + JSON.stringify(x), q === 0 && Number.isFinite(p.moedas)); }
-    ok('todas têm valor na tabela', Object.values(E.MEDALHAS).every((m) => P[m.chave] > 0));
+    ok('todas têm valor na tabela, de 10 a 60', Object.values(E.MEDALHAS).every((m) => P[m.chave] >= 10 && P[m.chave] <= 60));
   }
   // ---- caixa da base
   {

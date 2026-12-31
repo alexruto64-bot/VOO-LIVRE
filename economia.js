@@ -322,10 +322,18 @@ globalThis.VOO_ECONOMIA = (() => {
   // ---------- medalhas da batalha ----------
   const MEDALHAS = {
     primeiro: { nome: 'Primeiro abate', chave: 'medPrimeiro' }, duplo: { nome: 'Abate duplo', chave: 'medDuplo' }, triplo: { nome: 'Abate triplo', chave: 'medTriplo' }, multiplo: { nome: 'Abate múltiplo', chave: 'medMultiplo' },
-    seq3: { nome: 'Em chamas', chave: 'medSeq3' }, seq5: { nome: 'Imparável', chave: 'medSeq5' }, seq8: { nome: 'Lenda do céu', chave: 'medSeq8' },
-    foguete: { nome: 'Na mosca', chave: 'medFoguete' }, longe: { nome: 'Longo alcance', chave: 'medLonge' }, vinganca: { nome: 'Vingança', chave: 'medVinganca' }, fio: { nome: 'Por um fio', chave: 'medFio' },
-    limpo: { nome: 'Intocável', chave: 'medLimpo' }, melhor: { nome: 'Melhor da partida', chave: 'medMelhor' },
+    dobra: { nome: 'Dose dupla', chave: 'medDobra' }, seq3: { nome: 'Em chamas', chave: 'medSeq3' }, seq5: { nome: 'Imparável', chave: 'medSeq5' },
+    foguete: { nome: 'Na mosca', chave: 'medFoguete' }, vinganca: { nome: 'Vingança', chave: 'medVinganca' },
+    inteiro: { nome: 'Casco de ferro', chave: 'medInteiro' }, limpo: { nome: 'Nenhum dano', chave: 'medLimpo' }, melhor: { nome: 'Melhor da partida', chave: 'medMelhor' },
   };
+  // quanto as medalhas de uma partida valem: em pontos, para o nível, e em moedas (o mesmo tanto, ganhando ou perdendo; na sobrevivência com um
+  // máximo menor, e nas missões nada). teto: passou do máximo
+  function somaMedalhas(quais, P, modo) {
+    let soma = 0;
+    for (const id in MEDALHAS) soma += inteiro((quais || {})[id]) * inteiro(P[MEDALHAS[id].chave]);
+    const pontos = Math.min(soma, inteiro(P.medTeto)), moedas = modo === 'equipe' ? pontos : modo === 'sobrevivencia' ? Math.min(pontos, inteiro(P.medTetoSobrev)) : 0;
+    return { pontos, moedas, teto: moedas > 0 && moedas < soma };
+  }
 
   // ---------- conquistas da carreira ----------
   // Três graus cada uma. conta: de onde sai o número; metas: bronze, prata e ouro
@@ -405,8 +413,8 @@ globalThis.VOO_ECONOMIA = (() => {
   //   niveis: níveis passados (sobrevivência),
   //   missao, cumpriu, novas, repetidas, tres (missões: qual, se cumpriu, estrelas novas e repetidas, três pela primeira vez) }
   //   medalhas: { duplo: 2, triplo: 1… } quantas de cada (MEDALHAS)
-  // As moedas vêm do lugar na equipe, dos níveis passados e da missão; os pontos e as medalhas fazem subir de nível. Quem sai no meio
-  // recebe os pontos do que fez (e os níveis que já passou), sem o prêmio do resultado nem caixa.
+  // As moedas vêm do lugar na equipe, dos níveis passados, da missão e das medalhas; os pontos (e as medalhas) fazem subir de nível. Quem sai no
+  // meio recebe os pontos do que fez (e os níveis que já passou), sem o prêmio do resultado, sem as moedas das medalhas e sem caixa.
   function pagarPartida(p, partida, P, hoje) {
     const g = Object.assign({ pontos: 0, abates: 0, ases: 0, tiros: 0, misseis: 0, sequencia: 0, tempo: 0, resultado: 0, lugar: 1, niveis: 0, missao: 1, novas: 0, repetidas: 0, foguetes: 0, medalhas: {} }, partida);
     if (outroDia(p.dia.data, hoje)) p.dia = { data: hoje, caixas: 0, vitoria: false };
@@ -431,25 +439,23 @@ globalThis.VOO_ECONOMIA = (() => {
       caixa = g.tres ? 'rara' : 'comum';
     }
     let moedas = linhas.reduce((s, l) => s + l[1], 0);
-    // vitórias seguidas e a primeira do dia são só do mata-mata: uma derrota ou sair no meio zera a sequência; empate não mexe
+    // a primeira vitória do dia e a conta das seguidas (só para a conquista Invencível, sem moedas) são do mata-mata: uma derrota ou sair no meio
+    // zera a sequência; empate não mexe
     const mataMata = g.modo === 'equipe', vitoria = mataMata && venceu, serieAntes = p.serie;
     if (vitoria) p.serie++; else if (mataMata && (g.saiu || g.resultado < 0)) p.serie = 0;
-    const bonusSerie = vitoria ? Math.min(P.serieTeto, (p.serie - 1) * P.serieBonus) : 0;
-    if (bonusSerie > 0) { const mais = inteiro(moedas * bonusSerie / 100); if (mais) { linhas.push([p.serie + ' vitórias seguidas', mais]); moedas += mais; } }
     const primeira = vitoria && !p.dia.vitoria && P.ecoPrimeira > 1;
     if (primeira) { const mais = inteiro(moedas * (P.ecoPrimeira - 1)); linhas.push(['Primeira vitória do dia', mais]); moedas += mais; }
     if (vitoria) p.dia.vitoria = true;
-    // as medalhas da batalha: pontos a mais
-    const medalhas = [];
-    let quantas = 0, valem = 0;
+    // as medalhas da batalha (depois da primeira do dia, que não dobra o valor delas)
+    const medalhas = [], das = somaMedalhas(g.medalhas, P, g.saiu ? '' : g.modo), valem = das.pontos;
+    let quantas = 0;
     for (const id in MEDALHAS) {
       const q = inteiro((g.medalhas || {})[id]);
       if (!q) continue;
       quantas += q;
-      valem += q * inteiro(P[MEDALHAS[id].chave]);
       medalhas.push({ id, nome: MEDALHAS[id].nome, n: q, pontos: q * inteiro(P[MEDALHAS[id].chave]) });
     }
-    valem = Math.min(valem, inteiro(P.medTeto));
+    if (das.moedas) { linhas.push(['Medalhas', das.moedas]); moedas += das.moedas; }
     const caixas = { comum: 0, rara: 0, lendaria: 0 };
     let limite = false;
     if (caixa) { if (p.dia.caixas < P.cxPorDia) { p.dia.caixas++; caixas[caixa]++; } else limite = true; }
@@ -493,7 +499,7 @@ globalThis.VOO_ECONOMIA = (() => {
     N.melhorSerie = Math.max(N.melhorSerie, p.serie);
     if (g.modo === 'sobrevivencia') { N.melhorNivel = Math.max(N.melhorNivel, inteiro(g.niveis) + 1); N.melhorPontos = Math.max(N.melhorPontos, pontos); }
     const pat = patenteDe(depois.nivel, P);
-    return { linhas, moedas, desafios, moedasDesafios, todos, subiu, moedasNivel, total: moedas + moedasDesafios + moedasNivel, pontos: pontos + valem, dasMedalhas: valem, caixas, limite, primeira, medalhas, serie: p.serie, serieAntes, venceu, vitoria, antes, depois, patente: pat.k > patAntes.k ? pat.nome : null };
+    return { linhas, moedas, desafios, moedasDesafios, todos, subiu, moedasNivel, total: moedas + moedasDesafios + moedasNivel, pontos: pontos + valem, dasMedalhas: valem, moedasMedalhas: das.moedas, medalhasNoTeto: das.teto, caixas, limite, primeira, medalhas, serie: p.serie, serieAntes, venceu, vitoria, antes, depois, patente: pat.k > patAntes.k ? pat.nome : null };
   }
 
   // ---------- quase lá ----------
@@ -557,6 +563,6 @@ globalThis.VOO_ECONOMIA = (() => {
     VERSAO, ORDEM, FICHAS, MELHORIAS, MAXIMO_MELHORIA, FORCAS, PINTURAS, CAIXAS, FOTOS, PATENTES, IGUAL, DESAFIOS,
     valores, diaDe, sorteioDe, novoPerfil, arrumar, pontosDoNivel, nivelDe, patenteDe, temCaca, precoDe, comprarCaca, ganharCaca, precoMelhoria, melhorar, forcaDe, forcaNoOnline,
     precoPintura, temPintura, comprarPintura, usarPintura, temFoto, abrirCaixa, dentroDaCaixa, premioDoDia, pegarPremio, desafiosDoDia, pagarPartida, chegada,
-    MEDALHAS, CONQUISTAS, conquistas, pegarConquista, caixaDaBase, pegarDaBase, pagarTreino, trilha, caixaDoNivel, melhoriasDe, poderDe, quaseLa,
+    MEDALHAS, somaMedalhas, CONQUISTAS, conquistas, pegarConquista, caixaDaBase, pegarDaBase, pagarTreino, trilha, caixaDoNivel, melhoriasDe, poderDe, quaseLa,
   };
 })();

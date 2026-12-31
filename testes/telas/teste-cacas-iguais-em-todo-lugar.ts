@@ -15,7 +15,7 @@ await teste(async () => {
   for (const id of lista) {
     confere(`${id}: tem trem de pouso`, new RegExp(`^\\s*${id}: \\{chao:`, "m").test(trem));
     confere(`${id}: tem míssil próprio`, new RegExp(`\\b${id}\\b`).test(armas));
-    for (const fim of ["_12.glb", "_12_peq.glb", "_12.webp"]) { const a = onde(`modelos/${id}${fim}`); confere(`${id}: arquivo ${fim}`, fs.existsSync(a) && fs.statSync(a).size > 5000); }
+    for (const fim of ["_123.glb", "_123_peq.glb", "_123.webp"]) { const a = onde(`modelos/${id}${fim}`); confere(`${id}: arquivo ${fim}`, fs.existsSync(a) && fs.statSync(a).size > 5000); }
     confere(`${id}: aparece no jogo`, index.includes(`${id}`));
   }
   const sobe = (k: string) => lista.map((id) => P[`${id}_${k}`]);

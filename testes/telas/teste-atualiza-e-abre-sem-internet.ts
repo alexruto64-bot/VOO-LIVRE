@@ -1,7 +1,7 @@
 // NOME: Atualização e sem internet: versão nova chega, e o jogo abre desligado
 // O QUE CONFERE: Guarda o jogo no aparelho ("Baixar tudo"), publica uma versão nova de mentira e toca em "Atualizar versão": ela tem que entrar,
-//   as cópias velhas têm que sair e o jogador tem que continuar com o que tinha. Depois desliga a internet: o jogo abre, mostra os caças e voa.
-// DE ONDE VEM: O jogo inteiro. 26/12/2026: a versão nova demorava para chegar no app; e o jogo tem que abrir sem internet.
+//   as cópias velhas têm que sair e o jogador tem que continuar com o que tinha. Depois desliga a internet: o jogo abre, mostra os caças e voa, também nas montanhas.
+// DE ONDE VEM: O jogo inteiro. 26/12/2026: a versão nova demorava para chegar no app; e o jogo tem que abrir sem internet. 30/12/2026: o mapa das montanhas sumia do aparelho a cada abertura.
 //
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +9,7 @@ import { teste, confere, abreJogo, ligaServidor, espera, ler, PASTA } from "./ap
 
 // no computador de testes o guardador de arquivos só liga com ?sw=1 no endereço; no site ele está sempre ligado
 const LIGA = "try { if (!location.search.includes('sw')) history.replaceState(null, '', location.pathname + '?sw=1'); } catch (e) {}";
-const VELHAS = ["/valores.js?v=1.0", "/hangar.js?v=1.0", "/modelos/f16_9.glb", "/modelos/f14_9.jpg", "/modelos/viper_91_peq.glb", "/texturas/fotos.webp", "/texturas/hangar.webp", "/radio/vozes_1.bin"];
+const VELHAS = ["/valores.js?v=1.0", "/hangar.js?v=1.0", "/modelos/f16_9.glb", "/modelos/f14_9.jpg", "/modelos/viper_91_peq.glb", "/texturas/fotos.webp", "/texturas/hangar.webp", "/radio/vozes_1.bin", "/cenarios/montanhas/mata.js?v=1.0", "/cenarios/montanhas/mata.bin?v=1.0"];
 await teste(async () => {
   const srv = await ligaServidor();
   const p = await abreJogo({ antes: LIGA, perfil: { moedas: 777, cacas: { f16: {}, f5: {} } } });
@@ -41,4 +41,5 @@ await teste(async () => {
   const fotos = await p.roda("return await Promise.all([...new Set([...document.querySelectorAll('.foto')].map((e) => (getComputedStyle(e).backgroundImage.match(/url\\(\"([^\"]+)\"/) || [])[1]).filter(Boolean))].map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth); i.onerror = () => ok(0); i.src = u; })))");
   confere("as fotos de perfil aparecem", fotos.length > 0 && fotos.every((x: number) => x > 0), fotos);
   confere("e dá para voar", await p.voa({ modo: "sobrevivencia", cenario: "cidade", ceu: "noite" }));
+  confere("e nas montanhas também, que só carregam quando alguém escolhe", await p.voa({ modo: "livre", cenario: "montanhas" }));
 }, 4);
